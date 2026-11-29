@@ -32,7 +32,7 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 | **vp-execute** | `/vp-execute` + o objetivo | Vai do objetivo até a entrega testada: brainstorm curto, plano no `plan.md`, execução com subagentes, 5 revisões e relatório final |
 | **vp-design-fix** | `/vp-design-fix` + a tela | Revisa e corrige o design do que mudou, testa com dados extremos e entrega prints em 1440, 390 e 360 para você aprovar |
 
-As próximas skills entram neste mesmo marketplace, sempre com o prefixo `vp-`.
+Novas skills chegam aqui com o tempo. Para recebê-las, rode os dois comandos de [Atualizar](#atualizar).
 
 ---
 
@@ -85,7 +85,11 @@ claude plugin marketplace update vibe-project
 claude plugin update vibe-project@vibe-project
 ```
 
-Para receber as versões novas sozinho, ligue a atualização automática em `/plugin` > Marketplaces.
+O primeiro baixa a lista nova do marketplace e o segundo instala a versão nova do plugin. Depois, reinicie o
+Claude Code. Para receber as versões novas sozinho, ligue a atualização automática em `/plugin` > Marketplaces.
+
+No claude.ai, a skill não se atualiza sozinha: baixe o ZIP novo em Releases e envie de novo em
+**Configurações > Skills**.
 
 ### Turbinar (opcional)
 
@@ -137,7 +141,7 @@ tudo de uma vez no começo, planeja, executa, revisa e só volta com o trabalho 
 |---|---|
 | **Entender** | Brainstorm respondido com o próprio projeto (`plan.md`, `CLAUDE.md`, git, código) e fechado em 5 linhas: objetivo, critério de pronto, restrições, fora do escopo e riscos |
 | **Planejar** | Plano no `plan.md`, com tarefas pequenas, cada uma com arquivos, dependência e como se verifica |
-| **Executar** | Subagentes em paralelo só quando as tarefas não dividem arquivo; trabalho mecânico vai num modelo menor |
+| **Executar** | Subagentes em paralelo quando as tarefas não mexem nos mesmos arquivos; tarefa simples roda num modelo mais barato, para gastar menos |
 | **Revisar** | 5 revisões no fim, uma vez cada: pedido, bugs, segurança, simplificação e tela |
 | **Testar** | Build, typecheck e testes numa rodada; telas conferidas no navegador em 1440 e 390 |
 
