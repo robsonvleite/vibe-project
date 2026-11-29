@@ -31,6 +31,9 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 |---|---|---|
 | **vp-execute** | `/vp-execute` + o objetivo | Vai do objetivo até a entrega testada: brainstorm curto, plano no `plan.md`, execução com subagentes, 5 revisões e relatório final |
 | **vp-design-fix** | `/vp-design-fix` + a tela | Revisa e corrige o design do que mudou, testa com dados extremos e entrega prints em 1440, 390 e 360 para você aprovar |
+| **vp-quality-gates** | `/vp-quality-gates` | Mede a saúde do código e instala portões de lint: limite de 350 linhas por arquivo, nada de `console` solto, tela sem acesso direto ao banco |
+| **vp-security-audit** | `/vp-security-audit` | Auditoria de segurança com prova, severidade e correção mínima; checagens para Supabase e uma seção para app de saúde nos EUA (HIPAA) |
+| **vp-bootstrap** | `/vp-bootstrap` + a ideia | Começa um projeto Next.js com Supabase, Tailwind e shadcn/ui, com env validado, logger, RLS e os documentos que guiam a IA |
 
 Novas skills chegam aqui com o tempo. Para recebê-las, rode os dois comandos de [Atualizar](#atualizar).
 
@@ -72,11 +75,11 @@ Quando terminar, me mostre como chamar cada skill vp-.
 ### No claude.ai (navegador e app)
 
 1. Baixe os ZIPs na página de [Releases](https://github.com/robsonvleite/vibe-project/releases/latest):
-   `vp-execute-1.0.0.zip` e `vp-design-fix-1.0.0.zip`.
+   um por skill (`vp-execute-1.0.0.zip`, `vp-design-fix-1.0.0.zip` e os outros).
 2. Abra **Configurações > Skills** e envie o ZIP.
-3. Repita com o outro ZIP. Pronto: elas aparecem quando você digita `/vp-`.
+3. Repita com os outros ZIPs. Pronto: elas aparecem quando você digita `/vp-`.
 
-As duas rendem mais no Claude Code, onde a IA lê o seu projeto, roda comandos e abre o navegador de teste.
+Todas rendem mais no Claude Code, onde a IA lê o seu projeto, roda comandos e abre o navegador de teste.
 
 ### Atualizar
 
@@ -201,7 +204,128 @@ celular cortando, card com faixa vazia. Ela acha, corrige tudo de uma vez e te m
 
 ---
 
-## 03 / Perguntas frequentes
+## 03 / vp-quality-gates
+
+**Portões de qualidade: a máquina confere o que a revisão deixa passar.**
+
+Para quando o código cresceu rápido com IA e ninguém sabe mais o tamanho do estrago: arquivo de mil linhas,
+`console.log` esquecido, componente buscando dado direto no banco. Ela mede primeiro e só trava o que já está
+limpo, para o portão não nascer vermelho.
+
+### Como usar, passo a passo
+
+1. **Comece pelo relatório, que não muda nada:**
+   ```text
+   /vp-quality-gates relatório
+   ```
+   Você recebe os arquivos acima do limite, do maior para o menor, e as violações de cada regra.
+2. **Instale os portões:**
+   ```text
+   /vp-quality-gates instalar
+   ```
+   Regra sem violação entra como erro. Regra com violação entra como aviso, com a contagem anotada: essa é a
+   linha de base.
+3. **Divida os arquivos grandes,** 3 por vez, cortando pela responsabilidade e sem mudar o comportamento:
+   ```text
+   /vp-quality-gates dividir
+   ```
+4. **Zere os avisos** que sobraram, em ondas:
+   ```text
+   /vp-quality-gates queimar
+   ```
+5. **Use o portão de entrega** em toda tarefa: lint, typecheck, testes, build e nenhum arquivo novo acima do
+   limite.
+
+### As regras
+
+| Regra | Padrão | Por quê |
+|---|---|---|
+| **Tamanho do arquivo** | 350 linhas (ajustável), erro | Arquivo grande é barato de medir e caro de deixar crescer |
+| **Sem `console` direto** | Erro, menos no logger e nos testes | Log passa por um lugar só, que esconde segredo |
+| **Tela sem banco direto** | Erro nas pastas de tela | Dado passa pelo servidor, onde dá para conferir permissão |
+| **Complexidade** | Aviso | Função com caminhos demais vira bug escondido |
+
+Tudo com regras nativas do ESLint 9: nada para baixar além do próprio ESLint.
+
+---
+
+## 04 / vp-security-audit
+
+**Auditoria de segurança com prova, não com achismo.**
+
+Para antes de colocar o app na mão de clientes, ou quando você precisa saber se dá para confiar no que a IA
+escreveu. Ela percorre cada porta de entrada do sistema e devolve achados com arquivo, linha, cenário de
+ataque e a correção mínima.
+
+### Como usar, passo a passo
+
+1. **Rode a auditoria, que só lê:**
+   ```text
+   /vp-security-audit
+   ```
+2. **Leia o relatório.** Ele fica numa pasta fora do repositório, com 4 arquivos: o relatório, os achados em
+   JSON, os pedidos de correção e o ponto de retomada.
+3. **Escolha o que corrigir.** Cada achado tem severidade (Crítica a Informativo) e confiança (Confirmado,
+   Provável ou Precisa validar).
+4. **Corrija um lote por vez:**
+   ```text
+   /vp-security-audit corrigir o lote 1
+   ```
+5. **Confira a correção:**
+   ```text
+   /vp-security-audit verificar SEC-001 e SEC-002
+   ```
+
+### O que ela olha
+
+| Área | Exemplos |
+|---|---|
+| **Identidade e permissão** | Sessão, recuperação de senha, checagem de dono em toda ação, isolamento entre clientes |
+| **Entradas e saídas** | Validação, injeção, upload, XSS, CSRF, redirecionamento aberto |
+| **Supabase** | RLS em toda tabela, chave de admin só no servidor, server action conferindo a sessão, papel fora do `user_metadata` |
+| **Segredos e dependências** | Chave no código ou no histórico do git, pacote com vulnerabilidade conhecida |
+| **Saúde nos EUA (HIPAA)** | Mapa do dado de paciente, mínimo necessário, registro de acesso, BAA com cada fornecedor |
+
+Ela nunca mostra o valor de um segredo, nunca ataca o site no ar sem autorização e nunca certifica que o
+sistema é seguro. A seção HIPAA é um checklist técnico, não aconselhamento jurídico.
+
+---
+
+## 05 / vp-bootstrap
+
+**A base que todo projeto sério precisa, desde o primeiro dia.**
+
+Para quando você tem uma ideia e quer começar certo: sem chave faltando em produção, sem tabela aberta para a
+internet, sem `console.log` espalhado. Ela monta a fundação e para, com a primeira tarefa do MVP escrita.
+
+### Como usar, passo a passo
+
+1. **Abra o Claude Code na pasta onde o projeto vai nascer.**
+2. **Descreva o produto depois do comando:**
+   ```text
+   /vp-bootstrap agenda online para salões de beleza: o cliente marca o horário e o salão confirma pelo painel
+   ```
+3. **Responda as perguntas do começo.** No máximo 3, só as que mudam a base (tem login? vários clientes no
+   mesmo sistema?).
+4. **Crie o projeto no Supabase e cole as chaves no `.env.local`.** O app recusa subir enquanto faltar alguma,
+   e diz qual.
+5. **Rode `npm run dev`** e siga o `plan.md`: a primeira tarefa do MVP já está lá.
+6. **Dê o ok para o primeiro deploy** quando quiser publicar.
+
+### O que vem pronto
+
+| Peça | O que é |
+|---|---|
+| **Stack** | Next.js (App Router), TypeScript estrito, Tailwind, shadcn/ui, Supabase, Zod, React Hook Form, Vercel |
+| **Env validado** | O app não sobe com variável faltando ou errada, e a chave de admin nunca vai para o navegador |
+| **Logger** | Uma linha de JSON por evento, com nível, escondendo senha, token e chave |
+| **Supabase** | Clientes separados (navegador, servidor, admin), RLS desde a primeira tabela, migrações versionadas |
+| **Qualidade** | Portões da vp-quality-gates, Vitest e os scripts de typecheck, lint, teste e build |
+| **Documentos** | `PRODUCT.md`, `plan.md` com a primeira tarefa, `CLAUDE.md` e `README.md` |
+
+---
+
+## 06 / Perguntas frequentes
 
 **Preciso instalar as ferramentas da tabela "Turbinar"?**
 Não. Cada skill traz o roteiro completo. Com as ferramentas instaladas, a revisão fica mais funda.
@@ -217,6 +341,12 @@ Não. Commit, push, deploy, envio em massa e apagar dados sempre esperam o seu o
 Abra uma [issue](https://github.com/robsonvleite/vibe-project/issues).
 
 ---
+
+## Inspiração
+
+A vp-quality-gates, a vp-security-audit e a vp-bootstrap partiram das ideias do
+[Vibe Coding Toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit), de Matheus Gomes (licença MIT),
+reescritas do zero como skills, em português e com a nossa stack.
 
 ## Licença
 

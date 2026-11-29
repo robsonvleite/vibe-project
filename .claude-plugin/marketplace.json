@@ -12,10 +12,16 @@
     {
       "name": "vibe-project",
       "source": "./plugins/vibe-project",
-      "description": "vp-execute (do objetivo à entrega testada) e vp-design-fix (revisão e correção de design com prints).",
+      "description": "Skills do Vibe Project: vp-execute (do objetivo à entrega testada), vp-design-fix (revisão de design com prints), vp-quality-gates (portões de lint e limite de tamanho), vp-security-audit (auditoria com HIPAA) e vp-bootstrap (projeto Next.js com Supabase do zero).",
       "version": "1.0.0",
       "category": "productivity",
-      "keywords": ["execução", "design", "revisão", "plan.md", "vibe coding"]
+      "keywords": [
+        "execução",
+        "design",
+        "revisão",
+        "plan.md",
+        "vibe coding"
+      ]
     }
   ]
 }
