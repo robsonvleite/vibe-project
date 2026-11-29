@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/cover.jpg" alt="Bancada isométrica em tons de grafite e âmbar: um terminal, módulos que se encaixam e um produto pronto no fim da linha." width="1600" />
+</p>
+
 # Vibe Project
 
 **Você diz o objetivo. A IA entrega pronto, revisado e testado.**
@@ -102,6 +106,10 @@ públicas estão instaladas, elas usam cada uma no passo certo:
 
 ## 01 / vp-execute
 
+<p align="center">
+  <img src="docs/assets/vp-execute.jpg" alt="Cinco estações em linha: ideia, plano, execução em paralelo, revisão e entrega selada." width="1600" loading="lazy" />
+</p>
+
 **Modo execução: do objetivo à entrega testada, sem parar a cada passo.**
 
 Para quando você sabe o que quer e não quer ficar respondendo a IA a cada cinco minutos. Ela pergunta
@@ -144,6 +152,10 @@ tudo de uma vez no começo, planeja, executa, revisa e só volta com o trabalho 
 ---
 
 ## 02 / vp-design-fix
+
+<p align="center">
+  <img src="docs/assets/vp-design-fix.jpg" alt="Desktop e dois celulares com uma grade de alinhamento âmbar encaixando os blocos da interface." width="1600" loading="lazy" />
+</p>
 
 **Revisão de design que corrige, não só aponta.**
 
