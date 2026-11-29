@@ -16,7 +16,7 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
   &nbsp; · &nbsp;
   <a href="#02--vp-design-fix">VP-DESIGN-FIX</a>
   &nbsp; · &nbsp;
-  <a href="#03--perguntas-frequentes">PERGUNTAS</a>
+  <a href="#10--perguntas-frequentes">PERGUNTAS</a>
 </p>
 
 <p align="center">
@@ -34,6 +34,10 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 | **vp-quality-gates** | `/vp-quality-gates` | Mede a saúde do código e instala portões de lint: limite de 350 linhas por arquivo, nada de `console` solto, tela sem acesso direto ao banco |
 | **vp-security-audit** | `/vp-security-audit` | Auditoria de segurança com prova, severidade e correção mínima; checagens para Supabase e uma seção para app de saúde nos EUA (HIPAA) |
 | **vp-bootstrap** | `/vp-bootstrap` + a ideia | Começa um projeto Next.js com Supabase, Tailwind e shadcn/ui, com env validado, logger, RLS e os documentos que guiam a IA |
+| **vp-design-system** | `/vp-design-system` | Cria o design system do projeto numa página HTML (cores, fontes, logos, componentes, claro e escuro) ou espelha o visual de um site de referência |
+| **vp-app-approval** | `/vp-app-approval` | Leva o seu app até a aprovação na Meta e no Google: App Review, verificação OAuth, textos em inglês e roteiro dos vídeos |
+| **vp-traffic** | `/vp-traffic` + o pedido | Tráfego pago na Meta do plano à rodada diária: diagnóstico, rodada com log e teto de verba, revisão semanal até a venda, auditoria do pixel e negócio local |
+| **vp-usage** | `/vp-usage` | Mostra quanto custam os tokens do Claude Code por dia, por sessão e por mês, em dólar pelo preço de API |
 
 Novas skills chegam aqui com o tempo. Para recebê-las, rode os dois comandos de [Atualizar](#atualizar).
 
@@ -337,7 +341,108 @@ internet, sem `console.log` espalhado. Ela monta a fundação e para, com a prim
 
 ---
 
-## 06 / Perguntas frequentes
+## 06 / vp-design-system
+
+**O visual do projeto num lugar só, que você e a IA consultam antes de desenhar qualquer tela.**
+
+Para quando cada tela sai com uma cor e uma fonte diferente. Ela monta uma página HTML com as cores pelo papel
+que cumprem (fundo, texto, ação, alerta), três famílias de fonte com função definida, os logos, os componentes
+e os dois temas, com contraste conferido. Ou, se você já tem uma referência, espelha o visual de um site.
+
+### Como usar, passo a passo
+
+1. **Abra o Claude Code na pasta do projeto** e digite `/vp-design-system`.
+2. **Escolha o fluxo:** criar um novo ou espelhar um site.
+3. **Para criar:** diga o nome do projeto, coloque os logos na pasta que ela indicar e escolha entre as fontes
+   e cores que ela sugere.
+4. **Abra a página gerada** e aprove. Daqui para frente, peça à IA para seguir o design system em toda tela nova.
+
+---
+
+## 07 / vp-app-approval
+
+**Do app recusado ao app aprovado na Meta e no Google, mesmo sem ser dev.**
+
+Para quem tem um sistema que precisa de login com Facebook, acesso a Páginas, Instagram, anúncios, WhatsApp
+ou escopos do Google, e trava na análise. Um briefing único, um ok no plano e ela segue tela por tela no
+Claude in Chrome: configura, escreve tudo em inglês, monta o roteiro de cada vídeo e confere antes do envio.
+Você só faz login, grava os vídeos e dá o ok final.
+
+### Como usar, passo a passo
+
+1. **Instale o Claude in Chrome** e entre na conta de desenvolvedor da Meta ou no Google Cloud.
+2. **Digite `/vp-app-approval`** ou cole a mensagem de recusa que você recebeu.
+3. **Responda o briefing único** e aprove o plano.
+4. **Acompanhe a execução.** Ela para só no que é seu: login, gravação e envio dos vídeos, e o ok do envio.
+
+Ela nunca pede senha pessoal nem token no chat.
+
+---
+
+## 08 / vp-traffic
+
+**Tráfego pago com o Claude: do plano à rodada diária, sempre com o número que sustenta a decisão.**
+
+Para quem cuida de anúncio na Meta (o seu ou o de clientes) e quer parar de decidir no olho. Ela conhece a
+plataforma como está em 2026, lê a conta, separa onde quebrou e propõe cada mudança com o número ao lado.
+Por padrão ela só propõe: mexe na conta apenas quando você libera por escrito.
+
+### Como usar, passo a passo
+
+1. **Conecte a conta** pelo conector da Meta no Claude, ou exporte um CSV do Gerenciador de Anúncios.
+2. **Peça o que precisa depois do comando:**
+   ```text
+   /vp-traffic o custo por lead subiu esta semana, separe entrega, clique e conversão e me diga onde quebrou
+   ```
+3. **Leia a proposta.** Cada mudança vem numerada, com o motivo e o número. Aprove só as que quiser ("aprovo 1 e 3").
+4. **Para operar todo dia,** peça uma rodada. Ela grava um `estado.md` e um log por rodada, que uma rotina
+   agendada consegue ler sem contexto.
+
+### Os 6 modos
+
+| Modo | Para quê |
+|---|---|
+| **ANALISAR** | Dúvida, diagnóstico, relatório, plano de campanha e copy. Só lê |
+| **RODADA** | Lê, decide, muda, confere e registra, com teto diário de verba e no máximo 4 mudanças |
+| **SEMANAL** | Funil do pixel até a venda, o que aprender e 3 mudanças com hipótese |
+| **SINAL** | Confere pixel, API de conversões, conversões personalizadas e UTM |
+| **ASSUMIR** | Fotografa a conta antes de você pegar de outro gestor, sem quebrar nada |
+| **ATUALIZAR** | Mantém as referências em dia e o registro dos seus criativos vencedores |
+
+### Exemplos de pedido
+
+```text
+/vp-traffic audite o sinal do pixel: eventos dos últimos 14 dias e qual evento dá para otimizar
+/vp-traffic rodada completa: ontem, 7 dias por campanha e gasto do mês contra o teto, grave o log
+/vp-traffic cruze os leads do CRM com a agenda pelo telefone: quantos clientes novos vieram de anúncio?
+/vp-traffic monte o plano de uma barbearia com US$ 30 por dia, só como proposta
+```
+
+Ela nunca apaga nada (pausa ou arquiva), nunca grava token em arquivo, nunca põe dado pessoal de lead no log
+e nunca inventa número de mercado.
+
+---
+
+## 09 / vp-usage
+
+**Quanto custa o seu Claude Code, em dólar, sem planilha.**
+
+Para quem quer saber onde os tokens estão indo: por dia, pelas sessões mais caras do mês e mês a mês, com
+destaque para a sessão aberta agora. O valor é o preço de API dos tokens; na assinatura, é o que sairia se
+fosse pago por token, não a sua fatura.
+
+### Como usar
+
+```text
+/vp-usage
+```
+
+Precisa de Python 3 e Node. A primeira vez baixa o ccusage e leva uns 20 segundos. Para outro recorte, peça
+"últimos 14 dias" ou "as 10 sessões mais caras".
+
+---
+
+## 10 / Perguntas frequentes
 
 **Preciso instalar as ferramentas da tabela "Turbinar"?**
 Não. Cada skill traz o roteiro completo. Com as ferramentas instaladas, a revisão fica mais funda.

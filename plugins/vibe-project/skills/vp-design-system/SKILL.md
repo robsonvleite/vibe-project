@@ -3,7 +3,7 @@ name: vp-design-system
 version: 1.0.0
 author: Robson V. Leite (@robsonvleite)
 license: MIT
-description: "Cria um Design System visual completo para um projeto ou espelha um site como template. Usar quando o usuário digitar /vp-design-system, 'criar design system' ou 'design system', ou pedir para clonar o visual de um site."
+description: "Cria um design system visual completo para um projeto, numa página HTML que serve de referência para você e para a IA: cores com papel (não com matiz), três famílias de fonte com papéis definidos, logos renomeados, componentes, ícones e os dois temas, claro e escuro, com contraste WCAG AA. Tem 2 fluxos: CRIAR (a partir do nome, dos logos e das preferências do projeto) e ESPELHAR (baixa o visual de um site de referência como template). USE ESTA SKILL quando a pessoa digitar /vp-design-system, pedir 'criar design system', 'design system', 'guia de estilo', 'paleta e tipografia do projeto' ou quiser clonar o visual de um site. Funciona sozinha, com Python 3."
 ---
 
 # VP Design System
