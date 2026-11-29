@@ -1,6 +1,6 @@
 {
   "name": "vibe-project",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Skills do Vibe Project: vp-execute (do objetivo à entrega testada), vp-design-fix (revisão de design com prints), vp-quality-gates (portões de lint e limite de tamanho), vp-security-audit (auditoria com HIPAA) e vp-bootstrap (projeto Next.js com Supabase do zero).",
   "author": {
     "name": "Robson V. Leite",
