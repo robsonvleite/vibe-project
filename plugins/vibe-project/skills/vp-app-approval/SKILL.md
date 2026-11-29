@@ -1,6 +1,6 @@
 ---
 name: vp-app-approval
-version: 1.0.0
+version: 1.0.1
 author: Robson V. Leite (@robsonvleite)
 license: MIT
 description: "App Approval. Leva o app do sistema de um dono de agência, mesmo sem ser dev, até a aprovação na Meta (App Review, acesso avançado, Facebook Login for Business, WhatsApp, verificação da empresa e de uso de dados) e no Google (verificação OAuth: marca, escopos sensíveis e restritos com CASA, Search Console, Google Ads API e Perfil da Empresa). Um briefing único, um OK no plano e execução autônoma no Claude in Chrome, tela por tela: configura, escreve tudo em inglês, marca o que foi autorizado e roda o portão de envio. Entrega um roteiro de vídeo por permissão ou escopo e o prompt pronto para o Claude Code montar as telas de demonstração. O humano só faz login, grava e sobe os vídeos e dá o OK do envio. Nunca pede senha pessoal nem token no chat. USE ESTA SKILL quando o usuário enviar \"Ativar App Approval\", \"AAA\", \"aprovar app da Meta\", \"verificar app do Google\", \"app review\", \"verificação OAuth\", \"meu app foi recusado\" ou colar uma recusa da Meta ou do Google."
@@ -125,7 +125,7 @@ Durante a execução, mande linhas curtas de progresso ("Configurações básica
 - Formulário para preencher sempre em code block.
 - Pergunta com opções termina a mensagem (regra da parada). Nunca escolha pelo usuário uma decisão que é dele.
 - Corrija os erros de digitação do usuário ao refletir as respostas.
-- Termine cada etapa com "App Approval · Vibe Project." e a próxima ação.
+- Termine cada etapa com "App Approval · Vibe Project by @robsonvleite." e a próxima ação.
 
 ## Escopo (inegociável)
 
@@ -184,12 +184,10 @@ Arquivos com os dados reais do usuário, salvos na pasta de trabalho numa pasta 
 
 ## Autoria
 
-Criado por **Robson V. Leite**, criador do Vibe Project e do Método ACES.
+By [@robsonvleite](https://instagram.com/robsonvleite) (Robson V. Leite).
 
-- Instagram: [@robsonvleite](https://instagram.com/robsonvleite)
 - YouTube: [@robsonvleite](https://youtube.com/@robsonvleite)
 - LinkedIn: [robsonvleite](https://linkedin.com/in/robsonvleite)
 - Agência de Valor: [agenciadevalor.com](https://agenciadevalor.com)
-- Método ACES: [agenciadevalor.com/aces](https://agenciadevalor.com/aces)
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project). Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

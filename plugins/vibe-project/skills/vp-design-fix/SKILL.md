@@ -1,6 +1,6 @@
 ---
 name: vp-design-fix
-version: 1.0.0
+version: 1.0.1
 description: Revisão e correção de design para o Claude Code. Descobre as telas que mudaram (ou usa o alvo que você escreveu), carrega a marca e a tela de referência do projeto, passa cada revisão no lugar certo (hierarquia, espaçamento, tipografia, contraste, dados extremos, acessibilidade e movimento), corrige tudo de uma vez, tira uma rodada de prints em 1440, 390 e 360 e entrega para você aprovar. Nunca faz commit nem push. USE ESTA SKILL quando a pessoa digitar /vp-design-fix (com ou sem alvo depois, como uma rota, um componente ou "o que mudou"), pedir "revisa o design", "arruma essa tela", "deixa isso bonito" ou "confere o layout no celular". Funciona sozinha; usa impeccable, break-ui, web-design-guidelines e agent-browser quando estiverem instalados.
 ---
 
@@ -103,4 +103,4 @@ Escolha uma direção visual e siga até o fim. Nunca misture duas linguagens na
 
 ---
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), de Robson V. Leite. Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

@@ -469,6 +469,6 @@ reescritas do zero como skills, em português e com a nossa stack.
 
 [MIT](LICENSE). Use, adapte e compartilhe à vontade.
 
-Criado por **Robson V. Leite** ·
-[Instagram](https://instagram.com/robsonvleite) · [YouTube](https://youtube.com/@robsonvleite) ·
+By **[@robsonvleite](https://instagram.com/robsonvleite)** (Robson V. Leite) ·
+[YouTube](https://youtube.com/@robsonvleite) ·
 [LinkedIn](https://linkedin.com/in/robsonvleite)

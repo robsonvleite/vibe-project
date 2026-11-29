@@ -1,6 +1,6 @@
 ---
 name: vp-security-audit
-version: 1.0.0
+version: 1.0.1
 description: 'Auditoria de segurança de um projeto de software, feita como um engenheiro de segurança faria. Mapeia o sistema, monta o modelo de ameaça, percorre cada porta de entrada (login, permissões, isolamento entre clientes, formulários, webhooks, segredos, dependências, deploy) e entrega achados com prova, severidade, confiança e a correção mínima, mais os pedidos de correção prontos para o primeiro lote. Tem 4 modos: AUDITAR (padrão, só lê), PLANEJAR, CORRIGIR e VERIFICAR. Traz checagens extras para Next.js com Supabase (RLS, chave de admin, server actions) e uma seção para app de saúde nos EUA (HIPAA: dado de paciente, registro de acesso, mínimo necessário e BAA com fornecedores). USE ESTA SKILL quando a pessoa digitar /vp-security-audit, pedir "auditoria de segurança", "revisar a segurança", "meu app está seguro?", "checar HIPAA" ou "preparar para produção". Funciona sozinha; não é aconselhamento jurídico.'
 ---
 
@@ -210,4 +210,4 @@ Use a versão atual de cada uma e cite o requisito usado:
 
 ---
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), de Robson V. Leite. Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

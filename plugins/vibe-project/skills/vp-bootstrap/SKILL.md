@@ -1,6 +1,6 @@
 ---
 name: vp-bootstrap
-version: 1.0.0
+version: 1.0.1
 description: 'Começa um projeto web do zero, com a base que todo projeto sério precisa desde o primeiro dia. Stack: Next.js (App Router) com TypeScript estrito, Tailwind e shadcn/ui, Supabase (banco, login e storage, com RLS ligado), Zod e React Hook Form, deploy na Vercel. Entrega variáveis de ambiente validadas com Zod (o app nem sobe com chave faltando), um logger estruturado que esconde segredo, os clientes do Supabase separados por lugar (navegador, servidor e admin só no servidor), portões de qualidade, testes, e os documentos que guiam a IA (PRODUCT.md, plan.md, CLAUDE.md). Termina com o projeto rodando local e a próxima tarefa do MVP escrita. USE ESTA SKILL quando a pessoa digitar /vp-bootstrap, pedir "começar um projeto", "criar um app novo", "montar a base do projeto", "novo projeto Next com Supabase" ou descrever uma ideia de produto para começar do zero. Funciona sozinha; não publica nada sem o ok da pessoa.'
 ---
 
@@ -184,4 +184,4 @@ server action valida de novo com o mesmo schema). Validar só no navegador não 
 
 ---
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), de Robson V. Leite. Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

@@ -1,6 +1,6 @@
 ---
 name: vp-usage
-version: 1.0.0
+version: 1.0.1
 description: "Mostra quanto custam os tokens do Claude Code, em dólar pelo preço de API, por dia, por sessão e por mês, com destaque para a sessão atual. USE ESTA SKILL quando a pessoa digitar /vp-usage ou perguntar 'quanto gastei', 'quanto custou', 'custo de tokens', 'custo da sessão', 'gasto do mês', 'ccusage'. Não confundir com o /usage nativo, que mostra só a porcentagem da assinatura."
 ---
 
@@ -35,3 +35,7 @@ Depois do bloco, no máximo duas linhas:
 - O script não usa `--offline` de propósito: a tabela de preços embutida não conhece
   modelos novos, que sairiam com custo zero.
 - Se o script falhar, mostre a mensagem de erro e sugira `npx ccusage@latest` direto.
+
+---
+
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

@@ -1,6 +1,6 @@
 ---
 name: vp-design-system
-version: 1.0.0
+version: 1.0.1
 author: Robson V. Leite (@robsonvleite)
 license: MIT
 description: "Cria um design system visual completo para um projeto, numa página HTML que serve de referência para você e para a IA: cores com papel (não com matiz), três famílias de fonte com papéis definidos, logos renomeados, componentes, ícones e os dois temas, claro e escuro, com contraste WCAG AA. Tem 2 fluxos: CRIAR (a partir do nome, dos logos e das preferências do projeto) e ESPELHAR (baixa o visual de um site de referência como template). USE ESTA SKILL quando a pessoa digitar /vp-design-system, pedir 'criar design system', 'design system', 'guia de estilo', 'paleta e tipografia do projeto' ou quiser clonar o visual de um site. Funciona sozinha, com Python 3."
@@ -449,12 +449,10 @@ SERVE_URL=$(echo "$OUTPUT" | grep '^SERVE_URL:' | sed 's/^SERVE_URL://')
 
 ## Autoria
 
-Criado por **Robson V. Leite**, criador do Vibe Project e do Método ACES.
+By [@robsonvleite](https://instagram.com/robsonvleite) (Robson V. Leite).
 
-- Instagram: [@robsonvleite](https://instagram.com/robsonvleite)
 - YouTube: [@robsonvleite](https://youtube.com/@robsonvleite)
 - LinkedIn: [robsonvleite](https://linkedin.com/in/robsonvleite)
 - Agência de Valor: [agenciadevalor.com](https://agenciadevalor.com)
-- Método ACES: [agenciadevalor.com/aces](https://agenciadevalor.com/aces)
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project). Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

@@ -1,6 +1,6 @@
 ---
 name: vp-traffic
-version: 1.2.0
+version: 1.2.1
 description: 'Gestão de tráfego pago com o Claude, do plano à rodada diária. Junta o estado da Meta em 2026 (leilão, Advantage+, atribuição, Pixel e CAPI, criativo, benchmarks com fonte) com a rotina de quem opera conta de cliente: rodada com log e teto diário, revisão semanal com funil até o CRM, auditoria de rastreamento, assumir conta com snapshot e negócio local que vende por agenda ou delivery. Tem 6 modos: ANALISAR (lê, diagnostica e planeja), RODADA (lê, decide, muda, confere e registra), SEMANAL, SINAL, ASSUMIR e ATUALIZAR. O padrão é propor sem executar; mudança em conta real só com ok por escrito. USE ESTA SKILL quando a pessoa digitar /vp-traffic, falar de Meta Ads, anúncio no Facebook ou Instagram, campanha, criativo, custo por lead, pixel, CAPI, verba, relatório de tráfego, cliente novo vindo de anúncio, ou pedir rodada, revisão semanal, auditoria ou plano de tráfego. Funciona sozinha; usa o conector da Meta quando instalado e CSV do Gerenciador quando não.'
 ---
 
@@ -208,4 +208,4 @@ calcula a taxa de acerto própria por formato e gancho, que vai ao lado da tabel
 
 ---
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), de Robson V. Leite. Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

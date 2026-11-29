@@ -1,6 +1,6 @@
 ---
 name: vp-quality-gates
-version: 1.0.0
+version: 1.0.1
 description: 'Portões de qualidade para projetos JavaScript e TypeScript. Instala regras de lint que pegam o que a revisão deixa passar (arquivo grande demais, console solto no código, tela importando o banco direto, função complexa demais), mede quanto o projeto já viola antes de travar qualquer coisa e define a checagem que roda antes de toda entrega. Tem 4 modos: RELATÓRIO (só mede, não muda nada), INSTALAR (coloca as regras com a linha de base medida), QUEIMAR (zera os avisos em ondas, sem mudar comportamento) e DIVIDIR (quebra arquivos acima do limite pela responsabilidade). Limite padrão de 350 linhas por arquivo, ajustável. USE ESTA SKILL quando a pessoa digitar /vp-quality-gates, pedir "portões de qualidade", "configurar o lint", "arquivo muito grande", "limpar os avisos do lint", "checagem antes de entregar" ou quiser saber o quanto o código está saudável. Funciona sozinha, só com ESLint 9 e regras nativas.'
 ---
 
@@ -218,4 +218,4 @@ Item que não passou não vira "quase pronto": volta para a lista de pendências
 
 ---
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), de Robson V. Leite. Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.

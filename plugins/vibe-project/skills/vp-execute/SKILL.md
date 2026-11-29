@@ -1,6 +1,6 @@
 ---
 name: vp-execute
-version: 1.0.0
+version: 1.0.1
 description: Modo execução para o Claude Code. Você diz o objetivo e a IA entrega pronto, testado e revisado, sem parar a cada passo. Entende a tarefa com um brainstorm curto (no máximo 3 perguntas, todas no começo), escreve o plano no plan.md da raiz, executa com subagentes quando as tarefas são independentes, passa 5 revisões no fim (pedido, bugs, segurança, simplificação e tela), testa uma rodada e termina com um relatório curtíssimo do que fez e do que depende de você. USE ESTA SKILL quando a pessoa digitar /vp-execute (com ou sem texto depois), pedir "modo execução", "executa tudo", "entrega pronto", "termina o que está pendente" ou quiser ir do objetivo até a entrega testada. Funciona sozinha; usa Superpowers, agent-browser e vp-design-fix quando estiverem instalados.
 ---
 
@@ -87,4 +87,4 @@ Relatório final, curtíssimo:
 
 ---
 
-Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), de Robson V. Leite. Licença MIT.
+Parte do [Vibe Project](https://github.com/robsonvleite/vibe-project), by [@robsonvleite](https://instagram.com/robsonvleite). Licença MIT.
