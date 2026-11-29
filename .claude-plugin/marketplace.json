@@ -1,0 +1,21 @@
+{
+  "name": "vibe-project",
+  "owner": {
+    "name": "Robson V. Leite",
+    "url": "https://github.com/robsonvleite"
+  },
+  "metadata": {
+    "description": "Skills do Vibe Project para o Claude: digite /vp- e escolha. Modo execução, revisão de design e as próximas que entrarem.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "vibe-project",
+      "source": "./plugins/vibe-project",
+      "description": "vp-execute (do objetivo à entrega testada) e vp-design-fix (revisão e correção de design com prints).",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["execução", "design", "revisão", "plan.md", "vibe coding"]
+    }
+  ]
+}
