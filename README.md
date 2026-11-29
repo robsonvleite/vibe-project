@@ -206,6 +206,10 @@ celular cortando, card com faixa vazia. Ela acha, corrige tudo de uma vez e te m
 
 ## 03 / vp-quality-gates
 
+<p align="center">
+  <img src="docs/assets/vp-quality-gates.jpg" alt="Arquivos de código passam por dois portões âmbar: um mede o tamanho, o outro confere a qualidade; um arquivo fica parado no sinal." width="1600" loading="lazy" />
+</p>
+
 **Portões de qualidade: a máquina confere o que a revisão deixa passar.**
 
 Para quando o código cresceu rápido com IA e ninguém sabe mais o tamanho do estrago: arquivo de mil linhas,
@@ -251,6 +255,10 @@ Tudo com regras nativas do ESLint 9: nada para baixar além do próprio ESLint.
 
 ## 04 / vp-security-audit
 
+<p align="center">
+  <img src="docs/assets/vp-security-audit.jpg" alt="Um bloco de servidores com várias portas: uma lupa inspeciona uma delas, um cadeado protege outra e um escudo flutua acima." width="1600" loading="lazy" />
+</p>
+
 **Auditoria de segurança com prova, não com achismo.**
 
 Para antes de colocar o app na mão de clientes, ou quando você precisa saber se dá para confiar no que a IA
@@ -292,6 +300,10 @@ sistema é seguro. A seção HIPAA é um checklist técnico, não aconselhamento
 ---
 
 ## 05 / vp-bootstrap
+
+<p align="center">
+  <img src="docs/assets/vp-bootstrap.jpg" alt="Fundação em blocos âmbar com chave, banco de dados e cadeado nos cantos, e a estrutura do primeiro andar pronta para começar." width="1600" loading="lazy" />
+</p>
 
 **A base que todo projeto sério precisa, desde o primeiro dia.**
 
