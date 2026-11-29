@@ -1,6 +1,6 @@
 # CRM e funil · medir até a venda, não até o clique
 
-> Verificado em 29/11/2026 · v1.0 · volatilidade: baixa
+> Verificado em 29/11/2026 · v1.1 · volatilidade: baixa
 
 A coluna Resultados do Gerenciador conta lead, mensagem ou cadastro. O dono conta cliente que pagou. Na prática, o custo por cliente novo real costuma sair **várias vezes** o custo por resultado do Gerenciador. Quem não mede até a venda decide verba pelo número errado.
 
@@ -28,6 +28,8 @@ custo_alvo_por_evento = custo_alvo_por_venda x taxa_evento_venda
 ```
 
 Exemplo (números de exemplo): o cliente aceita pagar 200 por cliente novo e 1 em cada 5 leads vira cliente (20%). Custo-alvo por lead = 200 x 0,20 = 40.
+
+O gatilho de corte do anúncio usa o `custo_alvo_por_evento`, não o custo por venda.
 
 Sem taxa medida, use uma hipótese marcada como hipótese e corrija em 4 semanas. As metas entram por semana, com data de leitura, no `estado.md`.
 

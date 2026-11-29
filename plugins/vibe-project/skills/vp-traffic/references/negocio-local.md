@@ -1,6 +1,6 @@
 # Negócio local · barbearia, salão, restaurante, clínica, loja de bairro
 
-> Verificado em 29/11/2026 · v1.0 · volatilidade: média (integrações de terceiros mudam sem aviso; confira no painel do sistema)
+> Verificado em 29/11/2026 · v1.1 · volatilidade: média (integrações de terceiros mudam sem aviso; confira no painel do sistema)
 
 Negócio local tem três diferenças que mudam o jogo: a venda acontece num sistema que não é seu, o volume de evento é baixo e quase não existe benchmark confiável. Este arquivo trata das três.
 
@@ -8,7 +8,7 @@ Negócio local tem três diferenças que mudam o jogo: a venda acontece num sist
 
 Agenda e pedido costumam rodar em plataformas como Fresha, Booksy, Square, iFood, Rappi, Uber Eats, DoorDash, OpenTable ou Resy. Consequências:
 
-- **Quase nunca há CAPI para a sua conta.** Algumas plataformas aceitam o ID do Pixel e disparam eventos no navegador; poucas mandam evento pelo servidor. Confira no painel de integrações de cada uma, e confirme na auditoria de sinal se o evento chega de fato (data do último disparo).
+- **Quase nunca há CAPI para a sua conta.** Algumas plataformas aceitam o ID do Pixel e disparam eventos no navegador; poucas mandam evento pelo servidor. Confira no painel de integrações de cada uma, e confirme na auditoria de sinal se o evento chega de fato (data do último disparo). Como confirmar sem abrir o painel: no modo SINAL, leia o dataset (último evento do navegador e do servidor), os eventos por host ou URL (os da plataforma vêm do domínio dela) e os eventos só de servidor. Padrão comum: a plataforma dispara no seu Pixel, pelo navegador, início de checkout ou agendamento, informação de pagamento, reserva e compra, e nada pelo servidor.
 - **O clique sai do seu domínio.** O Pixel do seu site não vê a reserva nem o pedido. O link de reserva leva UTM, quando a plataforma preserva parâmetros.
 - **O dado de venda existe, mas fica lá.** Quase toda plataforma exporta clientes e reservas ou pedidos (data, telefone, às vezes e-mail e valor). É com esse export que se mede.
 
@@ -16,7 +16,7 @@ O que fazer, em ordem:
 
 1. **Conversão offline com o export.** Exporte as vendas da semana e suba como evento offline no conjunto de dados (dataset) da conta no Gerenciador de Eventos, com telefone e e-mail (a Meta aplica hash) e data. A Meta casa com quem viu ou clicou no anúncio. Faça toda semana, no mesmo dia.
 2. **Cruzamento pelo telefone** (`crm-e-funil.md`) para saber cliente novo e volta por campanha.
-3. **Subir um degrau no funil** para otimizar: com venda invisível ou rara, a campanha otimiza para o passo mais alto que a Meta vê com volume. Exemplos: clique no botão de reservar, visita à página de agendamento, conversa iniciada no WhatsApp, lead de formulário. Amarre esse degrau à venda pela taxa do cruzamento.
+3. **Subir um degrau no funil** para otimizar: com venda invisível ou rara, a campanha otimiza para o passo mais alto que a Meta vê com volume. Exemplos, em ordem de preferência: o início de agendamento ou de pedido que a plataforma dispara no seu Pixel (costuma ser o de maior volume); clique no botão de reservar; conversa iniciada no WhatsApp; lead de formulário. Amarre esse degrau à venda pela taxa do cruzamento.
 
 ## Verba mínima para sair do aprendizado
 
@@ -53,7 +53,8 @@ Para negócio local, a busca "perto de mim" é demanda pronta. O plano de tráfe
 Negócio que atende imigrante ou comunidade de outra língua:
 
 - **O criativo no idioma do público já seleciona quem vê** (sob o Andromeda, o criativo é o targeting real). Fala, texto na tela e legenda na língua de quem compra.
-- O campo de idioma do público serve quando o anúncio só faz sentido para quem fala aquela língua. Lembre que restrição dura pode desligar o Advantage+ de público (`plataforma-2026.md`); prefira usar como sugestão.
+- O campo de idioma do público serve quando o anúncio só faz sentido para quem fala aquela língua. Idioma parece contar como restrição dura, junto de local, idade mínima e exclusões, e pode desligar o Advantage+ de público (`plataforma-2026.md`): a confirmar na Central de Ajuda. Prefira usar como sugestão.
+- Trava de idioma somada a raio curto espreme o público em conta pequena: frequência alta e custo subindo em poucas semanas. Se travar o idioma, abra o raio. E confira o targeting de verdade: nome de conjunto com "todos os idiomas" ou "só português" não prova nada.
 - **Todo o caminho no mesmo idioma:** página, formulário, mensagem automática do WhatsApp e quem atende. Anúncio em espanhol que cai num atendimento só em português perde a venda depois do clique.
 - Vale testar duas versões (idioma da comunidade e idioma local) como hipótese, não como certeza.
 
@@ -68,6 +69,8 @@ Lista pronta para mandar (adapte o tom):
 5. Qual sistema de agenda ou pedido você usa, e consegue exportar os clientes?
 6. Você tem uma lista de clientes antigos? Eles autorizaram contato?
 7. Qual é o link de agendamento, pedido ou WhatsApp?
-8. Logo, fotos e vídeos que você já tem. Topa gravar vídeos curtos no celular?
-9. Quem aparece nos vídeos assina autorização de imagem?
-10. Acessos: Business Manager, página do Facebook, Instagram, Perfil da Empresa no Google e o sistema de agenda.
+8. Logo, fotos e vídeos que você já tem. Topa gravar vídeos curtos no celular? Quem aparece assina autorização de imagem?
+9. Acessos: Business Manager, página do Facebook, Instagram, Perfil da Empresa no Google e o sistema de agenda.
+10. Algum anúncio antigo prometia brinde, desconto ou benefício de primeira visita? Ainda vale?
+11. Quem avisa o gestor atual da troca, e a partir de que dia ele para de mexer?
+12. Alguém além de nós cria campanha nesta conta?

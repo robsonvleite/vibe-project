@@ -1,6 +1,6 @@
 # Rodada e log · o ciclo que opera a conta sem perder memória
 
-> Verificado em 29/11/2026 · v1.1 · volatilidade: baixa (é método de operação, muda quando a operação mudar)
+> Verificado em 29/11/2026 · v1.2 · volatilidade: baixa (é método de operação, muda quando a operação mudar)
 
 A rodada é o ciclo curto de quem opera uma conta: **ler, decidir, mudar, ler de volta, registrar.** Ela precisa funcionar numa sessão nova, sem contexto, inclusive numa rotina agendada que roda sozinha de madrugada. Por isso toda a memória mora em dois arquivos: o `estado.md` (o que vale para a conta) e o log (o que aconteceu em cada rodada).
 
@@ -44,7 +44,8 @@ Projeção do mês: ...   Resultados do mês: ... (por evento)
 ## Campanhas ativas
 | ID | Nome curto | Verba atual | Evento | Última mudança de verba |
 |---|---|---|---|---|
-(depois de subir a verba, 7 dias sem nova subida nessa campanha)
+(regra geral: 1 mudança de verba por dia, até 30%, ideal 20%; se a conta usa a opção conservadora, 7 dias sem nova subida)
+Velocidade de verba: geral | conservadora (subir 20% e esperar 7 dias)
 
 ## Leitura atual (a próxima rodada lê isto primeiro)
 AAAA-MM-DD HH:MM · o que mudou · o que esperar
@@ -126,7 +127,7 @@ Regras do log:
 1. **Ler o `estado.md` e o último log.** Primeiro a "Leitura atual", depois o checklist "Para as próximas rodadas". Saber o modo, as metas, as hipóteses e o que ficou prometido.
 2. **Ler a conta.** Resultado de ontem e dos 7 dias fechados por campanha, ritmo de entrega de hoje, gasto do mês contra o teto, histórico de atividade e rascunhos abertos. No histórico, separe mudança feita por pessoa de atualização automática de integração (lista de clientes atualizada pelo CRM, por exemplo, não é "alguém mexeu"). Se uma pessoa mexeu por fora, registre e não desfaça sem perguntar. Rascunho que a rotina não criou só se registra: nunca publicar nem descartar.
 3. **Checar as fatias.** As verbas do objetivo principal somam pelo menos a fatia mínima do `estado.md`; o topo (alcance, seguidor, vídeo) fica dentro do teto absoluto em valor. Fora disso, a correção entra antes das outras decisões.
-4. **Decidir pelos gatilhos escritos.** No máximo 4 mudanças por rodada, 1 mudança de verba por campanha por dia, nunca duas variáveis na mesma campanha ao mesmo tempo. Depois de subir a verba de uma campanha, 7 dias sem nova subida nela (corte por gatilho continua valendo).
+4. **Decidir pelos gatilhos escritos.** No máximo 4 mudanças por rodada, 1 mudança de verba por campanha por dia, nunca duas variáveis na mesma campanha ao mesmo tempo. Verba: até 30% por vez (ideal 20%); se o `estado.md` marca a opção conservadora, 7 dias sem nova subida depois de subir. Corte por gatilho vale a qualquer hora.
 5. **Mudar** (só se o modo permitir ou com o ok da pessoa). Detalhes de API em `api-na-pratica.md`.
 6. **Ler de volta.** Buscar de novo cada entidade alterada e conferir que o valor gravado é o esperado. A API às vezes aceita a chamada e grava outra coisa. Mudança de verba pode voltar "em processamento": aceite, anote no checklist do log, e a rodada seguinte confere que virou "ativo".
 7. **Registrar** o log da rodada e atualizar no `estado.md` as seções Mês, Campanhas ativas e Leitura atual (e meta ou regra, se mudou).
@@ -163,12 +164,19 @@ Por campanha, com custo por resultado de **7 dias fechados** e gasto mínimo ati
 
 | Situação | Ação |
 |---|---|
-| Custo abaixo de X | Sobe a verba em até 20% (teto de 30% em caso excepcional, com motivo) |
+| Custo abaixo de X | Sobe a verba em até 30% (ideal 20%), 1 vez por dia |
 | Custo acima de Y | Corta a verba em 20% |
 | Entre X e Y | Mantém |
 | Gasto abaixo do mínimo | Ainda não dá para julgar |
 
-X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de partida: X = 0,8x o alvo e Y = 1,2x o alvo (faixa de "mantém" de uns 40%, larga o bastante para não mexer todo dia). Gasto mínimo para julgar nos 7 dias: perto de 5x o custo-alvo por campanha. Ajuste os multiplicadores depois de 4 semanas, com o que a conta mostrar. Subir verba sempre dentro do teto diário, e depois de subir, 7 dias sem nova subida na mesma campanha.
+X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de partida: X = 0,8x o alvo e Y = 1,2x o alvo (faixa de "mantém" de uns 40%, larga o bastante para não mexer todo dia). Gasto mínimo para julgar nos 7 dias: perto de 5x o custo-alvo por campanha. Ajuste os multiplicadores depois de 4 semanas, com o que a conta mostrar. Subir verba sempre dentro do teto diário.
+
+**Duas velocidades de verba.**
+- **Entrada (plano aprovado):** campanha nova sobe do piso até a verba do plano em degraus de até 20% por dia, com as datas escritas no plano, quando o dinheiro vem de campanhas pausadas na mesma conta e o total não passa do teto.
+- **Escala (por resultado):** regra geral, 1 mudança por dia, até 30% (ideal 20%). Opção conservadora, para conta sensível ou dono que pede calma: subir 20% e esperar 7 dias antes de nova subida na mesma campanha. A escolha fica no `estado.md`.
+- **Corte por gatilho** vale a qualquer hora, nas duas velocidades.
+
+**Anúncio em verba pequena.** Em negócio local com verba pequena, o anúncio se julga pelo evento intermediário (início de agendamento, conversa, clique em reservar), e o evento raro (venda, reserva paga) só no nível da campanha, em 7 a 14 dias. Ninguém se julga antes de 2.000 exibições e 24 horas no ar.
 
 ## Gatilhos de anúncio: vigiar
 
@@ -181,10 +189,29 @@ X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de
 ## Plano de verba em degraus (para conta nova ou verba nova)
 
 1. Teto diário e divisão por canal (prospecção, reativação, Google) escritos no `estado.md`.
-2. Começar no piso que sai do aprendizado (fórmula em `negocio-local.md`) e subir em degraus de até 20%, com 7 dias entre uma subida e outra na mesma campanha.
+2. Começar no piso que sai do aprendizado (fórmula em `negocio-local.md`) e subir até a verba do plano em degraus de até 20% por dia (velocidade de entrada), com as datas escritas no plano. Depois disso, vale a escala por resultado.
 3. Uma mudança por dia por campanha, no máximo.
 4. **Rede de segurança de 14 dias:** nenhuma campanha é desligada por resultado antes de 14 dias, a não ser por gatilho de anúncio ou rastreamento quebrado.
 5. **Data para escolher:** no dia 14, decidir com os números qual canal e qual campanha ficam com a verba. A data entra no `estado.md` no dia em que o plano começa.
+6. **Regra de parada do canal, escrita no início:** "se em [data] os clientes novos do mês não saírem da faixa do ano anterior, a verba muda de canal (reativação, Google)". A faixa vem do teste do ano anterior (`crm-e-funil.md`).
+
+## Troca de estrutura com rede de segurança
+
+Ao trocar a estrutura (juntar campanhas, mudar evento, campanha nova no lugar da antiga):
+1. A campanha antiga fica ligada com verba menor por 14 dias.
+2. A data da comparação fica marcada no `estado.md` desde o primeiro dia.
+3. A régua é o custo por horário marcado (ou pelo degrau mais alto medido) de cada uma.
+4. **Fica uma só.** Na data, a que perdeu pausa. Nunca as duas para sempre.
+
+## Meta por semana com data de leitura
+
+A conta fica escrita acima da tabela: custo-alvo por evento = custo-alvo da venda x taxa do evento para venda (`crm-e-funil.md`).
+
+| Semana | Data da leitura | Verba | Eventos (meta / real) | Agendamentos (meta / real) | Clientes novos (meta / real) |
+|---|---|---|---|---|---|
+| 1 | AAAA-MM-DD | ... | ... / ... | ... / ... | ... / ... |
+
+Nas 4 primeiras semanas, a meta é hipótese marcada como hipótese (`negocio-local.md`, régua própria).
 
 ## Rotina agendada
 

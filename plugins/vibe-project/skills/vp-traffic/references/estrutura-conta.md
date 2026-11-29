@@ -49,7 +49,7 @@ Regras: o nome do anúncio identifica formato e ângulo sem abrir a peça; a ver
 Sai da fase de aprendizado com cerca de 50 conversões por semana no conjunto. Consequências práticas:
 
 - Conjunto que nunca atinge esse volume vive em aprendizado limitado; a solução costuma ser consolidar conjuntos ou subir um degrau no evento de otimização (ver `sinal-capi.md`), não aumentar lance.
-- Evite reset desnecessário: mudança significativa de orçamento (acima de ~20%/dia), público ou criativo dominante reinicia aprendizado. Agrupe mudanças; não faça microajuste diário.
+- Evite reset desnecessário: mudança significativa de orçamento (acima de 20 a 30% de uma vez), público ou criativo dominante reinicia aprendizado. Regra de verba: 1 mudança por dia por campanha, até 30% (ideal 20%); opção conservadora em `rodada-e-log.md`. Agrupe mudanças; não faça microajuste diário.
 
 ## Checklist antes de subir campanha nova
 

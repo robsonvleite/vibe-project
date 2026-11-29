@@ -45,15 +45,15 @@ Frequência de referência por objetivo: prospecção acima de 2,0 é alerta e a
 
 ## Árvore 3 · Matar, manter ou escalar um anúncio
 
-Pré-condição: o anúncio gastou o suficiente para ser julgado (referência: o teto de corte do `estado.md`, ponto de partida 1,5x a 2x o CPA alvo para lead e 3x em evento raro, nunca antes do gasto mínimo de proteção da peça nova, ou 2.000+ impressões para julgar CTR).
+Pré-condição: o anúncio gastou o suficiente para ser julgado (referência: o teto de corte do `estado.md`, ponto de partida 1,5x a 2x o CPA alvo para lead e 3x em evento raro, nunca antes do gasto mínimo de proteção da peça nova, e nunca antes de 2.000 exibições e 24 horas no ar). Em verba pequena, o anúncio se julga pelo evento intermediário e o evento raro só no nível da campanha, em 7 a 14 dias.
 
 ```
 ├── Gastou o teto de corte sem conversão → matar (pausar), registrar o ângulo
 │   testado para não repetir.
 ├── CPA dentro do alvo e estável há 7+ dias → vencedor. Iterar: 2 a 3
 │   variações do mesmo ângulo na próxima leva. Escalar orçamento da campanha
-│   em degraus de até 20% (acima disso reseta aprendizado), com 7 dias
-│   entre uma subida e outra. Gatilhos em rodada-e-log.md.
+│   até 30% por vez, ideal 20% (acima disso reseta aprendizado), 1 vez
+│   por dia. Gatilhos e opção conservadora em rodada-e-log.md.
 ├── CPA no limite, CTR bom → problema pós-clique ou de oferta. Testar página
 │   antes de matar a peça.
 └── Volume baixo demais para julgar → deixar rodar até o critério de gasto.

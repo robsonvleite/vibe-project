@@ -1,6 +1,6 @@
 # Assumir conta · snapshot, data de corte e passagem
 
-> Verificado em 29/11/2026 · v1.1 · volatilidade: baixa
+> Verificado em 29/11/2026 · v1.2 · volatilidade: baixa
 
 Quando uma conta muda de mãos (agência nova, gestor novo, dono que contrata), o maior risco é perder o que já funcionava e não saber, depois, de quem é cada resultado. O modo ASSUMIR resolve com três peças: um snapshot só de leitura, uma data de corte e uma passagem escrita.
 
@@ -20,6 +20,11 @@ Por campanha ligada:
 - Por conjunto: ID, evento de otimização real (`promoted_object`), público (o targeting inteiro, como veio da API), posicionamentos.
 - Por anúncio ligado: ID, **texto completo**, título, botão (CTA), link de destino com UTM, formato, página e Instagram que assinam.
 - Resultado dos últimos 30 dias por campanha e por anúncio, com o modelo de atribuição anotado.
+
+Casos que pegam quem assume:
+- **Campanha com data de fim passada que o conector ainda mostra como ativa.** Confira o gasto de hoje antes de afirmar que roda. Não mexa sem perguntar.
+- **Campanha criada por terceiro perto da data de corte.** Anote quem, quando e o que otimiza. Vira pendência na passagem.
+- **Anúncio religado em campanha de outro objetivo** vira anúncio novo: o botão precisa bater com o destino (mensagem, site, ligação).
 
 **Leia o texto de cada criativo.** É ali que aparece a promessa esquecida: um preço que mudou, uma promoção que acabou, um bônus que o cliente não oferece mais. Anúncio prometendo o que a loja não cumpre é problema antes de ser otimização.
 
@@ -70,8 +75,9 @@ Rastreamento frágil, promessa velha em anúncio, cartão perto do limite, públ
 
 Às vezes a conta muda a página do Facebook ou o perfil do Instagram que assina os anúncios (rebranding, perfil novo, migração de perfil pessoal para empresarial). Cuidados:
 
+- Anúncio feito de post publicado (ou impulsionado pelo app do Instagram) fica preso à identidade e ao post. Para trocar a página, recrie o criativo a partir da mídia original. Duplicar anúncio de post e trocar o post troca só a legenda: o vídeo continua o antigo.
 - Trocar a identidade de um anúncio publicado, na prática, cria um anúncio novo: curtidas, comentários e compartilhamentos (a prova social) ficam no antigo, e o novo começa o aprendizado do zero.
-- Caminho seguro: **duplicar** o anúncio com a identidade nova e deixar **os dois rostos no mesmo conjunto**, disputando a mesma verba. Critério para tirar o antigo: 14 dias com o novo rodando e o novo no custo-alvo (ou melhor que o antigo) com o gasto mínimo atingido. Aí pausa o antigo. Nunca excluir.
+- Caminho seguro: **duplicar** o anúncio com a identidade nova e deixar **os dois rostos no mesmo conjunto**, disputando a mesma verba. Critério para tirar o antigo: 14 dias ou o gasto mínimo do novo, o que vier por último, com o novo no custo-alvo (ou melhor que o antigo). Aí pausa o antigo. Nunca excluir.
 - Antes, confira no Business Manager se a página e o Instagram novos estão ligados à conta de anúncios e se quem opera tem permissão de anunciar por eles.
 - Públicos de engajamento (quem interagiu com a página ou o perfil antigo) não migram sozinhos. Anote no snapshot quais campanhas dependem deles.
 - Registre a troca no log com a data. Queda nos dias seguintes é esperada e não é diagnóstico.

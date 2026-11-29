@@ -1,6 +1,6 @@
 # API na prática · mudar a conta sem estragar nada
 
-> Verificado em 29/11/2026 · v1.1 · volatilidade: média (comportamento de API e de conector muda a cada versão; confira em `plataforma-2026.md` e no changelog)
+> Verificado em 29/11/2026 · v1.2 · volatilidade: média (comportamento de API e de conector muda a cada versão; confira em `plataforma-2026.md` e no changelog)
 
 Vale para o conector oficial da Meta (MCP), para a Marketing API direta e para conectores de terceiros. Os nomes de ferramenta mudam; as armadilhas são as mesmas.
 
@@ -39,6 +39,7 @@ Observados na operação em 11/2026, pelo conector usado. Podem mudar a qualquer
 - **Post impulsionado criado pelo app do Instagram:** pela API só muda nome, verba e status. Para mudar público ou criativo, recrie como Boost pela API (nasce pausado, com objetivo, público e verba completos) ou como anúncio normal.
 - **Público personalizado:** o conector cria lista de clientes (vazia; a lista sobe no Gerenciador), site, engajamento (Instagram, página, formulário, Instant Experience), app e semelhante. Público de vídeo (quem assistiu X%) e conversão personalizada: só no Gerenciador. A API lê os dois.
 - **Lista de clientes:** o conector não adiciona nem troca pessoas na lista; isso é no Gerenciador.
+- **Anúncio feito de post publicado** (ou impulsionado pelo app do Instagram) fica preso à identidade e ao post. Para trocar a página, recrie o criativo a partir da mídia original. Duplicar anúncio de post e trocar o post troca só a legenda: o vídeo continua o antigo.
 - **Breakdowns opt-in** (desde 03/08/2026): `impression_device`, `hourly_stats_aggregated_by_audience_time_zone` e `frequency_value` voltam vazios em chamada síncrona sem opt-in.
 - Versão da API com data de fim: ver o calendário em `plataforma-2026.md`. Chamada em versão aposentada falha ou muda de comportamento em silêncio.
 
@@ -48,6 +49,6 @@ Observados na operação em 11/2026, pelo conector usado. Podem mudar a qualquer
 - **Nunca token em arquivo.** Token de acesso fica na conexão do conector ou numa variável de ambiente. Nunca no `estado.md`, no log, no código, no commit ou na conversa.
 - **Nunca dado pessoal de lead em log.** Nome, telefone, e-mail e resposta de formulário ficam no CRM. O log guarda contagem.
 - **Nunca inventar número.** Se a leitura falhou, o log diz "leitura falhou" e a decisão espera.
-- **No máximo 4 mudanças por rodada,** 1 de verba por campanha por dia, até 20% por vez (30% só com motivo escrito) e 7 dias entre uma subida e outra na mesma campanha.
+- **No máximo 4 mudanças por rodada,** 1 de verba por campanha por dia, até 30% por vez (ideal 20%). Opção conservadora e velocidade de entrada em `rodada-e-log.md`.
 - **Renomear campanha muda o `utm_campaign`** dos cliques seguintes, se a UTM usa o nome. Avise antes de renomear.
 - **Alguém mexeu por fora** (histórico de atividade mostra outra pessoa)? Registre e pergunte antes de desfazer. Atualização automática de integração (lista atualizada pelo CRM, por exemplo) não é "alguém mexeu".
