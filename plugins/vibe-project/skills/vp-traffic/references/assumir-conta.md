@@ -1,6 +1,6 @@
 # Assumir conta · snapshot, data de corte e passagem
 
-> Verificado em 29/11/2026 · v1.0 · volatilidade: baixa
+> Verificado em 29/11/2026 · v1.1 · volatilidade: baixa
 
 Quando uma conta muda de mãos (agência nova, gestor novo, dono que contrata), o maior risco é perder o que já funcionava e não saber, depois, de quem é cada resultado. O modo ASSUMIR resolve com três peças: um snapshot só de leitura, uma data de corte e uma passagem escrita.
 
@@ -71,7 +71,7 @@ Rastreamento frágil, promessa velha em anúncio, cartão perto do limite, públ
 Às vezes a conta muda a página do Facebook ou o perfil do Instagram que assina os anúncios (rebranding, perfil novo, migração de perfil pessoal para empresarial). Cuidados:
 
 - Trocar a identidade de um anúncio publicado, na prática, cria um anúncio novo: curtidas, comentários e compartilhamentos (a prova social) ficam no antigo, e o novo começa o aprendizado do zero.
-- Caminho seguro: **duplicar** o anúncio com a identidade nova, deixar os dois rodando alguns dias e pausar o antigo quando o novo passar do gasto mínimo. Nunca excluir o antigo.
+- Caminho seguro: **duplicar** o anúncio com a identidade nova e deixar **os dois rostos no mesmo conjunto**, disputando a mesma verba. Critério para tirar o antigo: 14 dias com o novo rodando e o novo no custo-alvo (ou melhor que o antigo) com o gasto mínimo atingido. Aí pausa o antigo. Nunca excluir.
 - Antes, confira no Business Manager se a página e o Instagram novos estão ligados à conta de anúncios e se quem opera tem permissão de anunciar por eles.
 - Públicos de engajamento (quem interagiu com a página ou o perfil antigo) não migram sozinhos. Anote no snapshot quais campanhas dependem deles.
 - Registre a troca no log com a data. Queda nos dias seguintes é esperada e não é diagnóstico.

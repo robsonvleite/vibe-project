@@ -1,6 +1,6 @@
 ---
 name: vp-traffic
-version: 1.0.0
+version: 1.1.0
 description: 'Gestão de tráfego pago com o Claude, do plano à rodada diária. Junta o estado da Meta em 2026 (leilão, Advantage+, atribuição, Pixel e CAPI, criativo, benchmarks com fonte) com a rotina de quem opera conta de cliente: rodada com log e teto diário, revisão semanal com funil até o CRM, auditoria de rastreamento, assumir conta com snapshot e negócio local que vende por agenda ou delivery. Tem 6 modos: ANALISAR (lê, diagnostica e planeja), RODADA (lê, decide, muda, confere e registra), SEMANAL, SINAL, ASSUMIR e ATUALIZAR. O padrão é propor sem executar; mudança em conta real só com ok por escrito. USE ESTA SKILL quando a pessoa digitar /vp-traffic, falar de Meta Ads, anúncio no Facebook ou Instagram, campanha, criativo, custo por lead, pixel, CAPI, verba, relatório de tráfego, cliente novo vindo de anúncio, ou pedir rodada, revisão semanal, auditoria ou plano de tráfego. Funciona sozinha; usa o conector da Meta quando instalado e CSV do Gerenciador quando não.'
 ---
 
@@ -81,8 +81,8 @@ Uma tarefa pode pedir mais de um. Planejar campanha do zero passa por `estrutura
 4. **Objetivo antes de métrica.** Venda, reunião, lead qualificado, lead, seguidor. Nunca compare custo de
    degraus diferentes.
 5. **Evento raro se julga em 7 dias fechados** com gasto mínimo, nunca pelo dia de hoje.
-6. **Mudar devagar.** Verba em até 20% (30% só com motivo), 1 vez por dia por campanha, 24h antes de julgar,
-   no máximo 4 mudanças por rodada.
+6. **Mudar devagar.** Verba em até 20% (30% só com motivo), 1 vez por dia por campanha, 7 dias entre uma
+   subida e outra na mesma campanha, 24h antes de julgar, no máximo 4 mudanças por rodada.
 7. **Toda decisão vai para o log com o número que a sustenta.**
 8. **Recomendações em ordem de impacto e esforço**, com o porquê.
 9. **CBO contra ABO, empilhar interesses e excluir posicionamento não são boa prática.** São heranças de outra
@@ -114,16 +114,23 @@ cria, não edita, não ativa e não pausa nada.
 Funciona numa sessão nova ou numa rotina agendada, sem contexto, porque a memória mora em dois arquivos:
 `estado.md` da conta e o log da rodada. Modelos e fórmulas em `rodada-e-log.md`.
 
-1. **Ler** o `estado.md` (modo, metas, gatilhos, hipóteses) e o último log. Sem `estado.md`, crie o primeiro
-   com a pessoa e pare: a primeira rodada só lê.
+1. **Ler** o `estado.md` (modo, metas, gatilhos, "Leitura atual") e o checklist "Para as próximas rodadas"
+   do último log. Sem `estado.md`, crie o primeiro com a pessoa e pare: a primeira rodada só lê. Log esperado
+   que não existe é rodada perdida: avise e trate o intervalo como janela sem gestor.
 2. **Ler a conta:** ontem e 7 dias fechados por campanha, ritmo de entrega de hoje, gasto do mês contra o teto,
-   teto diário de hoje, projeção do mês, histórico de atividade (quem mexeu).
-3. **Decidir pelos gatilhos escritos:** verba de campanha (sobe, corta, mantém), vigilância de anúncio (pausa,
-   protege, valida), dependência de um anúncio (pedido de substituto). Teto diário vem antes de tudo.
+   teto diário de hoje, projeção do mês, histórico de atividade (pessoa ou integração automática) e rascunhos
+   (só registrar; nunca publicar nem descartar rascunho que a rotina não criou).
+3. **Decidir pelos gatilhos escritos:** fatia mínima do objetivo principal e teto do topo, verba de campanha
+   (sobe abaixo de X, corta acima de Y; ponto de partida 0,8x e 1,2x o custo-alvo, com gasto mínimo perto de
+   5x o alvo em 7 dias), vigilância de anúncio (pausa com ponto de partida 1,5x a 2x o custo-alvo sem
+   resultado para lead e 3x para evento raro, protege peça nova, valida), dependência de um anúncio (pedido de
+   substituto). Teto diário vem antes de tudo. Seguidor se julga à parte, informativo.
 4. **Mudar**, só no modo "decide e executa" ou com o ok da pessoa. No modo padrão, as decisões viram propostas
    numeradas e a rodada para aqui até a aprovação. Como escrever na conta: `api-na-pratica.md`.
-5. **Ler de volta** cada entidade alterada e comparar com o esperado.
-6. **Registrar** o log da rodada e fechar com o feedback curto de 5 linhas (`relatorios.md`).
+5. **Ler de volta** cada entidade alterada e comparar com o esperado. Verba "em processamento" é aceita e
+   conferida na rodada seguinte.
+6. **Registrar** o log da rodada, atualizar no `estado.md` as seções Mês, Campanhas ativas e Leitura atual, e
+   fechar com o feedback curto de 5 linhas (`relatorios.md`).
 
 Rodada de vigilância (meio do dia): só ritmo, teto e gatilhos de anúncio. Verba só em emergência.
 

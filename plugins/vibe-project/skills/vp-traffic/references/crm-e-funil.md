@@ -71,4 +71,5 @@ Quando dá para fazer melhor: desligar o anúncio numa região ou por algumas se
 
 - Público personalizado com quem **não compra há 30 dias ou mais**, numa campanha separada da prospecção (e excluída dela).
 - Anúncio para público personalizado não é mensagem direta: não cai nas regras de disparo em massa (WhatsApp, SMS, e-mail). Ainda assim, a lista só sobe se o negócio tem base legal para usar o contato (consentimento ou relação de cliente, pela LGPD ou lei local) e segue os termos de público personalizado da Meta.
+- O conector cria o público de lista de clientes vazio; subir e trocar as pessoas da lista é no Gerenciador (ver `api-na-pratica.md`).
 - Mede-se por **volta** (cliente antigo comprando de novo), pelo cruzamento acima.

@@ -1,6 +1,6 @@
 # Rodada e log · o ciclo que opera a conta sem perder memória
 
-> Verificado em 29/11/2026 · v1.0 · volatilidade: baixa (é método de operação, muda quando a operação mudar)
+> Verificado em 29/11/2026 · v1.1 · volatilidade: baixa (é método de operação, muda quando a operação mudar)
 
 A rodada é o ciclo curto de quem opera uma conta: **ler, decidir, mudar, ler de volta, registrar.** Ela precisa funcionar numa sessão nova, sem contexto, inclusive numa rotina agendada que roda sozinha de madrugada. Por isso toda a memória mora em dois arquivos: o `estado.md` (o que vale para a conta) e o log (o que aconteceu em cada rodada).
 
@@ -34,13 +34,33 @@ Evento de otimização por campanha: <campanha> -> <evento> (lido no promoted_ob
 Verba do mês: ...    Dia de virada: 1 (ou a data de cobrança do cliente)
 Divisão por canal: prospecção ...% · reativação ...% · Google ...%
 
+Fatia mínima do objetivo principal: verbas de [lead | venda] somam pelo menos ...% do total
+Teto absoluto do topo (alcance, seguidor, vídeo): ... por dia
+
+## Mês (atualizado a cada rodada)
+Gasto até ontem: ...   Teto diário de hoje: ...   Soma das verbas ativas: ...
+Projeção do mês: ...   Resultados do mês: ... (por evento)
+
+## Campanhas ativas
+| ID | Nome curto | Verba atual | Evento | Última mudança de verba |
+|---|---|---|---|---|
+(depois de subir a verba, 7 dias sem nova subida nessa campanha)
+
+## Leitura atual (a próxima rodada lê isto primeiro)
+AAAA-MM-DD HH:MM · o que mudou · o que esperar
+(1 linha por rodada, as mais novas em cima; manter as últimas 10)
+
 ## Metas (derivadas, ver crm-e-funil.md)
 Custo-alvo por venda: ...    Taxa evento -> venda: ...%    Custo-alvo por evento: ...
-Gatilhos por campanha (7 dias fechados, gasto mínimo ...):
-  sobe 20% se custo < X ...   corta 20% se custo > Y ...   entre X e Y: mantém
+Gatilhos por campanha (7 dias fechados, gasto mínimo ... , ponto de partida 5x o custo-alvo):
+  sobe 20% se custo < X (ponto de partida 0,8x o alvo)
+  corta 20% se custo > Y (ponto de partida 1,2x o alvo)
+  entre X e Y: mantém
 Gatilhos por anúncio:
-  pausa se gastou ...x o custo-alvo sem resultado · protege peça nova até gastar ...
+  pausa se gastou ...x o custo-alvo sem resultado (ponto de partida 1,5x a 2x para lead; 3x para evento raro)
+  protege peça nova até gastar ...
   vencedor: no alvo 7 dias com no mínimo ... resultados
+Seguidor (à parte, informativo): custo por seguidor acima de ... dispara alerta
 
 ## Hipóteses em teste
 H1: ... (desde AAAA-MM-DD, ler em AAAA-MM-DD)
@@ -68,7 +88,17 @@ Ontem: gasto ... · resultados ... · custo ...
 7 dias fechados por campanha: <campanha>: gasto ... · resultados ... · custo ... (semana anterior: ...)
 Hoje até agora: gasto ... (ritmo de entrega: normal | lento | acelerado)
 Mês: gasto até ontem ... de ... · teto diário de hoje ... · projeção do mês ...
-Atividade da conta desde a última rodada: <quem mexeu, em quê> (ou "nada")
+Fatia do objetivo principal: ...% do total (mínimo ...%) · topo: ... de teto ...
+Seguidor (informativo, fora da conta do lead): custo por seguidor ... (gatilho ...)
+Atividade da conta desde a última rodada:
+  pessoas: <quem mexeu, em quê> (ou "nada")
+  automático: <integrações, como lista atualizada pelo CRM> (não conta como "alguém mexeu")
+Rascunhos na conta: <lista> (só registrar; não publicar nem descartar rascunho que esta rotina não criou)
+
+## Vigilância por anúncio
+| Anúncio (ID) | Gasto 7d | Acumulado | Resultados 7d | Estado |
+|---|---|---|---|---|
+(estado: protegido · validado · carregando · cansando)
 
 ## Decisões
 1. <ação> em <ID> · porque <número que sustenta> · gatilho: <qual>
@@ -76,13 +106,14 @@ Atividade da conta desde a última rodada: <quem mexeu, em quê> (ou "nada")
 (no máximo 4. "Nenhuma mudança" também é decisão, com o motivo)
 
 ## Lido de volta
-1. <ID>: valor esperado ... · valor lido ... · ok | divergente
+1. <ID>: valor esperado ... · valor lido ... · ok | em processamento | divergente
 
 ## Alertas
 - ...
 
-## Próxima rodada
-Ler: ... · Esperar até: ...
+## Para as próximas rodadas
+1. Conferir <o quê> em <data ou rodada> (ex.: verba da campanha <ID> saiu de "em processamento" para "ativo")
+2. ...
 ```
 
 Regras do log:
@@ -92,12 +123,17 @@ Regras do log:
 
 ## O ciclo da rodada
 
-1. **Ler o `estado.md` e o último log.** Saber o modo, as metas, as hipóteses e o que ficou prometido.
-2. **Ler a conta.** Resultado de ontem e dos 7 dias fechados por campanha, ritmo de entrega de hoje, gasto do mês contra o teto, histórico de atividade (quem mexeu desde a última rodada). Se alguém mexeu na conta por fora, registre e não desfaça sem perguntar.
-3. **Decidir pelos gatilhos escritos.** No máximo 4 mudanças por rodada, 1 mudança de verba por campanha por dia, nunca duas variáveis na mesma campanha ao mesmo tempo.
-4. **Mudar** (só se o modo permitir ou com o ok da pessoa). Detalhes de API em `api-na-pratica.md`.
-5. **Ler de volta.** Buscar de novo cada entidade alterada e conferir que o valor gravado é o esperado. A API às vezes aceita a chamada e grava outra coisa.
-6. **Registrar** o log da rodada e, se mudou meta ou regra, o `estado.md`.
+1. **Ler o `estado.md` e o último log.** Primeiro a "Leitura atual", depois o checklist "Para as próximas rodadas". Saber o modo, as metas, as hipóteses e o que ficou prometido.
+2. **Ler a conta.** Resultado de ontem e dos 7 dias fechados por campanha, ritmo de entrega de hoje, gasto do mês contra o teto, histórico de atividade e rascunhos abertos. No histórico, separe mudança feita por pessoa de atualização automática de integração (lista de clientes atualizada pelo CRM, por exemplo, não é "alguém mexeu"). Se uma pessoa mexeu por fora, registre e não desfaça sem perguntar. Rascunho que a rotina não criou só se registra: nunca publicar nem descartar.
+3. **Checar as fatias.** As verbas do objetivo principal somam pelo menos a fatia mínima do `estado.md`; o topo (alcance, seguidor, vídeo) fica dentro do teto absoluto em valor. Fora disso, a correção entra antes das outras decisões.
+4. **Decidir pelos gatilhos escritos.** No máximo 4 mudanças por rodada, 1 mudança de verba por campanha por dia, nunca duas variáveis na mesma campanha ao mesmo tempo. Depois de subir a verba de uma campanha, 7 dias sem nova subida nela (corte por gatilho continua valendo).
+5. **Mudar** (só se o modo permitir ou com o ok da pessoa). Detalhes de API em `api-na-pratica.md`.
+6. **Ler de volta.** Buscar de novo cada entidade alterada e conferir que o valor gravado é o esperado. A API às vezes aceita a chamada e grava outra coisa. Mudança de verba pode voltar "em processamento": aceite, anote no checklist do log, e a rodada seguinte confere que virou "ativo".
+7. **Registrar** o log da rodada e atualizar no `estado.md` as seções Mês, Campanhas ativas e Leitura atual (e meta ou regra, se mudou).
+
+**Seguidor se julga à parte.** Campanha de seguidor tem gatilho próprio de custo por seguidor, é informativa e fica fora da conta do lead e do custo por resultado da conta.
+
+**Rodada perdida.** Se o log esperado (pela cadência do `estado.md`) não existe, avise no topo do log novo e trate o intervalo como janela sem gestor: nada de conclusões sobre o que "a rodada anterior decidiu". Decisão que ficou atrasada se toma de novo, com os dados de agora, não com os da rodada perdida.
 
 **Tipos de rodada.** Completa: o ciclo inteiro. Vigilância (no meio do dia): só ritmo de entrega, gasto contra o teto e gatilhos de anúncio; mudança de verba só em emergência (gasto disparado, rastreamento parado). Uma cadência comum é 3 por dia: manhã completa, tarde vigilância, noite completa. Conta pequena vive bem com 1 por dia.
 
@@ -132,11 +168,11 @@ Por campanha, com custo por resultado de **7 dias fechados** e gasto mínimo ati
 | Entre X e Y | Mantém |
 | Gasto abaixo do mínimo | Ainda não dá para julgar |
 
-X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de partida comum: X um pouco abaixo do alvo e Y um pouco acima, com uma faixa de "mantém" larga o bastante para não mexer todo dia. Subir verba sempre dentro do teto diário.
+X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de partida: X = 0,8x o alvo e Y = 1,2x o alvo (faixa de "mantém" de uns 40%, larga o bastante para não mexer todo dia). Gasto mínimo para julgar nos 7 dias: perto de 5x o custo-alvo por campanha. Ajuste os multiplicadores depois de 4 semanas, com o que a conta mostrar. Subir verba sempre dentro do teto diário, e depois de subir, 7 dias sem nova subida na mesma campanha.
 
 ## Gatilhos de anúncio: vigiar
 
-- **Pausar** anúncio que gastou acima do teto sem resultado (padrão: 2x o custo-alvo; 3x em evento raro).
+- **Pausar** anúncio que gastou acima do teto sem resultado (ponto de partida: 1,5x a 2x o custo-alvo para lead; 3x para evento raro como reunião ou venda). Nunca antes do gasto mínimo de proteção da peça nova.
 - **Proteger** peça nova até o gasto mínimo. Não pausar antes.
 - **Validar** peça nova que passou do mínimo com resultado: ela sai da proteção e entra na leitura normal.
 - **Dependência:** campanha com um anúncio levando mais da metade do gasto dispara pedido de substituto (`criativo-copy.md`).
@@ -145,8 +181,8 @@ X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de
 ## Plano de verba em degraus (para conta nova ou verba nova)
 
 1. Teto diário e divisão por canal (prospecção, reativação, Google) escritos no `estado.md`.
-2. Começar no piso que sai do aprendizado (fórmula em `negocio-local.md`) e subir no máximo 20% por dia por campanha.
-3. Uma mudança por dia por campanha.
+2. Começar no piso que sai do aprendizado (fórmula em `negocio-local.md`) e subir em degraus de até 20%, com 7 dias entre uma subida e outra na mesma campanha.
+3. Uma mudança por dia por campanha, no máximo.
 4. **Rede de segurança de 14 dias:** nenhuma campanha é desligada por resultado antes de 14 dias, a não ser por gatilho de anúncio ou rastreamento quebrado.
 5. **Data para escolher:** no dia 14, decidir com os números qual canal e qual campanha ficam com a verba. A data entra no `estado.md` no dia em que o plano começa.
 
@@ -154,5 +190,7 @@ X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de
 
 A rodada roda bem como tarefa agendada (cron, agendador do Claude Code ou outro). Para isso:
 - O prompt da rotina aponta para o `estado.md` e diz o tipo de rodada. Exemplo: "Rodada completa da conta em `trafego/<conta>/`. Siga o modo do estado.md. Grave o log."
+- **Rotina na nuvem** (ambiente descartável, que some no fim): passo 0 é trazer o repositório dos arquivos da conta atualizado (`git pull`); passo final é gravar log e `estado.md`, fazer commit e push. Sem push, a próxima rodada não vê nada. O repositório guarda só esses arquivos, sem token e sem dado de lead.
 - No modo "propõe, não executa", a rotina só lê e escreve propostas. Ela nunca aplica nada, mesmo que o prompt peça.
 - A rotina termina com o feedback curto (`relatorios.md`) para a pessoa ler no celular.
+- **Feedback para o dono em horário fixo:** uma rotina separada, num horário combinado, lê o último log e manda as 5 linhas do feedback curto. Ela não lê a conta de novo nem decide nada.

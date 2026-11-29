@@ -84,7 +84,7 @@ Teste sem regra escrita vira opinião depois do fato. Antes de subir a leva, esc
 1. **Hipóteses numeradas.** "H1: oferta direta no primeiro segundo bate o depoimento." Cada anúncio leva no nome o número da hipótese que testa.
 2. **Volume e mistura.** Piso de 8 peças por semana, em pelo menos 3 ângulos. Proporção 3:2: três iteram o vencedor atual (ângulo novo sobre o que já funciona), duas testam conceito novo.
 3. **Onde testar.** Dentro da campanha que já roda, não numa campanha de teste à parte. Em verba pequena, o padrão é 1 campanha, 1 conjunto, 5 a 7 anúncios ativos. Mais que isso divide a entrega e ninguém chega ao gasto mínimo.
-4. **Corte.** Pausar quando o anúncio gastou 2x o custo-alvo sem nenhum resultado, ou quando fecha 7 dias com custo acima de 2x o alvo. Em evento raro (venda, reunião), use 3x no primeiro gatilho. Os números exatos ficam no `estado.md` e valem para todos os anúncios da conta.
+4. **Corte.** Pausar quando o anúncio gastou acima do teto sem nenhum resultado (ponto de partida: 1,5x a 2x o custo-alvo para lead; 3x para evento raro como reunião ou venda), ou quando fecha 7 dias com custo acima de 2x o alvo. Nunca antes do gasto mínimo de proteção da peça nova. Os números exatos ficam no `estado.md` e valem para todos os anúncios da conta (gatilhos em `rodada-e-log.md`).
 5. **Escala.** Vencedor é quem fica no custo-alvo por 7 dias fechados com um mínimo de resultados (defina o mínimo por conta; sem mínimo, um resultado de sorte vira "vencedor").
 6. **Proteção da peça nova.** Anúncio novo não é julgado antes do gasto mínimo. Cortar peça nova no primeiro dia é decidir por ansiedade.
 

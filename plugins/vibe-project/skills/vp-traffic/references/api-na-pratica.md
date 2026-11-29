@@ -1,6 +1,6 @@
 # API na prática · mudar a conta sem estragar nada
 
-> Verificado em 29/11/2026 · v1.0 · volatilidade: média (comportamento de API e de conector muda a cada versão; confira em `plataforma-2026.md` e no changelog)
+> Verificado em 29/11/2026 · v1.1 · volatilidade: média (comportamento de API e de conector muda a cada versão; confira em `plataforma-2026.md` e no changelog)
 
 Vale para o conector oficial da Meta (MCP), para a Marketing API direta e para conectores de terceiros. Os nomes de ferramenta mudam; as armadilhas são as mesmas.
 
@@ -13,12 +13,13 @@ Vale para o conector oficial da Meta (MCP), para a Marketing API direta e para c
 ## Rascunho e publicação
 
 - Em várias ferramentas, a mudança fica em **rascunho** até ser publicada. Rascunho não muda a entrega. Conferir que a publicação aconteceu faz parte da mudança.
+- **Rascunhos que você não criou:** liste a cada rodada e só registre no log. Nunca publique nem descarte rascunho que a rotina não criou: pode ser trabalho de outra pessoa pela metade.
 - **Publique só o que mudou.** Publicar uma campanha inteira por causa de uma verba pode reenviar campos que você não queria tocar e reiniciar o aprendizado.
 - Criação nasce **pausada**. Ativar é uma decisão separada, com ok.
 
 ## Ler de volta, sempre
 
-Depois de cada escrita, busque a entidade de novo e compare o valor gravado com o esperado. A API às vezes aceita a chamada e grava outra coisa (centavos no lugar de reais, verba no nível errado, campo ignorado em silêncio). Divergência vai para o log como alerta e não se tenta de novo às cegas.
+Depois de cada escrita, busque a entidade de novo e compare o valor gravado com o esperado. A API às vezes aceita a chamada e grava outra coisa (centavos no lugar de reais, verba no nível errado, campo ignorado em silêncio). Divergência vai para o log como alerta e não se tenta de novo às cegas. Mudança de verba logo depois de publicar pode voltar "em processamento": aceite, anote no checklist do log, e a rodada seguinte confere que virou "ativo".
 
 Lembre: **valores monetários vão e voltam em centavos** (50,00 = 5000), na moeda da conta.
 
@@ -35,8 +36,9 @@ Ao mudar o público de um conjunto, a API substitui o objeto de targeting inteir
 
 Observados na operação em 11/2026, pelo conector usado. Podem mudar a qualquer versão:
 
-- **Post impulsionado (Boost):** pela API, só dá para mudar nome, verba e status. Público, posicionamento e criativo, só no app ou recriando como anúncio normal.
-- **Público de vídeo** (quem assistiu X% de um vídeo) e **conversão personalizada**: na prática, criados no Gerenciador, não pela API do conector. A API lê os dois.
+- **Post impulsionado criado pelo app do Instagram:** pela API só muda nome, verba e status. Para mudar público ou criativo, recrie como Boost pela API (nasce pausado, com objetivo, público e verba completos) ou como anúncio normal.
+- **Público personalizado:** o conector cria lista de clientes (vazia; a lista sobe no Gerenciador), site, engajamento (Instagram, página, formulário, Instant Experience), app e semelhante. Público de vídeo (quem assistiu X%) e conversão personalizada: só no Gerenciador. A API lê os dois.
+- **Lista de clientes:** o conector não adiciona nem troca pessoas na lista; isso é no Gerenciador.
 - **Breakdowns opt-in** (desde 03/08/2026): `impression_device`, `hourly_stats_aggregated_by_audience_time_zone` e `frequency_value` voltam vazios em chamada síncrona sem opt-in.
 - Versão da API com data de fim: ver o calendário em `plataforma-2026.md`. Chamada em versão aposentada falha ou muda de comportamento em silêncio.
 
@@ -46,6 +48,6 @@ Observados na operação em 11/2026, pelo conector usado. Podem mudar a qualquer
 - **Nunca token em arquivo.** Token de acesso fica na conexão do conector ou numa variável de ambiente. Nunca no `estado.md`, no log, no código, no commit ou na conversa.
 - **Nunca dado pessoal de lead em log.** Nome, telefone, e-mail e resposta de formulário ficam no CRM. O log guarda contagem.
 - **Nunca inventar número.** Se a leitura falhou, o log diz "leitura falhou" e a decisão espera.
-- **No máximo 4 mudanças por rodada,** 1 de verba por campanha por dia, até 20% por vez (30% só com motivo escrito).
+- **No máximo 4 mudanças por rodada,** 1 de verba por campanha por dia, até 20% por vez (30% só com motivo escrito) e 7 dias entre uma subida e outra na mesma campanha.
 - **Renomear campanha muda o `utm_campaign`** dos cliques seguintes, se a UTM usa o nome. Avise antes de renomear.
-- **Alguém mexeu por fora** (histórico de atividade mostra outra pessoa)? Registre e pergunte antes de desfazer.
+- **Alguém mexeu por fora** (histórico de atividade mostra outra pessoa)? Registre e pergunte antes de desfazer. Atualização automática de integração (lista atualizada pelo CRM, por exemplo) não é "alguém mexeu".
