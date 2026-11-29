@@ -33,8 +33,9 @@ Todas são regras nativas do ESLint 9. Nada para baixar, nenhuma regra escrita n
 - Abaixo de 200, a regra briga com código legítimo o tempo todo. Acima de 500, ela para de fazer pressão.
 - **Arquivo de produção: `error`.** Arquivo grande é barato de medir e caro de deixar crescer.
 - **Teste: `warn`.** Teste gigante merece aviso, não bloqueio.
-- **Fora da conta:** arquivos gerados (tipos do banco, catálogos de tradução, saída de build) e arquivos que só
-  reexportam outros (`export * from`), que não têm lógica própria.
+- **Fora da conta:** arquivos gerados (tipos do banco, catálogos de tradução, saída de build), arquivos de dados
+  (seed, fixture, dados de demonstração), arquivos só de declaração de tipos e os que só reexportam outros
+  (`export * from`). Nenhum deles tem lógica própria. Cada exceção entra num bloco da config com o motivo escrito.
 
 ### 2. Nada de `console` direto (`no-console`)
 
@@ -72,7 +73,7 @@ Pressão, não bloqueio. Todas em **`warn`**, só no código de produção:
 Promessa: **nenhum arquivo do projeto muda.** Nada de `--fix`, formatação, instalação, build ou typecheck que
 grave cache dentro do repositório.
 
-1. **Leia o projeto:** gerenciador de pacotes, versão do ESLint, se é TypeScript, onde fica o código, quais
+1. **Leia o projeto:** se é monorepo (e quais pacotes têm lint), gerenciador de pacotes, versão do ESLint, se é TypeScript, onde fica o código, quais
    pastas são tela, qual arquivo exporta o cliente do banco, se existe logger.
 2. **Meça o tamanho dos arquivos.** Liste os arquivos de código versionados e conte as linhas sem as em branco:
    ```bash
