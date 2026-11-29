@@ -1,0 +1,158 @@
+# Rodada e log · o ciclo que opera a conta sem perder memória
+
+> Verificado em 29/11/2026 · v1.0 · volatilidade: baixa (é método de operação, muda quando a operação mudar)
+
+A rodada é o ciclo curto de quem opera uma conta: **ler, decidir, mudar, ler de volta, registrar.** Ela precisa funcionar numa sessão nova, sem contexto, inclusive numa rotina agendada que roda sozinha de madrugada. Por isso toda a memória mora em dois arquivos: o `estado.md` (o que vale para a conta) e o log (o que aconteceu em cada rodada).
+
+## Onde ficam os arquivos
+
+Pergunte à pessoa na primeira rodada. Sem preferência, use:
+
+```
+trafego/<conta>/estado.md
+trafego/<conta>/log/AAAA-MM-DD-HHhMM.md      (um arquivo por rodada)
+```
+
+Fora do repositório do produto do cliente, ou numa pasta ignorada pelo git. Nesses arquivos **nunca** entram: token, senha, nome, telefone ou e-mail de lead. Só números agregados e IDs de campanha, conjunto e anúncio.
+
+## Modelo de `estado.md`
+
+```markdown
+# Estado · <conta>
+Atualizado em: AAAA-MM-DD HH:MM (fuso da conta)
+
+## Modo
+propõe, não executa            <- padrão. Trocar só com o ok por escrito da pessoa, com data:
+                                  "decide e executa, liberado por <quem> em AAAA-MM-DD"
+
+## Conta
+ID da conta: act_...   Moeda: ...   Fuso: ...
+Modelo de atribuição: ...        (padronizado, não trocar sem conversa)
+Evento de otimização por campanha: <campanha> -> <evento> (lido no promoted_object)
+
+## Verba
+Verba do mês: ...    Dia de virada: 1 (ou a data de cobrança do cliente)
+Divisão por canal: prospecção ...% · reativação ...% · Google ...%
+
+## Metas (derivadas, ver crm-e-funil.md)
+Custo-alvo por venda: ...    Taxa evento -> venda: ...%    Custo-alvo por evento: ...
+Gatilhos por campanha (7 dias fechados, gasto mínimo ...):
+  sobe 20% se custo < X ...   corta 20% se custo > Y ...   entre X e Y: mantém
+Gatilhos por anúncio:
+  pausa se gastou ...x o custo-alvo sem resultado · protege peça nova até gastar ...
+  vencedor: no alvo 7 dias com no mínimo ... resultados
+
+## Hipóteses em teste
+H1: ... (desde AAAA-MM-DD, ler em AAAA-MM-DD)
+
+## Regras validadas nesta conta
+- ... (com a data e o número que validou)
+
+## A testar
+- ...
+
+## Pendências com o cliente
+- ...
+```
+
+O `estado.md` muda pouco. Mudou meta, gatilho, modo ou verba: atualize e anote a data.
+
+## Modelo de log por rodada
+
+```markdown
+# Rodada · <conta> · AAAA-MM-DD HH:MM · <completa | vigilância>
+Modo: propõe, não executa
+
+## Leitura
+Ontem: gasto ... · resultados ... · custo ...
+7 dias fechados por campanha: <campanha>: gasto ... · resultados ... · custo ... (semana anterior: ...)
+Hoje até agora: gasto ... (ritmo de entrega: normal | lento | acelerado)
+Mês: gasto até ontem ... de ... · teto diário de hoje ... · projeção do mês ...
+Atividade da conta desde a última rodada: <quem mexeu, em quê> (ou "nada")
+
+## Decisões
+1. <ação> em <ID> · porque <número que sustenta> · gatilho: <qual>
+2. ...
+(no máximo 4. "Nenhuma mudança" também é decisão, com o motivo)
+
+## Lido de volta
+1. <ID>: valor esperado ... · valor lido ... · ok | divergente
+
+## Alertas
+- ...
+
+## Próxima rodada
+Ler: ... · Esperar até: ...
+```
+
+Regras do log:
+- **Toda decisão leva o número que a sustenta**, na mesma linha. Decisão sem número não vai para a conta.
+- No modo "propõe, não executa", a seção **Decisões** vira **Propostas**, numeradas, para a pessoa aprovar uma por uma ("aprovo 1 e 3"). Nada é aplicado antes disso. A rodada seguinte lê o log anterior e confere o que foi aprovado.
+- O log nunca é apagado nem reescrito. Erro se corrige numa rodada nova.
+
+## O ciclo da rodada
+
+1. **Ler o `estado.md` e o último log.** Saber o modo, as metas, as hipóteses e o que ficou prometido.
+2. **Ler a conta.** Resultado de ontem e dos 7 dias fechados por campanha, ritmo de entrega de hoje, gasto do mês contra o teto, histórico de atividade (quem mexeu desde a última rodada). Se alguém mexeu na conta por fora, registre e não desfaça sem perguntar.
+3. **Decidir pelos gatilhos escritos.** No máximo 4 mudanças por rodada, 1 mudança de verba por campanha por dia, nunca duas variáveis na mesma campanha ao mesmo tempo.
+4. **Mudar** (só se o modo permitir ou com o ok da pessoa). Detalhes de API em `api-na-pratica.md`.
+5. **Ler de volta.** Buscar de novo cada entidade alterada e conferir que o valor gravado é o esperado. A API às vezes aceita a chamada e grava outra coisa.
+6. **Registrar** o log da rodada e, se mudou meta ou regra, o `estado.md`.
+
+**Tipos de rodada.** Completa: o ciclo inteiro. Vigilância (no meio do dia): só ritmo de entrega, gasto contra o teto e gatilhos de anúncio; mudança de verba só em emergência (gasto disparado, rastreamento parado). Uma cadência comum é 3 por dia: manhã completa, tarde vigilância, noite completa. Conta pequena vive bem com 1 por dia.
+
+**Esperar 24h para julgar.** Mudança de verba feita hoje só se lê amanhã. Mudar de novo antes disso é mexer no escuro.
+
+## Teto diário dinâmico e projeção do mês
+
+Toda rodada recalcula. Fórmulas:
+
+```
+teto_diário_hoje = (verba_do_mês - gasto_até_ontem) / dias_que_faltam_contando_hoje
+
+projeção_do_mês = gasto_até_ontem + (soma_das_verbas_diárias_ativas x dias_que_faltam_contando_hoje)
+```
+
+Regras:
+- A **soma das verbas diárias ativas nunca passa do teto diário de hoje.** Se passar, a rodada propõe o corte antes de qualquer outra coisa.
+- Projeção acima da verba do mês: alerta. Abaixo em mais de 10%: verba sobrando, que pode ir para quem está abaixo do gatilho de subir.
+- Verba vitalícia ou de período: converta para o equivalente diário antes de somar.
+- A Meta pode gastar até um pouco acima da verba diária num dia e compensar em outros. Por isso a régua é o mês, não o dia isolado.
+
+Exemplo de conta (números de exemplo): verba de 3.000 no mês, gasto até ontem de 1.800, dia 21 de um mês de 30 dias. Faltam 10 dias contando hoje. Teto de hoje = (3.000 - 1.800) / 10 = 120. Se as verbas ativas somam 150, a rodada corta 30 antes de subir qualquer campanha.
+
+## Gatilhos de campanha: escalar, cortar, manter
+
+Por campanha, com custo por resultado de **7 dias fechados** e gasto mínimo atingido:
+
+| Situação | Ação |
+|---|---|
+| Custo abaixo de X | Sobe a verba em até 20% (teto de 30% em caso excepcional, com motivo) |
+| Custo acima de Y | Corta a verba em 20% |
+| Entre X e Y | Mantém |
+| Gasto abaixo do mínimo | Ainda não dá para julgar |
+
+X e Y saem do custo-alvo (ver `crm-e-funil.md`) e ficam no `estado.md`. Ponto de partida comum: X um pouco abaixo do alvo e Y um pouco acima, com uma faixa de "mantém" larga o bastante para não mexer todo dia. Subir verba sempre dentro do teto diário.
+
+## Gatilhos de anúncio: vigiar
+
+- **Pausar** anúncio que gastou acima do teto sem resultado (padrão: 2x o custo-alvo; 3x em evento raro).
+- **Proteger** peça nova até o gasto mínimo. Não pausar antes.
+- **Validar** peça nova que passou do mínimo com resultado: ela sai da proteção e entra na leitura normal.
+- **Dependência:** campanha com um anúncio levando mais da metade do gasto dispara pedido de substituto (`criativo-copy.md`).
+- Pausar, nunca excluir.
+
+## Plano de verba em degraus (para conta nova ou verba nova)
+
+1. Teto diário e divisão por canal (prospecção, reativação, Google) escritos no `estado.md`.
+2. Começar no piso que sai do aprendizado (fórmula em `negocio-local.md`) e subir no máximo 20% por dia por campanha.
+3. Uma mudança por dia por campanha.
+4. **Rede de segurança de 14 dias:** nenhuma campanha é desligada por resultado antes de 14 dias, a não ser por gatilho de anúncio ou rastreamento quebrado.
+5. **Data para escolher:** no dia 14, decidir com os números qual canal e qual campanha ficam com a verba. A data entra no `estado.md` no dia em que o plano começa.
+
+## Rotina agendada
+
+A rodada roda bem como tarefa agendada (cron, agendador do Claude Code ou outro). Para isso:
+- O prompt da rotina aponta para o `estado.md` e diz o tipo de rodada. Exemplo: "Rodada completa da conta em `trafego/<conta>/`. Siga o modo do estado.md. Grave o log."
+- No modo "propõe, não executa", a rotina só lê e escreve propostas. Ela nunca aplica nada, mesmo que o prompt peça.
+- A rotina termina com o feedback curto (`relatorios.md`) para a pessoa ler no celular.
