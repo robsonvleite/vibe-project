@@ -1,9 +1,9 @@
 ---
 name: vp-design-system
-version: 1.0.1
+version: 1.1.0
 author: Robson V. Leite (@robsonvleite)
 license: MIT
-description: "Cria um design system visual completo para um projeto, numa página HTML que serve de referência para você e para a IA: cores com papel (não com matiz), três famílias de fonte com papéis definidos, logos renomeados, componentes, ícones e os dois temas, claro e escuro, com contraste WCAG AA. Tem 2 fluxos: CRIAR (a partir do nome, dos logos e das preferências do projeto) e ESPELHAR (baixa o visual de um site de referência como template). USE ESTA SKILL quando a pessoa digitar /vp-design-system, pedir 'criar design system', 'design system', 'guia de estilo', 'paleta e tipografia do projeto' ou quiser clonar o visual de um site. Funciona sozinha, com Python 3."
+description: "Cria um design system visual completo para um projeto, numa página HTML que serve de referência para você e para a IA: cores com papel (não com matiz), três famílias de fonte com papéis definidos, logos renomeados, componentes, ícones e os dois temas, claro e escuro, com contraste WCAG AA. Comandos: create (criar), a partir do nome, dos logos e das preferências do projeto, e mirror (espelhar), que baixa o visual de um site de referência como template. USE ESTA SKILL quando a pessoa digitar /vp-design-system, pedir \"create a design system\", \"style guide\", \"color palette and typography\", \"clone this site's look\", \"criar design system\", \"guia de estilo\" ou \"paleta e tipografia do projeto\". Funciona sozinha, com Python 3."
 ---
 
 # VP Design System
@@ -120,6 +120,15 @@ templates/design-system/
 | Enviar o HTML avulso (chat, e-mail) | `--embed` | `~1 MB` · arquivo único autossuficiente |
 
 Ajuste fino das imagens no modo `--embed`: `--img-max` (lado máximo em px, padrão 512; `0` mantém o PNG original) e `--img-quality` (padrão 86).
+
+## Comandos
+
+| Comando (padrão) | Em português | O que faz |
+|---|---|---|
+| `/vp-design-system create` | `/vp-design-system criar` | Cria um design system novo |
+| `/vp-design-system mirror` | `/vp-design-system espelhar` | Baixa o visual de um site como template |
+
+A skill entende pedidos em inglês e em português e responde no idioma de quem pediu. Os comandos têm o conjunto completo nos dois idiomas; o inglês é o padrão.
 
 ## Mapa de comandos (`build.py`)
 

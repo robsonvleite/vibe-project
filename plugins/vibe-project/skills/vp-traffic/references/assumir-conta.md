@@ -2,7 +2,7 @@
 
 > Verificado em 29/11/2026 · v1.2 · volatilidade: baixa
 
-Quando uma conta muda de mãos (agência nova, gestor novo, dono que contrata), o maior risco é perder o que já funcionava e não saber, depois, de quem é cada resultado. O modo ASSUMIR resolve com três peças: um snapshot só de leitura, uma data de corte e uma passagem escrita.
+Quando uma conta muda de mãos (agência nova, gestor novo, dono que contrata), o maior risco é perder o que já funcionava e não saber, depois, de quem é cada resultado. O modo TAKEOVER resolve com três peças: um snapshot só de leitura, uma data de corte e uma passagem escrita.
 
 ## 1. Snapshot (só leitura)
 
@@ -45,7 +45,7 @@ Toda comparação futura ("melhorou desde que assumimos") usa essa linha de base
 ## 3. As primeiras 2 semanas
 
 - Modo **propõe, não executa** (padrão de conta nova), mesmo que a pessoa tenha pressa.
-- Não desligue o que está trazendo resultado só porque a estrutura está "errada". Primeiro a auditoria de sinal (modo SINAL), depois as propostas em ordem de impacto.
+- Não desligue o que está trazendo resultado só porque a estrutura está "errada". Primeiro a auditoria de sinal (modo SIGNAL), depois as propostas em ordem de impacto.
 - Mudança grande (reestruturar campanha, trocar evento, trocar atribuição) só depois da semana 2 e com a conversa feita com o cliente.
 - Nada é excluído. O que sai, pausa ou arquiva, para dar para voltar.
 

@@ -1,7 +1,7 @@
 ---
 name: vp-bootstrap
-version: 1.0.1
-description: 'Começa um projeto web do zero, com a base que todo projeto sério precisa desde o primeiro dia. Stack: Next.js (App Router) com TypeScript estrito, Tailwind e shadcn/ui, Supabase (banco, login e storage, com RLS ligado), Zod e React Hook Form, deploy na Vercel. Entrega variáveis de ambiente validadas com Zod (o app nem sobe com chave faltando), um logger estruturado que esconde segredo, os clientes do Supabase separados por lugar (navegador, servidor e admin só no servidor), portões de qualidade, testes, e os documentos que guiam a IA (PRODUCT.md, plan.md, CLAUDE.md). Termina com o projeto rodando local e a próxima tarefa do MVP escrita. USE ESTA SKILL quando a pessoa digitar /vp-bootstrap, pedir "começar um projeto", "criar um app novo", "montar a base do projeto", "novo projeto Next com Supabase" ou descrever uma ideia de produto para começar do zero. Funciona sozinha; não publica nada sem o ok da pessoa.'
+version: 1.1.0
+description: "Começa um projeto web do zero com a base que todo projeto sério precisa no primeiro dia: Next.js (App Router) com TypeScript estrito, Tailwind e shadcn/ui, Supabase com RLS ligado, Zod e React Hook Form, deploy na Vercel. Entrega variáveis de ambiente validadas (o app nem sobe com chave faltando), logger que esconde segredo, clientes do Supabase separados por lugar, portões de qualidade, testes e os documentos que guiam a IA (PRODUCT.md, plan.md, CLAUDE.md). Termina com o projeto rodando local e a próxima tarefa do MVP escrita. USE ESTA SKILL quando a pessoa digitar /vp-bootstrap, pedir \"start a new project\", \"bootstrap an app\", \"new Next.js app with Supabase\", \"começar um projeto\", \"criar um app novo\", \"montar a base do projeto\" ou descrever uma ideia de produto para começar do zero. Funciona sozinha; não publica nada sem o ok da pessoa."
 ---
 
 # vp-bootstrap
@@ -11,6 +11,14 @@ escreveu depois de `/vp-bootstrap` é a descrição do produto.
 
 **A skill monta a base, não o produto inteiro.** Ela termina com o projeto rodando local, a fundação conferida
 e a primeira tarefa do MVP escrita no `plan.md`.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `/vp-bootstrap <descrição do produto>` | Ver abaixo. Sem texto depois, a skill pergunta. |
+
+Um comando só, igual nos dois idiomas. A skill entende pedidos em inglês e em português e responde no idioma de quem pediu.
 
 ## 1. Entender o produto
 

@@ -35,7 +35,7 @@ Regras: número absoluto sempre acompanhado da comparação; nunca celebrar mét
    A conta está saudável / recuperável / estruturalmente errada, e o
    principal motivo.
 
-2. SINAL (sinal-capi.md)
+2. SIGNAL (sinal-capi.md)
    CAPI, deduplicação, EMQ, volume do evento de otimização. Nota por item.
 
 3. ESTRUTURA (estrutura-conta.md)

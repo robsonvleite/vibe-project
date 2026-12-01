@@ -60,9 +60,9 @@ def projeto_da_sessao(sid):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dias', type=int, default=7)
-    ap.add_argument('--sessoes', type=int, default=5)
-    ap.add_argument('--meses', type=int, default=3)
+    ap.add_argument('--days', '--dias', dest='dias', type=int, default=7)
+    ap.add_argument('--sessions', '--sessoes', dest='sessoes', type=int, default=5)
+    ap.add_argument('--months', '--meses', dest='meses', type=int, default=3)
     a = ap.parse_args()
 
     hoje = dt.date.today()

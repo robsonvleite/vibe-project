@@ -1,29 +1,40 @@
 ---
 name: vp-security-audit
-version: 1.0.1
-description: 'Auditoria de segurança de um projeto de software, feita como um engenheiro de segurança faria. Mapeia o sistema, monta o modelo de ameaça, percorre cada porta de entrada (login, permissões, isolamento entre clientes, formulários, webhooks, segredos, dependências, deploy) e entrega achados com prova, severidade, confiança e a correção mínima, mais os pedidos de correção prontos para o primeiro lote. Tem 4 modos: AUDITAR (padrão, só lê), PLANEJAR, CORRIGIR e VERIFICAR. Traz checagens extras para Next.js com Supabase (RLS, chave de admin, server actions) e uma seção para app de saúde nos EUA (HIPAA: dado de paciente, registro de acesso, mínimo necessário e BAA com fornecedores). USE ESTA SKILL quando a pessoa digitar /vp-security-audit, pedir "auditoria de segurança", "revisar a segurança", "meu app está seguro?", "checar HIPAA" ou "preparar para produção". Funciona sozinha; não é aconselhamento jurídico.'
+version: 1.1.0
+description: "Auditoria de segurança de um projeto de software, feita como um engenheiro de segurança faria. Mapeia o sistema, monta o modelo de ameaça, percorre cada porta de entrada (login, permissões, isolamento entre clientes, formulários, webhooks, segredos, dependências, deploy) e entrega achados com prova, severidade e a correção mínima. Comandos: audit (auditar, padrão, só lê), plan (planejar), fix (corrigir) e verify (verificar). Traz checagens para Next.js com Supabase (RLS, chave de admin, server actions) e para app de saúde nos EUA (HIPAA). USE ESTA SKILL quando a pessoa digitar /vp-security-audit, pedir \"security audit\", \"is my app secure?\", \"HIPAA check\", \"production readiness\", \"auditoria de segurança\", \"meu app está seguro?\", \"checar HIPAA\" ou \"preparar para produção\". Funciona sozinha; não é aconselhamento jurídico."
 ---
 
 # vp-security-audit
 
 Encontrar fraquezas concretas, explicar o impacto e preparar correções que dá para verificar. O que a pessoa
-escreveu depois de `/vp-security-audit` define o modo e o escopo. Sem texto: modo **AUDITAR**, no
+escreveu depois de `/vp-security-audit` define o modo e o escopo. Sem texto: modo **AUDIT**, no
 repositório inteiro.
+
+## Comandos
+
+| Comando (padrão) | Em português | O que faz |
+|---|---|---|
+| `/vp-security-audit audit` | `/vp-security-audit auditar` | Investiga e entrega o relatório |
+| `/vp-security-audit plan` | `/vp-security-audit planejar` | Escreve os pedidos de correção, sem aplicar |
+| `/vp-security-audit fix` | `/vp-security-audit corrigir` | Corrige os achados escolhidos |
+| `/vp-security-audit verify` | `/vp-security-audit verificar` | Confere de novo achados específicos |
+
+A skill entende pedidos em inglês e em português e responde no idioma de quem pediu. Os comandos têm o conjunto completo nos dois idiomas; o inglês é o padrão.
 
 ## Os 4 modos
 
 | Modo | O que faz | Muda o projeto? |
 |---|---|---|
-| **AUDITAR** | Investiga e entrega o relatório | Não |
-| **PLANEJAR** | Escreve os pedidos de correção, sem aplicar | Não |
-| **CORRIGIR** | Corrige só os achados ou o lote que a pessoa escolheu | Sim |
-| **VERIFICAR** | Confere de novo achados específicos | Não |
+| **AUDIT** | Investiga e entrega o relatório | Não |
+| **PLAN** | Escreve os pedidos de correção, sem aplicar | Não |
+| **FIX** | Corrige só os achados ou o lote que a pessoa escolheu | Sim |
+| **VERIFY** | Confere de novo achados específicos | Não |
 
 ## Travas (valem em todos os modos)
 
 - **Repositório não é alvo de ataque.** Ter o código não autoriza testar o site no ar. Teste ativo só com
   ambiente, endereços, técnicas, contas de teste e limites autorizados pela pessoa, por escrito.
-- **AUDITAR, PLANEJAR e VERIFICAR não mudam nada:** nem código, nem config, nem dependências, nem lockfile.
+- **AUDIT, PLAN e VERIFY não mudam nada:** nem código, nem config, nem dependências, nem lockfile.
   O único arquivo que nasce é o relatório, fora do repositório.
 - **Segredo nunca aparece.** Não imprima valor de chave, não liste variáveis de ambiente, não use credencial
   achada. Diga onde ela está, nunca o que ela é. Segredo exposto: recomende trocar a chave e revisar o
@@ -159,7 +170,7 @@ pedido traz: os ids, a prova, o comportamento seguro esperado, o escopo exato, o
 a ordem de reler o código e revalidar o achado antes de editar, a correção mínima (sem refatorar o resto, sem
 silenciar alerta, sem afrouxar validação) e o teste de regressão.
 
-No modo **CORRIGIR**, o achado corrigido fica "corrigido, verificação pendente" até os testes passarem. Mudança
+No modo **FIX**, o achado corrigido fica "corrigido, verificação pendente" até os testes passarem. Mudança
 em produção, migração destrutiva, troca de chave, publicação e merge só com autorização explícita.
 
 ## 7. App de saúde nos EUA (HIPAA)

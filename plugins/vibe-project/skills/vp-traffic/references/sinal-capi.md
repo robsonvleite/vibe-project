@@ -45,7 +45,7 @@ Otimizar para compra em conta com 12 vendas por mês é escolher aleatoriedade. 
 4. Volume do evento de otimização caiu abaixo do mínimo? A entrega degrada antes de o custo explodir.
 5. Alguém mudou o modelo de atribuição ou a janela? Ver `plataforma-2026.md`, seção de atribuição.
 
-## Auditoria de sinal e rastreamento (modo SINAL)
+## Auditoria de sinal e rastreamento (modo SIGNAL)
 
 Só leitura. Roda ao assumir conta, quando o resultado fica estranho e uma vez por mês. A pergunta que ela responde: **o que a conta consegue otimizar de verdade com o sinal que tem hoje?**
 

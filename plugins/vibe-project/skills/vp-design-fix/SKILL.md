@@ -1,13 +1,21 @@
 ---
 name: vp-design-fix
-version: 1.0.1
-description: Revisão e correção de design para o Claude Code. Descobre as telas que mudaram (ou usa o alvo que você escreveu), carrega a marca e a tela de referência do projeto, passa cada revisão no lugar certo (hierarquia, espaçamento, tipografia, contraste, dados extremos, acessibilidade e movimento), corrige tudo de uma vez, tira uma rodada de prints em 1440, 390 e 360 e entrega para você aprovar. Nunca faz commit nem push. USE ESTA SKILL quando a pessoa digitar /vp-design-fix (com ou sem alvo depois, como uma rota, um componente ou "o que mudou"), pedir "revisa o design", "arruma essa tela", "deixa isso bonito" ou "confere o layout no celular". Funciona sozinha; usa impeccable, break-ui, web-design-guidelines e agent-browser quando estiverem instalados.
+version: 1.1.0
+description: "Revisão e correção de design para o Claude Code. Descobre as telas que mudaram (ou usa o alvo que você escreveu), carrega a marca e a tela de referência do projeto, passa cada revisão no lugar certo (hierarquia, espaçamento, tipografia, contraste, dados extremos, acessibilidade e movimento), corrige tudo de uma vez, tira uma rodada de prints em 1440, 390 e 360 e entrega para você aprovar. Nunca faz commit nem push. USE ESTA SKILL quando a pessoa digitar /vp-design-fix (com ou sem alvo depois, como uma rota, um componente ou \"what changed\"), pedir \"review the design\", \"fix this screen\", \"make it look good\", \"check the mobile layout\", \"revisa o design\", \"arruma essa tela\" ou \"confere o layout no celular\". Funciona sozinha; usa impeccable, break-ui, web-design-guidelines e agent-browser quando estiverem instalados."
 ---
 
 # vp-design-fix
 
 Verificar e corrigir o design do que foi feito, com as revisões na ordem certa, e só entregar quando estiver
 no nível da marca. O que a pessoa escreveu depois de `/vp-design-fix` é o alvo.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `/vp-design-fix <alvo>` | Ver abaixo. Sem texto depois, a skill pergunta. |
+
+Um comando só, igual nos dois idiomas. A skill entende pedidos em inglês e em português e responde no idioma de quem pediu.
 
 ## Antes de tudo: o que está instalado
 

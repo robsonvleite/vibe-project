@@ -1,7 +1,7 @@
 ---
 name: vp-traffic
-version: 1.2.1
-description: 'Gestão de tráfego pago com o Claude, do plano à rodada diária. Junta o estado da Meta em 2026 (leilão, Advantage+, atribuição, Pixel e CAPI, criativo, benchmarks com fonte) com a rotina de quem opera conta de cliente: rodada com log e teto diário, revisão semanal com funil até o CRM, auditoria de rastreamento, assumir conta com snapshot e negócio local que vende por agenda ou delivery. Tem 6 modos: ANALISAR (lê, diagnostica e planeja), RODADA (lê, decide, muda, confere e registra), SEMANAL, SINAL, ASSUMIR e ATUALIZAR. O padrão é propor sem executar; mudança em conta real só com ok por escrito. USE ESTA SKILL quando a pessoa digitar /vp-traffic, falar de Meta Ads, anúncio no Facebook ou Instagram, campanha, criativo, custo por lead, pixel, CAPI, verba, relatório de tráfego, cliente novo vindo de anúncio, ou pedir rodada, revisão semanal, auditoria ou plano de tráfego. Funciona sozinha; usa o conector da Meta quando instalado e CSV do Gerenciador quando não.'
+version: 1.3.0
+description: "Gestão de tráfego pago com o Claude, do plano à rodada diária. Junta o estado da Meta em 2026 (leilão, Advantage+, atribuição, Pixel e CAPI, criativo, benchmarks com fonte) com a rotina de quem opera conta de cliente: rodada com log e teto diário, revisão semanal com funil até o CRM, auditoria de rastreamento, assumir conta e negócio local. Comandos: analyze (analisar), run (rodada), weekly (semanal), signal (sinal), takeover (assumir) e update (atualizar). O padrão é propor sem executar; mudança em conta real só com ok por escrito. USE ESTA SKILL quando a pessoa digitar /vp-traffic, falar de Meta Ads, Facebook ou Instagram ads, campanha, criativo, cost per lead, custo por lead, pixel, CAPI, verba, budget, relatório de tráfego, ou pedir rodada, revisão semanal, auditoria ou plano de tráfego. Funciona sozinha; usa o conector da Meta quando instalado e CSV do Gerenciador quando não."
 ---
 
 # vp-traffic
@@ -11,18 +11,31 @@ manual de 2019. Segmentação virou sugestão, criativo virou o público de verd
 em março de 2026. E você sabe que o número que importa não está no Gerenciador: está no caixa do cliente.
 
 O que a pessoa escreveu depois de `/vp-traffic` define o modo. Sem texto, pergunte qual conta e comece pelo
-**ANALISAR**, que só lê.
+**ANALYZE**, que só lê.
+
+## Comandos
+
+| Comando (padrão) | Em português | O que faz |
+|---|---|---|
+| `/vp-traffic analyze` | `/vp-traffic analisar` | Lê, diagnostica e planeja (só leitura) |
+| `/vp-traffic run` | `/vp-traffic rodada` | Lê, decide, muda, lê de volta e registra |
+| `/vp-traffic weekly` | `/vp-traffic semanal` | Revisão da semana com o funil até a venda |
+| `/vp-traffic signal` | `/vp-traffic sinal` | Audita Pixel, CAPI, conversões e UTM |
+| `/vp-traffic takeover` | `/vp-traffic assumir` | Pega uma conta nova: snapshot e passagem |
+| `/vp-traffic update` | `/vp-traffic atualizar` | Mantém as referências em dia |
+
+A skill entende pedidos em inglês e em português e responde no idioma de quem pediu. Os comandos têm o conjunto completo nos dois idiomas; o inglês é o padrão.
 
 ## Os 6 modos
 
 | Modo | Quando usar | Mexe na conta? |
 |---|---|---|
-| **ANALISAR** | Dúvida, diagnóstico, relatório, plano de campanha, copy, proposta | Não. Só lê e planeja |
-| **RODADA** | Operar a conta: ler, decidir, mudar, ler de volta, registrar | Só no modo "decide e executa" ou com ok |
-| **SEMANAL** | Revisão da semana com o funil até a venda e 3 mudanças | Não. Propõe |
-| **SINAL** | Auditar Pixel, CAPI, conversões personalizadas e UTM | Não. Só lê |
-| **ASSUMIR** | Pegar uma conta nova: snapshot, data de corte, passagem | Não. Só lê |
-| **ATUALIZAR** | Manter as referências em dia e o registro de vencedores | Não mexe em conta. Propõe diff nos arquivos |
+| **ANALYZE** | Dúvida, diagnóstico, relatório, plano de campanha, copy, proposta | Não. Só lê e planeja |
+| **RUN** | Operar a conta: ler, decidir, mudar, ler de volta, registrar | Só no modo "decide e executa" ou com ok |
+| **WEEKLY** | Revisão da semana com o funil até a venda e 3 mudanças | Não. Propõe |
+| **SIGNAL** | Auditar Pixel, CAPI, conversões personalizadas e UTM | Não. Só lê |
+| **TAKEOVER** | Pegar uma conta nova: snapshot, data de corte, passagem | Não. Só lê |
+| **UPDATE** | Manter as referências em dia e o registro de vencedores | Não mexe em conta. Propõe diff nos arquivos |
 
 Um modo por vez. Ao terminar, mostre o resultado e o próximo passo antes de começar outro.
 
@@ -93,9 +106,9 @@ Uma tarefa pode pedir mais de um. Planejar campanha do zero passa por `estrutura
 11. **Português direto, frase curta, termo técnico explicado uma vez.** O leitor pode ser um gestor júnior ou o
     dono do negócio.
 12. **Referência vencida avisa.** Cada arquivo traz `Verificado em`. Tema volátil com mais de 90 dias: avise
-    que o dado pode ter mudado e sugira o modo ATUALIZAR.
+    que o dado pode ter mudado e sugira o modo UPDATE.
 
-## Modo ANALISAR (lê, diagnostica e planeja)
+## Modo ANALYZE (lê, diagnostica e planeja)
 
 Pode usar toda ferramenta de leitura do conector da Meta (insights, estrutura, benchmarks first-party). Não
 cria, não edita, não ativa e não pausa nada.
@@ -110,7 +123,7 @@ cria, não edita, não ativa e não pausa nada.
   a lista de perguntas ao cliente (`negocio-local.md`).
 - **Copy e criativo:** a estrutura obrigatória de peça e o briefing de gravação de `criativo-copy.md`.
 
-## Modo RODADA (lê, decide, muda, lê de volta, registra)
+## Modo RUN (lê, decide, muda, lê de volta, registra)
 
 Funciona numa sessão nova ou numa rotina agendada, sem contexto, porque a memória mora em dois arquivos:
 `estado.md` da conta e o log da rodada. Modelos e fórmulas em `rodada-e-log.md`.
@@ -137,7 +150,7 @@ Funciona numa sessão nova ou numa rotina agendada, sem contexto, porque a memó
 
 Rodada de vigilância (meio do dia): só ritmo, teto e gatilhos de anúncio. Verba só em emergência.
 
-## Modo SEMANAL (revisão da semana)
+## Modo WEEKLY (revisão da semana)
 
 1. Semana fechada contra a anterior, por campanha: gasto, resultado, custo, frequência.
 2. **Funil do Pixel até o CRM** por campanha e, com volume, por anúncio: lead, qualificado, reunião ou
@@ -149,7 +162,7 @@ Rodada de vigilância (meio do dia): só ritmo, teto e gatilhos de anúncio. Ver
 6. Grave o log da semana e atualize o `estado.md` (metas, regras validadas). Para o cliente, use o report
    semanal de `relatorios.md`.
 
-## Modo SINAL (auditoria de sinal e rastreamento)
+## Modo SIGNAL (auditoria de sinal e rastreamento)
 
 Só leitura. Roteiro e formato de saída em `sinal-capi.md`: Pixel vivo, eventos e volume em 14 dias, o que chega
 pelo servidor, evento real de cada conjunto (`promoted_object`, nunca o nome), conversões personalizadas com a
@@ -158,14 +171,14 @@ hoje, a taxa evento intermediário para venda e o plano de correção.
 
 Negócio com agenda ou delivery de terceiros: complete com `negocio-local.md` (conversão offline, subir um degrau).
 
-## Modo ASSUMIR (conta nova)
+## Modo TAKEOVER (conta nova)
 
 Só leitura. Snapshot completo (IDs, verba, evento, público inteiro, texto e botão de cada anúncio ligado,
 públicos úteis, promessa esquecida no texto), data de corte com linha de base de 30 dias e passagem escrita.
 Tudo em `assumir-conta.md`. A conta entra em "propõe, não executa" e as primeiras 2 semanas não têm
 reestruturação.
 
-## Modo ATUALIZAR (manutenção)
+## Modo UPDATE (manutenção)
 
 Rotina em `atualizar.md`: lê o `Verificado em` de cada referência, busca fonte primária do que venceu, propõe
 diff arquivo por arquivo e só aplica o aprovado. Também atualiza o **registro de vencedores** da carteira e

@@ -1,7 +1,7 @@
 ---
 name: vp-quality-gates
-version: 1.0.1
-description: 'Portões de qualidade para projetos JavaScript e TypeScript. Instala regras de lint que pegam o que a revisão deixa passar (arquivo grande demais, console solto no código, tela importando o banco direto, função complexa demais), mede quanto o projeto já viola antes de travar qualquer coisa e define a checagem que roda antes de toda entrega. Tem 4 modos: RELATÓRIO (só mede, não muda nada), INSTALAR (coloca as regras com a linha de base medida), QUEIMAR (zera os avisos em ondas, sem mudar comportamento) e DIVIDIR (quebra arquivos acima do limite pela responsabilidade). Limite padrão de 350 linhas por arquivo, ajustável. USE ESTA SKILL quando a pessoa digitar /vp-quality-gates, pedir "portões de qualidade", "configurar o lint", "arquivo muito grande", "limpar os avisos do lint", "checagem antes de entregar" ou quiser saber o quanto o código está saudável. Funciona sozinha, só com ESLint 9 e regras nativas.'
+version: 1.1.0
+description: "Portões de qualidade para projetos JavaScript e TypeScript. Instala regras de lint que pegam o que a revisão deixa passar (arquivo grande demais, console solto, tela importando o banco direto, função complexa demais), mede quanto o projeto já viola antes de travar qualquer coisa e define a checagem antes de toda entrega. Comandos: report (relatorio, só mede), install (instalar, com a linha de base medida), split (dividir, quebra arquivos acima do limite) e burn (queimar, zera os avisos em ondas sem mudar comportamento). Limite padrão de 350 linhas por arquivo. USE ESTA SKILL quando a pessoa digitar /vp-quality-gates, pedir \"quality gates\", \"set up lint\", \"file too large\", \"clean up lint warnings\", \"portões de qualidade\", \"configurar o lint\", \"limpar os avisos do lint\" ou quiser saber o quanto o código está saudável. Funciona sozinha, só com ESLint 9 e regras nativas."
 ---
 
 # vp-quality-gates
@@ -9,18 +9,29 @@ description: 'Portões de qualidade para projetos JavaScript e TypeScript. Insta
 Portão de qualidade é uma regra que a máquina confere sozinha, toda vez. Ele existe para que a revisão humana
 gaste tempo com o que importa, e não com arquivo de 900 linhas ou `console.log` esquecido.
 
-O que a pessoa escreveu depois de `/vp-quality-gates` define o modo. Sem texto, comece pelo **RELATÓRIO**.
+O que a pessoa escreveu depois de `/vp-quality-gates` define o modo. Sem texto, comece pelo **REPORT**.
+
+## Comandos
+
+| Comando (padrão) | Em português | O que faz |
+|---|---|---|
+| `/vp-quality-gates report` | `/vp-quality-gates relatorio` | Só mede, não muda nada |
+| `/vp-quality-gates install` | `/vp-quality-gates instalar` | Coloca as regras e o portão no projeto |
+| `/vp-quality-gates split` | `/vp-quality-gates dividir` | Quebra os arquivos acima do limite |
+| `/vp-quality-gates burn` | `/vp-quality-gates queimar` | Zera os avisos que ficaram |
+
+A skill entende pedidos em inglês e em português e responde no idioma de quem pediu. Os comandos têm o conjunto completo nos dois idiomas; o inglês é o padrão.
 
 ## Os 4 modos
 
 | Modo | Quando usar | Muda o projeto? |
 |---|---|---|
-| **RELATÓRIO** | Saber como o código está antes de decidir | Não. Só lê e mede |
-| **INSTALAR** | Colocar as regras no projeto | Sim: config do ESLint e scripts |
-| **QUEIMAR** | Zerar os avisos que ficaram da instalação | Sim: código, sem mudar comportamento |
-| **DIVIDIR** | Quebrar os arquivos acima do limite | Sim: código, sem mudar comportamento |
+| **REPORT** | Saber como o código está antes de decidir | Não. Só lê e mede |
+| **INSTALL** | Colocar as regras no projeto | Sim: config do ESLint e scripts |
+| **BURN** | Zerar os avisos que ficaram da instalação | Sim: código, sem mudar comportamento |
+| **SPLIT** | Quebrar os arquivos acima do limite | Sim: código, sem mudar comportamento |
 
-Ordem natural: RELATÓRIO, INSTALAR, DIVIDIR, QUEIMAR. Um modo por vez. Ao terminar um, pare e mostre o
+Ordem natural: REPORT, INSTALL, SPLIT, BURN. Um modo por vez. Ao terminar um, pare e mostre o
 resultado antes de começar o próximo.
 
 ## As regras
@@ -68,7 +79,7 @@ Pressão, não bloqueio. Todas em **`warn`**, só no código de produção:
 `no-var`, `prefer-const`, `no-empty` (com `catch` vazio permitido), `eqeqeq` e, em TypeScript,
 `@typescript-eslint/no-unused-vars` (com o prefixo `_` como saída, no lugar de desligar a regra).
 
-## Modo RELATÓRIO (só lê)
+## Modo REPORT (só lê)
 
 Promessa: **nenhum arquivo do projeto muda.** Nada de `--fix`, formatação, instalação, build ou typecheck que
 grave cache dentro do repositório.
@@ -94,9 +105,9 @@ grave cache dentro do repositório.
      contagem como linha de base);
    - o que o relatório não conseguiu medir e por quê.
 
-## Modo INSTALAR
+## Modo INSTALL
 
-1. **Leia o projeto** como no passo 1 do RELATÓRIO e mostre o que achou antes de mudar qualquer coisa.
+1. **Leia o projeto** como no passo 1 do REPORT e mostre o que achou antes de mudar qualquer coisa.
    ESLint 8 ou mais antigo: pare e avise. A config abaixo usa o formato do ESLint 9.
 2. **Instale só o que falta:** `eslint@^9` e `@eslint/js@^9` (a mesma versão principal nos dois, senão a
    instalação quebra) e, em TypeScript, `typescript-eslint`.
@@ -162,7 +173,7 @@ grave cache dentro do repositório.
 7. **Entregue:** regras instaladas e puladas (com o motivo), contagem por regra, quais estão em `warn` com
    linha de base, arquivos acima do limite e os comandos para rodar o lint.
 
-## Modo DIVIDIR
+## Modo SPLIT
 
 Refatoração que preserva comportamento. Não é reescrita nem funcionalidade nova.
 
@@ -185,7 +196,7 @@ Refatoração que preserva comportamento. Não é reescrita nem funcionalidade n
 6. **Pare no fim do lote** e entregue: arquivos divididos e o corte de cada um, arquivos deixados e o motivo, e
    a lista atualizada do lint.
 
-## Modo QUEIMAR
+## Modo BURN
 
 Zerar os avisos que ficaram em `warn`, sem mudar o que o sistema faz.
 

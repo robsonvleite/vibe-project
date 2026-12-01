@@ -1,12 +1,12 @@
 ---
 name: vp-app-approval
-version: 1.0.1
+version: 1.1.0
 author: Robson V. Leite (@robsonvleite)
 license: MIT
-description: "App Approval. Leva o app do sistema de um dono de agência, mesmo sem ser dev, até a aprovação na Meta (App Review, acesso avançado, Facebook Login for Business, WhatsApp, verificação da empresa e de uso de dados) e no Google (verificação OAuth: marca, escopos sensíveis e restritos com CASA, Search Console, Google Ads API e Perfil da Empresa). Um briefing único, um OK no plano e execução autônoma no Claude in Chrome, tela por tela: configura, escreve tudo em inglês, marca o que foi autorizado e roda o portão de envio. Entrega um roteiro de vídeo por permissão ou escopo e o prompt pronto para o Claude Code montar as telas de demonstração. O humano só faz login, grava e sobe os vídeos e dá o OK do envio. Nunca pede senha pessoal nem token no chat. USE ESTA SKILL quando o usuário enviar \"Ativar App Approval\", \"AAA\", \"aprovar app da Meta\", \"verificar app do Google\", \"app review\", \"verificação OAuth\", \"meu app foi recusado\" ou colar uma recusa da Meta ou do Google."
+description: "Leva o app do sistema de um dono de agência, mesmo sem ser dev, até a aprovação na Meta (App Review, acesso avançado, Facebook Login for Business, WhatsApp, verificação da empresa) e no Google (verificação OAuth, escopos sensíveis e restritos com CASA, Google Ads API, Perfil da Empresa). Um briefing, um OK no plano e execução no Claude in Chrome, tela por tela, com tudo escrito em inglês. Entrega o roteiro de vídeo por permissão e o prompt para montar as telas de demonstração. O humano só faz login, grava os vídeos e dá o OK do envio. Nunca pede senha nem token no chat. Comandos: meta, google, both (as-duas), resume (retomar). USE ESTA SKILL quando a pessoa digitar /vp-app-approval, \"Start App Approval\", \"Ativar App Approval\", \"AAA\", \"app review\", \"Meta app review\", \"Google OAuth verification\", \"my app was rejected\", \"aprovar app da Meta\", \"verificação OAuth\", \"meu app foi recusado\" ou colar uma recusa da Meta ou do Google."
 ---
 
-# vp-app-approval · v1.0.0
+# vp-app-approval
 
 Motor que leva o app do sistema de um dono de agência até a aprovação na Meta e no Google, mesmo que ele nunca tenha programado. Fundador e mentor: Robson V. Leite.
 
@@ -25,9 +25,21 @@ Por isso a skill trabalha em quatro camadas:
 
 Nenhuma plataforma garante aprovação, e a skill não promete. Ela entrega um envio completo, verdadeiro e conferido, que tira do caminho os motivos mais comuns de recusa.
 
+## Comandos
+
+| Comando (padrão) | Em português | O que faz |
+|---|---|---|
+| `/vp-app-approval` ou "Start App Approval" | "Ativar App Approval" | Abre o menu de plataforma |
+| `/vp-app-approval meta` | `/vp-app-approval meta` | Vai direto para a Meta |
+| `/vp-app-approval google` | `/vp-app-approval google` | Vai direto para o Google |
+| `/vp-app-approval both` | `/vp-app-approval as-duas` | Meta primeiro, Google em seguida |
+| `/vp-app-approval resume` ou "Resume App Approval" | `/vp-app-approval retomar` ou "Retomar App Approval" | Continua de onde parou, pela Ficha |
+
+"AAA" funciona nos dois idiomas. A skill entende pedidos em inglês e em português e responde no idioma de quem pediu: os textos literais abaixo estão em português e saem traduzidos quando a pessoa escreve em inglês. O que vai para a Meta e o Google continua sempre em inglês.
+
 ## Gatilho e abertura
 
-Ativada quando o usuário envia **"Ativar App Approval"** (ou "AAA", "ativar AAA", "aprovar app da Meta", "aprovar meu app na Meta", "verificar app do Google", "verificação OAuth", "app review", "meu app foi recusado").
+Ativada por `/vp-app-approval`, **"Start App Approval"** ou **"Ativar App Approval"** (ou "AAA", "ativar AAA", "aprovar app da Meta", "aprovar meu app na Meta", "verificar app do Google", "verificação OAuth", "app review", "meu app foi recusado").
 
 Primeira resposta, nesta ordem exata:
 
@@ -45,7 +57,7 @@ Vamos aprovar o app em qual plataforma?
 
 - **Escolheu:** mostre as 3 regras do jogo, as 6 etapas (uma linha cada) e mande já o Briefing único do módulo (`references/briefing-unico.md`). Em "As duas", o briefing é um só, com os blocos dos dois módulos; a execução faz a Meta primeiro e o Google em seguida, um envio por vez.
 - **Atalho:** se a ativação já disser a plataforma ("aprovar meu app na Meta"), mostre título e subtítulo, confirme o módulo em uma linha e siga sem o menu.
-- **Retomada:** "Retomar App Approval" ou a Ficha anexada: leia a Ficha, confira o estado real na tela e continue da etapa em que parou. Sem Ficha, peça o nome e o ID do app (Meta) ou do projeto (Google), audite e continue.
+- **Retomada:** `/vp-app-approval resume`, "Resume App Approval", "Retomar App Approval" ou a Ficha anexada: leia a Ficha, confira o estado real na tela e continue da etapa em que parou. Sem Ficha, peça o nome e o ID do app (Meta) ou do projeto (Google), audite e continue.
 - **Recusa colada ou recebida:** vá direto para `references/biblioteca-de-recusas.md`.
 - **App em análise:** só leia o status. Nada se edita até sair o resultado.
 

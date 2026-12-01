@@ -24,7 +24,7 @@ Vale para leitura via conector MCP da Meta e, no que couber, para CSV exportado 
 4. Performance 7/30 dias com os filtros corretos.
 5. Benchmarks first-party.
 6. Erros de entrega.
-7. Saída no template de auditoria de `relatorios.md`. O plano de ação sai pronto para o modo RODADA (ou um humano) executar, sempre com ok.
+7. Saída no template de auditoria de `relatorios.md`. O plano de ação sai pronto para o modo RUN (ou um humano) executar, sempre com ok.
 
 ## Sem MCP (fallback com CSV)
 

@@ -1,7 +1,7 @@
 ---
 name: vp-usage
-version: 1.0.1
-description: "Mostra quanto custam os tokens do Claude Code, em dólar pelo preço de API, por dia, por sessão e por mês, com destaque para a sessão atual. USE ESTA SKILL quando a pessoa digitar /vp-usage ou perguntar 'quanto gastei', 'quanto custou', 'custo de tokens', 'custo da sessão', 'gasto do mês', 'ccusage'. Não confundir com o /usage nativo, que mostra só a porcentagem da assinatura."
+version: 1.1.0
+description: "Mostra quanto custam os tokens do Claude Code, em dólar pelo preço de API, por dia, por sessão e por mês, com destaque para a sessão atual. Opções: --days, --sessions, --months (ou --dias, --sessoes, --meses). USE ESTA SKILL quando a pessoa digitar /vp-usage ou perguntar \"how much did I spend\", \"token cost\", \"session cost\", \"quanto gastei\", \"quanto custou\", \"custo de tokens\", \"custo da sessão\", \"gasto do mês\" ou \"ccusage\". Não confundir com o /usage nativo, que mostra só a porcentagem da assinatura."
 ---
 
 # vp-usage · custo de tokens
@@ -16,10 +16,15 @@ skill carrega, em "Base directory"):
 python3 "<pasta desta skill>/scripts/report.py"
 ```
 
-Opções, se a pessoa pedir outro recorte:
-- `--dias N` · quantos dias na lista diária (padrão 7)
-- `--sessoes N` · quantas sessões mais caras do mês (padrão 5)
-- `--meses N` · quantos meses (padrão 3)
+## Comandos
+
+| Opção (padrão) | Em português | O que faz |
+|---|---|---|
+| `--days N` | `--dias N` | Quantos dias na lista diária (padrão 7) |
+| `--sessions N` | `--sessoes N` | Quantas sessões mais caras do mês (padrão 5) |
+| `--months N` | `--meses N` | Quantos meses (padrão 3) |
+
+Exemplo: `/vp-usage --days 14`. A skill entende pedidos em inglês e em português ("how much did I spend", "quanto gastei") e responde no idioma de quem pediu.
 
 Depois do bloco, no máximo duas linhas:
 1. Se a sessão atual passou de US$ 20, sugira fechar e continuar numa sessão nova
