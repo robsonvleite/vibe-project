@@ -20,6 +20,10 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 </p>
 
 <p align="center">
+  <a href="README.en.md"><strong>Read in English</strong></a>
+</p>
+
+<p align="center">
   <strong>Claude Code</strong> + <strong>claude.ai</strong> · <a href="LICENSE"><strong>MIT</strong></a> · grátis
 </p>
 
@@ -38,6 +42,8 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 | **vp-app-approval** | `/vp-app-approval` | Leva o seu app até a aprovação na Meta e no Google: App Review, verificação OAuth, textos em inglês e roteiro dos vídeos |
 | **vp-traffic** | `/vp-traffic` + o pedido | Tráfego pago na Meta do plano à rodada diária: diagnóstico, rodada com log e teto de verba, revisão semanal até a venda, auditoria do pixel e negócio local |
 | **vp-usage** | `/vp-usage` | Mostra quanto custam os tokens do Claude Code por dia, por sessão e por mês, em dólar pelo preço de API |
+
+**Comandos em inglês, português também.** O padrão de todo comando é em inglês (`/vp-traffic analyze`). Quando uma skill tem comandos, ela traz o conjunto completo também em português (`/vp-traffic analisar`), sem misturar. E toda skill entende o pedido escrito em português e responde no seu idioma.
 
 Novas skills chegam aqui com o tempo. Para recebê-las, rode os dois comandos de [Atualizar](#atualizar).
 
@@ -224,25 +230,27 @@ limpo, para o portão não nascer vermelho.
 
 1. **Comece pelo relatório, que não muda nada:**
    ```text
-   /vp-quality-gates relatório
+   /vp-quality-gates report
    ```
    Você recebe os arquivos acima do limite, do maior para o menor, e as violações de cada regra.
 2. **Instale os portões:**
    ```text
-   /vp-quality-gates instalar
+   /vp-quality-gates install
    ```
    Regra sem violação entra como erro. Regra com violação entra como aviso, com a contagem anotada: essa é a
    linha de base.
 3. **Divida os arquivos grandes,** 3 por vez, cortando pela responsabilidade e sem mudar o comportamento:
    ```text
-   /vp-quality-gates dividir
+   /vp-quality-gates split
    ```
 4. **Zere os avisos** que sobraram, em ondas:
    ```text
-   /vp-quality-gates queimar
+   /vp-quality-gates burn
    ```
 5. **Use o portão de entrega** em toda tarefa: lint, typecheck, testes, build e nenhum arquivo novo acima do
    limite.
+
+Em português, os mesmos comandos: `relatorio`, `instalar`, `dividir` e `queimar`.
 
 ### As regras
 
@@ -281,12 +289,14 @@ ataque e a correção mínima.
    Provável ou Precisa validar).
 4. **Corrija um lote por vez:**
    ```text
-   /vp-security-audit corrigir o lote 1
+   /vp-security-audit fix batch 1
    ```
 5. **Confira a correção:**
    ```text
-   /vp-security-audit verificar SEC-001 e SEC-002
+   /vp-security-audit verify SEC-001 SEC-002
    ```
+
+Comandos: `audit` (o padrão), `plan`, `fix` e `verify`. Em português: `auditar`, `planejar`, `corrigir` e `verificar`.
 
 ### O que ela olha
 
@@ -343,6 +353,10 @@ internet, sem `console.log` espalhado. Ela monta a fundação e para, com a prim
 
 ## 06 / vp-design-system
 
+<p align="center">
+  <img src="docs/assets/vp-design-system.jpg" alt="Uma prancha de design system com amostras de cor, espécimes de fonte, grade de ícones e um componente, metade clara e metade escura." width="1600" loading="lazy" />
+</p>
+
 **O visual do projeto num lugar só, que você e a IA consultam antes de desenhar qualquer tela.**
 
 Para quando cada tela sai com uma cor e uma fonte diferente. Ela monta uma página HTML com as cores pelo papel
@@ -352,7 +366,8 @@ e os dois temas, com contraste conferido. Ou, se você já tem uma referência, 
 ### Como usar, passo a passo
 
 1. **Abra o Claude Code na pasta do projeto** e digite `/vp-design-system`.
-2. **Escolha o fluxo:** criar um novo ou espelhar um site.
+2. **Escolha o fluxo:** `/vp-design-system create` cria um novo; `/vp-design-system mirror` espelha um site.
+   Em português: `criar` e `espelhar`.
 3. **Para criar:** diga o nome do projeto, coloque os logos na pasta que ela indicar e escolha entre as fontes
    e cores que ela sugere.
 4. **Abra a página gerada** e aprove. Daqui para frente, peça à IA para seguir o design system em toda tela nova.
@@ -360,6 +375,10 @@ e os dois temas, com contraste conferido. Ou, se você já tem uma referência, 
 ---
 
 ## 07 / vp-app-approval
+
+<p align="center">
+  <img src="docs/assets/vp-app-approval.jpg" alt="Um celular com o app percorre três postos: a documentação, a câmera dos vídeos e o selo de aprovação aceso no fim." width="1600" loading="lazy" />
+</p>
 
 **Do app recusado ao app aprovado na Meta e no Google, mesmo sem ser dev.**
 
@@ -371,7 +390,8 @@ Você só faz login, grava os vídeos e dá o ok final.
 ### Como usar, passo a passo
 
 1. **Instale o Claude in Chrome** e entre na conta de desenvolvedor da Meta ou no Google Cloud.
-2. **Digite `/vp-app-approval`** ou cole a mensagem de recusa que você recebeu.
+2. **Digite `/vp-app-approval`** (ou `meta`, `google`, `both` depois do comando) ou cole a mensagem de recusa
+   que você recebeu. Para continuar outro dia: `/vp-app-approval resume`. Em português: `as-duas` e `retomar`.
 3. **Responda o briefing único** e aprove o plano.
 4. **Acompanhe a execução.** Ela para só no que é seu: login, gravação e envio dos vídeos, e o ok do envio.
 
@@ -380,6 +400,10 @@ Ela nunca pede senha pessoal nem token no chat.
 ---
 
 ## 08 / vp-traffic
+
+<p align="center">
+  <img src="docs/assets/vp-traffic.jpg" alt="Cartões de anúncio caem num funil de anéis âmbar que termina numa pequena loja, ao lado de um medidor de verba e um diário de bordo." width="1600" loading="lazy" />
+</p>
 
 **Tráfego pago com o Claude: do plano à rodada diária, sempre com o número que sustenta a decisão.**
 
@@ -398,24 +422,24 @@ Por padrão ela só propõe: mexe na conta apenas quando você libera por escrit
 4. **Para operar todo dia,** peça uma rodada. Ela grava um `estado.md` e um log por rodada, que uma rotina
    agendada consegue ler sem contexto.
 
-### Os 6 modos
+### Os 6 comandos
 
-| Modo | Para quê |
-|---|---|
-| **ANALISAR** | Dúvida, diagnóstico, relatório, plano de campanha e copy. Só lê |
-| **RODADA** | Lê, decide, muda, confere e registra, com teto diário de verba e no máximo 4 mudanças |
-| **SEMANAL** | Funil do pixel até a venda, o que aprender e 3 mudanças com hipótese |
-| **SINAL** | Confere pixel, API de conversões, conversões personalizadas e UTM |
-| **ASSUMIR** | Fotografa a conta antes de você pegar de outro gestor, sem quebrar nada |
-| **ATUALIZAR** | Mantém as referências em dia e o registro dos seus criativos vencedores |
+| Comando | Em português | Para quê |
+|---|---|---|
+| `/vp-traffic analyze` | `analisar` | Dúvida, diagnóstico, relatório, plano de campanha e copy. Só lê |
+| `/vp-traffic run` | `rodada` | Lê, decide, muda, confere e registra, com teto diário de verba e no máximo 4 mudanças |
+| `/vp-traffic weekly` | `semanal` | Funil do pixel até a venda, o que aprender e 3 mudanças com hipótese |
+| `/vp-traffic signal` | `sinal` | Confere pixel, API de conversões, conversões personalizadas e UTM |
+| `/vp-traffic takeover` | `assumir` | Fotografa a conta antes de você pegar de outro gestor, sem quebrar nada |
+| `/vp-traffic update` | `atualizar` | Mantém as referências em dia e o registro dos seus criativos vencedores |
 
 ### Exemplos de pedido
 
 ```text
-/vp-traffic audite o sinal do pixel: eventos dos últimos 14 dias e qual evento dá para otimizar
-/vp-traffic rodada completa: ontem, 7 dias por campanha e gasto do mês contra o teto, grave o log
+/vp-traffic signal audite o sinal do pixel: eventos dos últimos 14 dias e qual evento dá para otimizar
+/vp-traffic run rodada completa: ontem, 7 dias por campanha e gasto do mês contra o teto, grave o log
 /vp-traffic cruze os leads do CRM com a agenda pelo telefone: quantos clientes novos vieram de anúncio?
-/vp-traffic monte o plano de uma barbearia com US$ 30 por dia, só como proposta
+/vp-traffic analyze monte o plano de uma barbearia com US$ 30 por dia, só como proposta
 ```
 
 Ela nunca apaga nada (pausa ou arquiva), nunca grava token em arquivo, nunca põe dado pessoal de lead no log
@@ -424,6 +448,10 @@ e nunca inventa número de mercado.
 ---
 
 ## 09 / vp-usage
+
+<p align="center">
+  <img src="docs/assets/vp-usage.jpg" alt="Um terminal solta cubos de token que caem num medidor de vidro, ao lado de um gráfico de barras por dia e uma pilha de moedas." width="1600" loading="lazy" />
+</p>
 
 **Quanto custa o seu Claude Code, em dólar, sem planilha.**
 
@@ -437,8 +465,8 @@ fosse pago por token, não a sua fatura.
 /vp-usage
 ```
 
-Precisa de Python 3 e Node. A primeira vez baixa o ccusage e leva uns 20 segundos. Para outro recorte, peça
-"últimos 14 dias" ou "as 10 sessões mais caras".
+Precisa de Python 3 e Node. A primeira vez baixa o ccusage e leva uns 20 segundos. Para outro recorte:
+`/vp-usage --days 14`, `--sessions 10` ou `--months 6` (em português: `--dias`, `--sessoes`, `--meses`).
 
 ---
 
