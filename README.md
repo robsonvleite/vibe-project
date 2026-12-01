@@ -12,11 +12,11 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 <p align="center">
   <a href="#00--instalar"><strong>INSTALAR →</strong></a>
   &nbsp; · &nbsp;
-  <a href="#01--vp-execute">VP-EXECUTE</a>
+  <a href="#por-onde-começar">POR ONDE COMEÇAR</a>
   &nbsp; · &nbsp;
-  <a href="#02--vp-design-fix">VP-DESIGN-FIX</a>
+  <a href="#07--vp-execute">VP-EXECUTE</a>
   &nbsp; · &nbsp;
-  <a href="#10--perguntas-frequentes">PERGUNTAS</a>
+  <a href="#perguntas-frequentes">PERGUNTAS</a>
 </p>
 
 <p align="center">
@@ -33,19 +33,47 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 
 | Skill | Você digita | O que ela faz |
 |---|---|---|
+| **vp-design-system** | `/vp-design-system` | Cria o design system do projeto numa página HTML (cores, fontes, logos, componentes, claro e escuro) ou espelha o visual de um site de referência |
+| **vp-brand-engine** | `/vp-brand-engine` | Transforma o ZIP do design system numa skill de marca (`[marca]-brand`) que a IA usa em toda peça. Rode antes a vp-design-system |
+| **vp-ail** | `/vp-ail` + o pedido | Frameworks de oferta, preço, leads, copy, retenção e posicionamento, em cards por missão, sem o texto dos livros |
+| **vp-traffic** | `/vp-traffic` + o pedido | Tráfego pago na Meta do plano à rodada diária: diagnóstico, rodada com log e teto de verba, revisão semanal até a venda, auditoria do pixel e negócio local |
+| **vp-checkup** | `/vp-checkup` | 15 perguntas e um PDF de 9 páginas: quanto valor a agência devolve para cada real que cobra |
+| **vp-bootstrap** | `/vp-bootstrap` + a ideia | Começa um projeto Next.js com Supabase, Tailwind e shadcn/ui, com env validado, logger, RLS e os documentos que guiam a IA |
 | **vp-execute** | `/vp-execute` + o objetivo | Vai do objetivo até a entrega testada: brainstorm curto, plano no `plan.md`, execução com subagentes, 5 revisões e relatório final |
 | **vp-design-fix** | `/vp-design-fix` + a tela | Revisa e corrige o design do que mudou, testa com dados extremos e entrega prints em 1440, 390 e 360 para você aprovar |
 | **vp-quality-gates** | `/vp-quality-gates` | Mede a saúde do código e instala portões de lint: limite de 350 linhas por arquivo, nada de `console` solto, tela sem acesso direto ao banco |
 | **vp-security-audit** | `/vp-security-audit` | Auditoria de segurança com prova, severidade e correção mínima; checagens para Supabase e uma seção para app de saúde nos EUA (HIPAA) |
-| **vp-bootstrap** | `/vp-bootstrap` + a ideia | Começa um projeto Next.js com Supabase, Tailwind e shadcn/ui, com env validado, logger, RLS e os documentos que guiam a IA |
-| **vp-design-system** | `/vp-design-system` | Cria o design system do projeto numa página HTML (cores, fontes, logos, componentes, claro e escuro) ou espelha o visual de um site de referência |
 | **vp-app-approval** | `/vp-app-approval` | Leva o seu app até a aprovação na Meta e no Google: App Review, verificação OAuth, textos em inglês e roteiro dos vídeos |
-| **vp-traffic** | `/vp-traffic` + o pedido | Tráfego pago na Meta do plano à rodada diária: diagnóstico, rodada com log e teto de verba, revisão semanal até a venda, auditoria do pixel e negócio local |
 | **vp-usage** | `/vp-usage` | Mostra quanto custam os tokens do Claude Code por dia, por sessão e por mês, em dólar pelo preço de API |
 
 **Comandos em inglês, português também.** O padrão de todo comando é em inglês (`/vp-traffic analyze`). Quando uma skill tem comandos, ela traz o conjunto completo também em português (`/vp-traffic analisar`), sem misturar. E toda skill entende o pedido escrito em português e responde no seu idioma.
 
 Novas skills chegam aqui com o tempo. Para recebê-las, rode os dois comandos de [Atualizar](#atualizar).
+
+---
+
+## Por onde começar
+
+A ordem de uso, do começo da agência até o app no ar:
+
+| # | Etapa | Skill |
+|---|---|---|
+| 1 | Estratégia da agência | vp-ops-engine · exclusiva para assinantes |
+| 2 | Logo da marca | orientação: tenha o logo em PNG com fundo transparente antes de seguir |
+| 3 | Visual | [vp-design-system](#01--vp-design-system) |
+| 4 | Marca como skill | [vp-brand-engine](#02--vp-brand-engine) |
+| 5 | Comercial | vp-sales-engine · exclusiva para assinantes |
+| 6 | Estratégia do cliente | vp-business-engine · exclusiva para assinantes |
+| 7 | Oferta, copy e retenção | [vp-ail](#03--vp-ail) |
+| 8 | Tráfego pago | [vp-traffic](#04--vp-traffic) |
+| 9 | Diagnóstico | [vp-checkup](#05--vp-checkup) |
+
+Para quem constrói app: [vp-bootstrap](#06--vp-bootstrap), [vp-execute](#07--vp-execute),
+[vp-design-fix](#08--vp-design-fix), [vp-quality-gates](#09--vp-quality-gates),
+[vp-security-audit](#10--vp-security-audit), [vp-app-approval](#11--vp-app-approval) e [vp-usage](#12--vp-usage).
+
+As exclusivas não estão neste repositório: são distribuídas aos assinantes do Arsenal da
+[Agência de Valor](https://agenciadevalor.com).
 
 ---
 
@@ -121,7 +149,177 @@ públicas estão instaladas, elas usam cada uma no passo certo:
 
 ---
 
-## 01 / vp-execute
+## 01 / vp-design-system
+
+<p align="center">
+  <img src="docs/assets/vp-design-system.jpg" alt="Uma prancha de design system com amostras de cor, espécimes de fonte, grade de ícones e um componente, metade clara e metade escura." width="1600" loading="lazy" />
+</p>
+
+**O visual do projeto num lugar só, que você e a IA consultam antes de desenhar qualquer tela.**
+
+Para quando cada tela sai com uma cor e uma fonte diferente. Ela monta uma página HTML com as cores pelo papel
+que cumprem (fundo, texto, ação, alerta), três famílias de fonte com função definida, os logos, os componentes
+e os dois temas, com contraste conferido. Ou, se você já tem uma referência, espelha o visual de um site.
+
+### Como usar, passo a passo
+
+1. **Abra o Claude Code na pasta do projeto** e digite `/vp-design-system`.
+2. **Escolha o fluxo:** `/vp-design-system create` cria um novo; `/vp-design-system mirror` espelha um site.
+   Em português: `criar` e `espelhar`.
+3. **Para criar:** diga o nome do projeto, coloque os logos na pasta que ela indicar e escolha entre as fontes
+   e cores que ela sugere.
+4. **Abra a página gerada** e aprove. Daqui para frente, peça à IA para seguir o design system em toda tela nova.
+
+---
+
+## 02 / vp-brand-engine
+
+**Transforma o design system da sua marca numa skill que a IA usa em toda peça.**
+
+**Ordem: rode antes a vp-design-system, depois a vp-brand-engine.** Ela recebe o ZIP do design system, pergunta
+o nome da marca e devolve a `[marca]-brand`, uma skill de identidade visual pronta para instalar: logos
+inventariados, cores, fontes e regras de uso. Daí em diante, todo PDF, carrossel ou página sai na sua marca.
+
+### Como usar, passo a passo
+
+1. **Gere o design system** com `/vp-design-system create` e baixe o ZIP.
+2. **Digite `/vp-brand-engine`** e envie o ZIP.
+3. **Diga o nome da marca.** Ela confere o arquivo, extrai os tokens e monta a skill.
+4. **Instale o `[marca]-brand.zip`** em Configurações > Skills.
+
+Comandos: `/vp-brand-engine` ou "start brand engine". Em português: "ativar brand engine".
+
+---
+
+## 03 / vp-ail
+
+**Os frameworks de negócio dos melhores livros, prontos para aplicar, sem o texto dos livros.**
+
+Oferta e preço, leads, monetização, retenção, copy, posicionamento, conteúdo, venda ao vivo e IA em serviços,
+em cards por missão. Ela entra sozinha quando o pedido bate com uma missão, monta a resposta com os critérios
+dos cards e mostra a conta quando há número. Nomes de frameworks e obras seguem com os autores.
+
+### Como usar, passo a passo
+
+1. **Peça o que precisa,** com ou sem comando:
+   ```text
+   /vp-ail monte a oferta da minha agência para clínicas odontológicas, com garantia e bônus
+   ```
+2. **Audite uma peça pronta** (oferta, proposta, anúncio, página):
+   ```text
+   /vp-ail check <cole a peça>
+   ```
+3. **Sem pedido,** `/vp-ail` mostra as missões disponíveis.
+
+Comandos: `/vp-ail`, `/vp-ail check` e `/vp-ail update`. Em português: `/vp-ail`, `/vp-ail checar` e `/vp-ail atualizar`.
+
+---
+
+## 04 / vp-traffic
+
+<p align="center">
+  <img src="docs/assets/vp-traffic.jpg" alt="Cartões de anúncio caem num funil de anéis âmbar que termina numa pequena loja, ao lado de um medidor de verba e um diário de bordo." width="1600" loading="lazy" />
+</p>
+
+**Tráfego pago com o Claude: do plano à rodada diária, sempre com o número que sustenta a decisão.**
+
+Para quem cuida de anúncio na Meta (o seu ou o de clientes) e quer parar de decidir no olho. Ela conhece a
+plataforma como está em 2026, lê a conta, separa onde quebrou e propõe cada mudança com o número ao lado.
+Por padrão ela só propõe: mexe na conta apenas quando você libera por escrito.
+
+### Como usar, passo a passo
+
+1. **Conecte a conta** pelo conector da Meta no Claude, ou exporte um CSV do Gerenciador de Anúncios.
+2. **Peça o que precisa depois do comando:**
+   ```text
+   /vp-traffic o custo por lead subiu esta semana, separe entrega, clique e conversão e me diga onde quebrou
+   ```
+3. **Leia a proposta.** Cada mudança vem numerada, com o motivo e o número. Aprove só as que quiser ("aprovo 1 e 3").
+4. **Para operar todo dia,** peça uma rodada. Ela grava um `estado.md` e um log por rodada, que uma rotina
+   agendada consegue ler sem contexto.
+
+### Os 6 comandos
+
+| Comando | Em português | Para quê |
+|---|---|---|
+| `/vp-traffic analyze` | `analisar` | Dúvida, diagnóstico, relatório, plano de campanha e copy. Só lê |
+| `/vp-traffic run` | `rodada` | Lê, decide, muda, confere e registra, com teto diário de verba e no máximo 4 mudanças |
+| `/vp-traffic weekly` | `semanal` | Funil do pixel até a venda, o que aprender e 3 mudanças com hipótese |
+| `/vp-traffic signal` | `sinal` | Confere pixel, API de conversões, conversões personalizadas e UTM |
+| `/vp-traffic takeover` | `assumir` | Fotografa a conta antes de você pegar de outro gestor, sem quebrar nada |
+| `/vp-traffic update` | `atualizar` | Mantém as referências em dia e o registro dos seus criativos vencedores |
+
+### Exemplos de pedido
+
+```text
+/vp-traffic signal audite o sinal do pixel: eventos dos últimos 14 dias e qual evento dá para otimizar
+/vp-traffic run rodada completa: ontem, 7 dias por campanha e gasto do mês contra o teto, grave o log
+/vp-traffic cruze os leads do CRM com a agenda pelo telefone: quantos clientes novos vieram de anúncio?
+/vp-traffic analyze monte o plano de uma barbearia com US$ 30 por dia, só como proposta
+```
+
+Ela nunca apaga nada (pausa ou arquiva), nunca grava token em arquivo, nunca põe dado pessoal de lead no log
+e nunca inventa número de mercado.
+
+---
+
+## 05 / vp-checkup
+
+**Quanto valor a sua agência devolve para cada real que cobra.**
+
+São 15 perguntas simples, em 4 blocos: retrato, valor devolvido, risco e demanda. Ela calcula o múltiplo entre
+o valor que a operação devolve e o preço cobrado, e entrega um PDF de 9 páginas com o veredito e o custo
+anual de continuar como está.
+
+### Como usar, passo a passo
+
+1. **Digite `/vp-checkup`** (ou "start checkup"). A primeira pergunta já vem.
+2. **Responda com os números que você já vê no painel.** A conta é dela.
+3. **Confirme cada bloco** e receba o PDF.
+
+Comandos: `/vp-checkup` ou "start checkup". Em português: "ativar checkup" ou "ativar diagnóstico".
+
+---
+
+## 06 / vp-bootstrap
+
+<p align="center">
+  <img src="docs/assets/vp-bootstrap.jpg" alt="Fundação em blocos âmbar com chave, banco de dados e cadeado nos cantos, e a estrutura do primeiro andar pronta para começar." width="1600" loading="lazy" />
+</p>
+
+**A base que todo projeto sério precisa, desde o primeiro dia.**
+
+Para quando você tem uma ideia e quer começar certo: sem chave faltando em produção, sem tabela aberta para a
+internet, sem `console.log` espalhado. Ela monta a fundação e para, com a primeira tarefa do MVP escrita.
+
+### Como usar, passo a passo
+
+1. **Abra o Claude Code na pasta onde o projeto vai nascer.**
+2. **Descreva o produto depois do comando:**
+   ```text
+   /vp-bootstrap agenda online para salões de beleza: o cliente marca o horário e o salão confirma pelo painel
+   ```
+3. **Responda as perguntas do começo.** No máximo 3, só as que mudam a base (tem login? vários clientes no
+   mesmo sistema?).
+4. **Crie o projeto no Supabase e cole as chaves no `.env.local`.** O app recusa subir enquanto faltar alguma,
+   e diz qual.
+5. **Rode `npm run dev`** e siga o `plan.md`: a primeira tarefa do MVP já está lá.
+6. **Dê o ok para o primeiro deploy** quando quiser publicar.
+
+### O que vem pronto
+
+| Peça | O que é |
+|---|---|
+| **Stack** | Next.js (App Router), TypeScript estrito, Tailwind, shadcn/ui, Supabase, Zod, React Hook Form, Vercel |
+| **Env validado** | O app não sobe com variável faltando ou errada, e a chave de admin nunca vai para o navegador |
+| **Logger** | Uma linha de JSON por evento, com nível, escondendo senha, token e chave |
+| **Supabase** | Clientes separados (navegador, servidor, admin), RLS desde a primeira tabela, migrações versionadas |
+| **Qualidade** | Portões da vp-quality-gates, Vitest e os scripts de typecheck, lint, teste e build |
+| **Documentos** | `PRODUCT.md`, `plan.md` com a primeira tarefa, `CLAUDE.md` e `README.md` |
+
+---
+
+## 07 / vp-execute
 
 <p align="center">
   <img src="docs/assets/vp-execute.jpg" alt="Cinco estações em linha: ideia, plano, execução em paralelo, revisão e entrega selada." width="1600" loading="lazy" />
@@ -168,7 +366,7 @@ tudo de uma vez no começo, planeja, executa, revisa e só volta com o trabalho 
 
 ---
 
-## 02 / vp-design-fix
+## 08 / vp-design-fix
 
 <p align="center">
   <img src="docs/assets/vp-design-fix.jpg" alt="Desktop e dois celulares com uma grade de alinhamento âmbar encaixando os blocos da interface." width="1600" loading="lazy" />
@@ -214,7 +412,7 @@ celular cortando, card com faixa vazia. Ela acha, corrige tudo de uma vez e te m
 
 ---
 
-## 03 / vp-quality-gates
+## 09 / vp-quality-gates
 
 <p align="center">
   <img src="docs/assets/vp-quality-gates.jpg" alt="Arquivos de código passam por dois portões âmbar: um mede o tamanho, o outro confere a qualidade; um arquivo fica parado no sinal." width="1600" loading="lazy" />
@@ -265,7 +463,7 @@ Tudo com regras nativas do ESLint 9: nada para baixar além do próprio ESLint.
 
 ---
 
-## 04 / vp-security-audit
+## 10 / vp-security-audit
 
 <p align="center">
   <img src="docs/assets/vp-security-audit.jpg" alt="Um bloco de servidores com várias portas: uma lupa inspeciona uma delas, um cadeado protege outra e um escudo flutua acima." width="1600" loading="lazy" />
@@ -313,68 +511,7 @@ sistema é seguro. A seção HIPAA é um checklist técnico, não aconselhamento
 
 ---
 
-## 05 / vp-bootstrap
-
-<p align="center">
-  <img src="docs/assets/vp-bootstrap.jpg" alt="Fundação em blocos âmbar com chave, banco de dados e cadeado nos cantos, e a estrutura do primeiro andar pronta para começar." width="1600" loading="lazy" />
-</p>
-
-**A base que todo projeto sério precisa, desde o primeiro dia.**
-
-Para quando você tem uma ideia e quer começar certo: sem chave faltando em produção, sem tabela aberta para a
-internet, sem `console.log` espalhado. Ela monta a fundação e para, com a primeira tarefa do MVP escrita.
-
-### Como usar, passo a passo
-
-1. **Abra o Claude Code na pasta onde o projeto vai nascer.**
-2. **Descreva o produto depois do comando:**
-   ```text
-   /vp-bootstrap agenda online para salões de beleza: o cliente marca o horário e o salão confirma pelo painel
-   ```
-3. **Responda as perguntas do começo.** No máximo 3, só as que mudam a base (tem login? vários clientes no
-   mesmo sistema?).
-4. **Crie o projeto no Supabase e cole as chaves no `.env.local`.** O app recusa subir enquanto faltar alguma,
-   e diz qual.
-5. **Rode `npm run dev`** e siga o `plan.md`: a primeira tarefa do MVP já está lá.
-6. **Dê o ok para o primeiro deploy** quando quiser publicar.
-
-### O que vem pronto
-
-| Peça | O que é |
-|---|---|
-| **Stack** | Next.js (App Router), TypeScript estrito, Tailwind, shadcn/ui, Supabase, Zod, React Hook Form, Vercel |
-| **Env validado** | O app não sobe com variável faltando ou errada, e a chave de admin nunca vai para o navegador |
-| **Logger** | Uma linha de JSON por evento, com nível, escondendo senha, token e chave |
-| **Supabase** | Clientes separados (navegador, servidor, admin), RLS desde a primeira tabela, migrações versionadas |
-| **Qualidade** | Portões da vp-quality-gates, Vitest e os scripts de typecheck, lint, teste e build |
-| **Documentos** | `PRODUCT.md`, `plan.md` com a primeira tarefa, `CLAUDE.md` e `README.md` |
-
----
-
-## 06 / vp-design-system
-
-<p align="center">
-  <img src="docs/assets/vp-design-system.jpg" alt="Uma prancha de design system com amostras de cor, espécimes de fonte, grade de ícones e um componente, metade clara e metade escura." width="1600" loading="lazy" />
-</p>
-
-**O visual do projeto num lugar só, que você e a IA consultam antes de desenhar qualquer tela.**
-
-Para quando cada tela sai com uma cor e uma fonte diferente. Ela monta uma página HTML com as cores pelo papel
-que cumprem (fundo, texto, ação, alerta), três famílias de fonte com função definida, os logos, os componentes
-e os dois temas, com contraste conferido. Ou, se você já tem uma referência, espelha o visual de um site.
-
-### Como usar, passo a passo
-
-1. **Abra o Claude Code na pasta do projeto** e digite `/vp-design-system`.
-2. **Escolha o fluxo:** `/vp-design-system create` cria um novo; `/vp-design-system mirror` espelha um site.
-   Em português: `criar` e `espelhar`.
-3. **Para criar:** diga o nome do projeto, coloque os logos na pasta que ela indicar e escolha entre as fontes
-   e cores que ela sugere.
-4. **Abra a página gerada** e aprove. Daqui para frente, peça à IA para seguir o design system em toda tela nova.
-
----
-
-## 07 / vp-app-approval
+## 11 / vp-app-approval
 
 <p align="center">
   <img src="docs/assets/vp-app-approval.jpg" alt="Um celular com o app percorre três postos: a documentação, a câmera dos vídeos e o selo de aprovação aceso no fim." width="1600" loading="lazy" />
@@ -399,55 +536,7 @@ Ela nunca pede senha pessoal nem token no chat.
 
 ---
 
-## 08 / vp-traffic
-
-<p align="center">
-  <img src="docs/assets/vp-traffic.jpg" alt="Cartões de anúncio caem num funil de anéis âmbar que termina numa pequena loja, ao lado de um medidor de verba e um diário de bordo." width="1600" loading="lazy" />
-</p>
-
-**Tráfego pago com o Claude: do plano à rodada diária, sempre com o número que sustenta a decisão.**
-
-Para quem cuida de anúncio na Meta (o seu ou o de clientes) e quer parar de decidir no olho. Ela conhece a
-plataforma como está em 2026, lê a conta, separa onde quebrou e propõe cada mudança com o número ao lado.
-Por padrão ela só propõe: mexe na conta apenas quando você libera por escrito.
-
-### Como usar, passo a passo
-
-1. **Conecte a conta** pelo conector da Meta no Claude, ou exporte um CSV do Gerenciador de Anúncios.
-2. **Peça o que precisa depois do comando:**
-   ```text
-   /vp-traffic o custo por lead subiu esta semana, separe entrega, clique e conversão e me diga onde quebrou
-   ```
-3. **Leia a proposta.** Cada mudança vem numerada, com o motivo e o número. Aprove só as que quiser ("aprovo 1 e 3").
-4. **Para operar todo dia,** peça uma rodada. Ela grava um `estado.md` e um log por rodada, que uma rotina
-   agendada consegue ler sem contexto.
-
-### Os 6 comandos
-
-| Comando | Em português | Para quê |
-|---|---|---|
-| `/vp-traffic analyze` | `analisar` | Dúvida, diagnóstico, relatório, plano de campanha e copy. Só lê |
-| `/vp-traffic run` | `rodada` | Lê, decide, muda, confere e registra, com teto diário de verba e no máximo 4 mudanças |
-| `/vp-traffic weekly` | `semanal` | Funil do pixel até a venda, o que aprender e 3 mudanças com hipótese |
-| `/vp-traffic signal` | `sinal` | Confere pixel, API de conversões, conversões personalizadas e UTM |
-| `/vp-traffic takeover` | `assumir` | Fotografa a conta antes de você pegar de outro gestor, sem quebrar nada |
-| `/vp-traffic update` | `atualizar` | Mantém as referências em dia e o registro dos seus criativos vencedores |
-
-### Exemplos de pedido
-
-```text
-/vp-traffic signal audite o sinal do pixel: eventos dos últimos 14 dias e qual evento dá para otimizar
-/vp-traffic run rodada completa: ontem, 7 dias por campanha e gasto do mês contra o teto, grave o log
-/vp-traffic cruze os leads do CRM com a agenda pelo telefone: quantos clientes novos vieram de anúncio?
-/vp-traffic analyze monte o plano de uma barbearia com US$ 30 por dia, só como proposta
-```
-
-Ela nunca apaga nada (pausa ou arquiva), nunca grava token em arquivo, nunca põe dado pessoal de lead no log
-e nunca inventa número de mercado.
-
----
-
-## 09 / vp-usage
+## 12 / vp-usage
 
 <p align="center">
   <img src="docs/assets/vp-usage.jpg" alt="Um terminal solta cubos de token que caem num medidor de vidro, ao lado de um gráfico de barras por dia e uma pilha de moedas." width="1600" loading="lazy" />
@@ -470,7 +559,7 @@ Precisa de Python 3 e Node. A primeira vez baixa o ccusage e leva uns 20 segundo
 
 ---
 
-## 10 / Perguntas frequentes
+## Perguntas frequentes
 
 **Preciso instalar as ferramentas da tabela "Turbinar"?**
 Não. Cada skill traz o roteiro completo. Com as ferramentas instaladas, a revisão fica mais funda.

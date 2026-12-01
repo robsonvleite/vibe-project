@@ -1,7 +1,7 @@
 {
   "name": "vibe-project",
-  "version": "1.2.0",
-  "description": "Skills do Vibe Project: vp-execute (do objetivo à entrega testada), vp-design-fix (revisão de design com prints), vp-quality-gates (portões de lint e limite de tamanho), vp-security-audit (auditoria com HIPAA), vp-bootstrap (projeto Next.js com Supabase do zero), vp-design-system (design system do projeto), vp-app-approval (aprovação do app na Meta e no Google), vp-traffic (tráfego pago do plano à rodada diária) e vp-usage (custo de tokens do Claude Code).",
+  "version": "1.3.0",
+  "description": "Skills do Vibe Project, by @robsonvleite: vp-design-system, vp-brand-engine, vp-ail (frameworks de oferta e copy), vp-traffic (tráfego pago), vp-checkup (diagnóstico de agência), vp-bootstrap, vp-execute, vp-design-fix, vp-quality-gates, vp-security-audit, vp-app-approval e vp-usage. Comandos em inglês e em português.",
   "author": {
     "name": "Robson V. Leite",
     "url": "https://github.com/robsonvleite"
@@ -17,6 +17,10 @@
     "meta ads",
     "revisão",
     "tráfego",
-    "vibe coding"
+    "vibe coding",
+    "marca",
+    "oferta",
+    "copy",
+    "diagnóstico"
   ]
 }
