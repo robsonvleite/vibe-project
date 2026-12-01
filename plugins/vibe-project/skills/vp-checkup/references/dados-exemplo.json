@@ -1,0 +1,53 @@
+{
+  "_comentario": "Respostas cruas das 15 perguntas + textos escritos por voce. NUNCA preencha valores derivados aqui: multiplo, preco justo, gap, custo anual, concentracao e projecao sao calculados pelo render.py.",
+
+  "marca": "Agência Norte",
+  "nicho": "clínicas odontológicas",
+  "nicho_curto": "Odonto",
+  "n_clientes": 7,
+  "ticket": 2400,
+  "meses_permanencia": 8,
+
+  "vendas_mes": 8,
+  "ticket_venda": 900,
+  "vendas_reativacao": 2,
+  "verba_mes": 3000,
+  "faturamento_cliente": 0,
+
+  "maior_cliente": 4400,
+  "vendas_sem_dono": 0,
+  "entregas_sem_dono": 4,
+
+  "indicacoes": 5,
+  "horas_prospeccao": 0,
+
+  "forcas": [
+    "Nicho definido: odonto, com repertório que a agência generalista não tem",
+    "Contrato mensal em toda a carteira, nada de projeto avulso",
+    "Operação enxuta: poucas pessoas para o faturamento atual",
+    "Entrega boa o bastante para gerar indicação sozinha"
+  ],
+  "gaps": [
+    "Preço único, sem faixa, sem setup e sem variável por resultado",
+    "Nenhum canal de aquisição ativo, nenhuma hora de prospecção na semana",
+    "Valor entregue nunca foi medido nem apresentado ao cliente",
+    "Toda venda depende do dono estar na chamada"
+  ],
+  "controla": ["A qualidade da entrega, que gera a indicação"],
+  "nao_controla": [
+    "Quando a próxima indicação chega",
+    "Quantas chegam em um mês ruim",
+    "Que tipo de cliente vem dentro delas",
+    "Se ela vem no mês em que alguém cancelou"
+  ],
+
+  "leitura_retrato": "A estrutura está de pé. O problema deste relatório não é a sua entrega: é o preço que você colocou nela e o jeito como o cliente chega. As duas coisas são consertáveis sem contratar ninguém, e é exatamente por isso que o custo de não consertar é tão alto.",
+  "leitura_risco": "Não é um problema de volume de trabalho. É que a agência não tem como crescer sem multiplicar você. Enquanto a venda depender do dono, o teto da empresa é a sua agenda, e o risco de cada saída é maior do que parece: sem canal ativo, você não tem prazo para repor o que perdeu.",
+  "leitura_demanda": "Indicação é consequência de entrega boa, e a sua entrega é boa. Mas indicação não é canal: você não decide quando ela chega e não consegue pedir mais dela num mês ruim. Hoje a sua agência não tem demanda, tem sorte recorrente.",
+
+  "gargalo2_tit": "Aquisição 100% passiva",
+  "gargalo2_txt": "Sem canal ativo, o crescimento depende de o mercado lembrar de você. Um mês sem indicação é um mês sem venda, e não existe alavanca para puxar quando o número aperta.",
+  "gargalo3_tit": "O dono é o gargalo",
+  "gargalo3_txt": "Toda venda e mais da metade das decisões de entrega passam por uma pessoa só. Aumentar preço sem resolver isso só aumenta a pressão em cima de você.",
+  "ordem": "01 → 03 → 02"
+}

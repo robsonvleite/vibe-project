@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-800-normal.woff2') format('woff2');font-weight:800;font-style:normal}
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-900-normal.woff2') format('woff2');font-weight:900;font-style:normal}
+@font-face{font-family:Figtree;src:url('{{DIR}}/assets/fonts/figtree-latin-900-italic.woff2') format('woff2');font-weight:900;font-style:italic}
+
+/* Checkup · template {{VERSAO}}
+   Regras: texto mínimo 15px (rodapé legal 12px), nada de espaçador flex entre blocos, fundo de página
+   sólido com textura em SVG, sem box-shadow, altura fixa de 295mm. */
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:210mm 295mm;margin:0}
+html,body{background:#000}
+body{font-family:Figtree,sans-serif;color:#fff;font-size:16px;-webkit-font-smoothing:antialiased}
+
+.pg{width:210mm;height:295mm;background:#000;position:relative;overflow:hidden;page-break-after:always}
+.pg:last-child{page-break-after:auto}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:relative;height:100%;padding:38px 52px 28px;display:flex;flex-direction:column}
+.main{display:flex;flex-direction:column;gap:14px;flex:none}
+
+/* cabeçalho e rodapé */
+.hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.hd .wm{font-size:18px;line-height:1;font-weight:900;letter-spacing:-.02em;color:#fff}
+.hd .wm i{font-style:normal;color:#FFA01A}
+.hd .sec{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.hd .sec b{color:#FFA01A;font-weight:800;margin-right:6px}
+.ft{flex:none;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.6;letter-spacing:.01em;color:rgba(255,255,255,.45)}
+.ft .rw{display:flex;justify-content:space-between;gap:16px}
+.ft .rw:first-child{color:rgba(255,255,255,.6);font-weight:600}
+.ft b{color:#FFA01A;font-weight:900}
+
+/* tipografia */
+.ov{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFA01A;margin-bottom:10px}
+h1{font-size:66px;line-height:.98;font-weight:900;letter-spacing:-.035em}
+h2{font-size:40px;line-height:1.06;font-weight:900;letter-spacing:-.025em}
+h3{font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+em{font-style:normal;color:#FFA01A}
+.lead{font-size:17px;line-height:1.6;color:rgba(255,255,255,.74)}
+.p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.78)}
+.n{font-size:15px;line-height:1.5;color:rgba(255,255,255,.6);margin-top:6px}
+.k{font-size:15px;font-weight:700;color:rgba(255,255,255,.6)}
+.v{font-size:32px;font-weight:900;letter-spacing:-.025em;line-height:1.05;margin-top:6px;white-space:nowrap}
+.v.o,.o{color:#FFA01A}
+.lb{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFA01A;margin-bottom:12px}
+.lb.m{color:rgba(255,255,255,.55)}
+
+/* blocos */
+.card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:4px;padding:18px 20px}
+.card.hi{border-color:rgba(255,160,26,.4);background:rgba(255,160,26,.07)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ib{width:40px;height:40px;border-radius:4px;background:linear-gradient(135deg,#FFA01A,#AA1818);padding:1px;flex:none}
+.ib i{display:flex;width:100%;height:100%;background:#0b0b0b;border-radius:3px;align-items:center;justify-content:center}
+svg.ic{width:20px;height:20px;stroke:#FFA01A;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bul{list-style:none}
+.bul li{font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.8);padding-left:16px;position:relative;margin-bottom:9px}
+.bul li:last-child{margin-bottom:0}
+.bul li:before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;background:#FFA01A;border-radius:1px}
+.bul.mut li:before{background:rgba(255,255,255,.35)}
+
+/* tabelas */
+table{width:100%;border-collapse:collapse}
+th{font-size:15px;font-weight:700;color:rgba(255,255,255,.5);text-align:left;padding:0 0 8px}
+th.r,td.r{text-align:right}
+td{padding:11px 0;border-top:1px solid rgba(255,255,255,.08);font-size:16px;color:rgba(255,255,255,.86);vertical-align:top}
+td.r{font-weight:800;color:#fff;white-space:nowrap;padding-left:16px}
+td .d{font-size:15px;color:rgba(255,255,255,.55);line-height:1.45;margin-top:3px}
+tr.sum td{border-top:1px solid rgba(255,160,26,.4);color:#FFA01A;font-weight:900}
+tr.sum td.r{color:#FFA01A}
+
+/* régua do múltiplo (capa) */
+.scale{position:relative;padding-top:44px}
+.scale .trk{position:relative;height:14px;border-radius:7px;overflow:hidden;display:flex;gap:3px;background:#000}
+.scale .z1{background:#AA1818}
+.scale .z2{background:linear-gradient(90deg,#AA1818,#FFA01A)}
+.scale .z3{background:#FFA01A}
+.scale .mk{position:absolute;top:0;height:66px;width:0;border-left:2px solid #fff}
+.scale .mk span{position:absolute;top:0;left:8px;white-space:nowrap;font-size:16px;font-weight:900;color:#fff;background:#000;padding:3px 9px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.scale .mk.rt span{left:auto;right:8px}
+.scale .tk{position:relative;height:24px;margin-top:8px}
+.scale .tk span{position:absolute;top:0;font-size:15px;font-weight:700;color:rgba(255,255,255,.55);transform:translateX(-50%)}
+.scale .tk span:first-child{transform:none}
+.scale .tk span:last-child{transform:translateX(-100%)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.legend div{font-size:15px;line-height:1.45;color:rgba(255,255,255,.66);padding-left:20px;position:relative}
+.legend div:before{content:'';position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:2px}
+.legend .l1:before{background:#AA1818}.legend .l2:before{background:linear-gradient(90deg,#AA1818,#FFA01A)}.legend .l3:before{background:#FFA01A}
+.legend b{color:#fff;font-weight:800;display:block}
+
+/* linha do tempo (retrato) */
+.tl{display:grid;gap:4px}
+.tl div{height:34px;border-radius:3px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:rgba(255,255,255,.4)}
+.tl div.on{background:linear-gradient(135deg,#FFA01A,#AA1818);border-color:transparent;color:#fff}
+
+
+/* medidores (risco) */
+.meter{display:flex;gap:4px;margin-top:14px}
+.meter i{flex:1;height:14px;border-radius:2px;background:rgba(255,255,255,.1)}
+.meter i.on{background:#FFA01A}
+.split{display:flex;height:14px;border-radius:2px;overflow:hidden;margin-top:14px;background:rgba(255,255,255,.1)}
+.split i{background:#FFA01A;display:block}
+.comp{display:flex;height:22px;border-radius:3px;overflow:hidden;margin-top:12px;gap:3px}
+.comp i{display:block;height:100%}
+.comp .pf{background:rgba(255,255,255,.55)}
+.comp .ef{background:#FFA01A}
+.comp .zr{background:rgba(255,255,255,.06);flex:1}
+.carteira{display:flex;gap:3px;height:46px;margin-top:4px}
+.carteira i{display:flex;align-items:center;justify-content:center;border-radius:3px;background:rgba(255,255,255,.1);font-style:normal;font-size:15px;font-weight:800;color:rgba(255,255,255,.7);overflow:hidden;white-space:nowrap}
+.carteira i.mx{background:#FFA01A;color:#000}
+
+/* origem dos clientes (demanda) */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tile{border-radius:4px;padding:16px 10px;text-align:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.tile.ind{border-color:rgba(255,160,26,.5);background:rgba(255,160,26,.1)}
+.tile svg{width:26px;height:26px;stroke:rgba(255,255,255,.6);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 8px}
+.tile.ind svg{stroke:#FFA01A}
+.tile b{display:block;font-size:17px;font-weight:900;color:rgba(255,255,255,.8)}
+.tile.ind b{color:#FFA01A}
+.tile span{display:block;font-size:15px;color:rgba(255,255,255,.5);margin-top:4px}
+
+/* gargalos e ordem */
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .num{font-size:26px;font-weight:900;color:#FFA01A;line-height:1;min-width:34px;letter-spacing:-.03em}
+.step p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.7);margin-top:6px}
+.flow{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch}
+.flow .ar{display:flex;align-items:center;justify-content:center;color:#FFA01A;font-size:20px;font-weight:900}
+.flow .card{padding:14px 16px}
+.flow .card .k{color:#FFA01A}
+.flow .card h3{font-size:17px;margin-top:4px}
+
+/* projeção */
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;height:184px;align-items:end;padding:0 6px;border-bottom:1px solid rgba(255,255,255,.18);position:relative}
+.chart .gl{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.08)}
+.chart .col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.chart .cv{font-size:18px;font-weight:900;margin-bottom:8px;text-align:center}
+.chart .cb{width:100%;border-radius:3px 3px 0 0}
+.xl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:10px 6px 0}
+.xl div{text-align:center;font-size:15px;color:rgba(255,255,255,.55);line-height:1.4}
+.xl b{display:block;color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px;font-weight:600;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 13px}
+
+/* barras de valor */
+.vb .rw{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:14px;margin-top:12px}
+.vb .rw:first-child{margin-top:0}
+.vb .rw span{font-size:15px;font-weight:700;color:rgba(255,255,255,.8)}
+.vb .rw b{font-size:16px;font-weight:900;text-align:right;white-space:nowrap}
+.vb .tr{height:20px;border-radius:3px;background:rgba(255,255,255,.05)}
+.vb .f{height:100%;border-radius:3px;min-width:4px}
+.vb .f.a{background:linear-gradient(90deg,#FFA01A,#AA1818)}
+.vb .f.b{background:rgba(255,255,255,.5)}
+.vb .f.c{border:2px dashed #FFA01A}
+
+/* auto-ajuste: o script abaixo aplica t0 (tira .extra), t1, t2 e t3 (tira .opt) só na página que não coube */
+.t1 .main{gap:10px}.t1 .card{padding:14px 18px}.t1 .g2,.t1 .g3{gap:10px}.t1 h2{font-size:36px}.t1 .hd{margin-bottom:14px}
+.t2 .bul li{margin-bottom:5px}.t2 td{padding:7px 0}.t2 .p{line-height:1.5}.t2 .lead{font-size:16px;line-height:1.5}.t2 .step p{line-height:1.45}.t2 .n{line-height:1.4}.t2 .tl div{height:28px}
+.t0 .extra{display:none}
+.t3 .opt{display:none}.t3 .tile svg{display:none}
+
+/* CTA */
+.cstep .card{padding:14px 20px}
+.cta{background:linear-gradient(90deg,#FFA01A,#AA1818);border-radius:4px;padding:24px;text-align:center}
+.cta .kk{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.cta .uu{font-size:38px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
+</style></head><body>
+
+<!-- textura e brilhos em SVG (fundo de página sempre sólido) -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".028" stroke-width="1"/></pattern>
+  <radialGradient id="g1" cx="80%" cy="18%" r="60%"><stop offset="0" stop-color="#FFA01A" stop-opacity=".2"/><stop offset=".55" stop-color="#AA1818" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2" cx="8%" cy="96%" r="50%"><stop offset="0" stop-color="#AA1818" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g3" cx="50%" cy="10%" r="70%"><stop offset="0" stop-color="#FFA01A" stop-opacity=".16"/><stop offset=".5" stop-color="#AA1818" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<!-- ============ 1 CAPA ============ -->
+<div class="pg">
+  <svg class="bg"><rect width="100%" height="100%" fill="url(#g1)"/><rect width="100%" height="100%" fill="url(#g2)"/><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+  <svg class="bg" viewBox="0 0 794 1115" style="opacity:.55">
+    <g fill="none" stroke="#FFA01A" stroke-width="1" opacity=".5"><circle cx="640" cy="250" r="170"/><circle cx="640" cy="250" r="120"/><circle cx="640" cy="250" r="72"/><circle cx="640" cy="250" r="30"/></g>
+    <circle cx="640" cy="250" r="6" fill="#FFA01A"/>
+  </svg>
+  <div class="wrap">
+    <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec">Relatório</span></div>
+    <div class="main" style="gap:0">
+      <div class="ov" style="margin-top:124px">Relatório · {{MARCA}} · {{MES_ANO}}</div>
+      <h1>Sua operação<br>entrega <em>{{MULTIPLO}}</em><br>o que cobra.</h1>
+      <p class="lead" style="margin-top:22px;max-width:610px">{{COVER_LEAD}}</p>
+
+      <div class="card" style="margin-top:30px;padding:18px 22px 20px">
+        <div class="lb" style="margin-bottom:0">Régua do múltiplo: valor devolvido sobre preço cobrado</div>
+        {{SCALE_HTML}}
+        <div class="legend">
+          <div class="l1"><b>Abaixo de 1x</b>o cliente vê menos valor do que paga</div>
+          <div class="l2"><b>De 1x a 3x</b>valor sem folga para defender o preço</div>
+          <div class="l3"><b>3x ou mais</b>preço defendido pela conta</div>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-top:12px">
+        <div class="card" style="display:flex;gap:16px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 5-8"/><path d="M17 7h4v4"/></svg></i></div><div><div class="k">Devolve por mês, carteira toda</div><div class="v">{{VAL_MES}}</div></div></div>
+        <div class="card" style="display:flex;gap:16px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M17 7.5C17 5.6 14.8 5 12 5S7 5.9 7 8s2.5 2.7 5 3.4S17 13 17 15.5 14.8 19 12 19s-5-.9-5-2.9"/></svg></i></div><div><div class="k">Fatura por mês</div><div class="v">{{FAT_MES}}</div></div></div>
+        <div class="card hi" style="display:flex;gap:16px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9L2.5 18a1.6 1.6 0 001.4 2.4h16.2A1.6 1.6 0 0021.5 18L13.7 3.9a1.7 1.7 0 00-3 0z"/></svg></i></div><div><div class="k">{{K_MESA}}</div><div class="v o">{{GAP_MES}}</div></div></div>
+        <div class="card" style="display:flex;gap:16px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i></div><div><div class="k">Nicho · {{N_CLIENTES}} clientes ativos</div><div class="v">{{NICHO_CURTO}}</div></div></div>
+      </div>
+    </div>
+    <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 01 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+  </div>
+</div>
+
+<!-- ============ 2 COMO LER ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>02</b>Como ler</span></div>
+  <div class="main">
+    <div><div class="ov">Navegação</div><h2>Quatro eixos, um<br>número em cada um</h2></div>
+    <p class="lead">O Checkup não opina sobre a sua operação. Ele mede quatro coisas, uma por página, e fecha somando o custo de deixar tudo como está.</p>
+
+    <div class="g2">
+      <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></i></div><div><div class="lb" style="margin:0">01 · O retrato</div><h3>Quem você é hoje</h3></div></div>
+        <div class="n" style="margin-top:8px">Nicho, carteira, ticket e permanência. Tudo depois é calculado sobre estes números.</div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:10px;display:flex;align-items:baseline;gap:10px"><span class="v" style="margin:0;font-size:28px">{{PERMANENCIA}}</span><span class="n" style="margin:0">de permanência média</span></div></div>
+      <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><rect x="7" y="12" width="3.2" height="7"/><rect x="13" y="8" width="3.2" height="11"/></svg></i></div><div><div class="lb" style="margin:0">02 · Valor</div><h3>Quanto você devolve</h3></div></div>
+        <div class="n" style="margin-top:8px">Performance e Eficiência somadas por cliente, contra o preço que você cobra.</div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:10px;display:flex;align-items:baseline;gap:10px"><span class="v o" style="margin:0;font-size:28px">{{MULTIPLO}}</span><span class="n" style="margin:0">de múltiplo sobre o preço</span></div></div>
+      <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3.5v5c0 4.6-3.2 8.4-8 9.5-4.8-1.1-8-4.9-8-9.5v-5z"/><path d="M12 9v4"/><path d="M12 16v.4"/></svg></i></div><div><div class="lb" style="margin:0">03 · Risco</div><h3>Onde quebra</h3></div></div>
+        <div class="n" style="margin-top:8px">Concentração da carteira, dependência do dono e o custo de cada saída.</div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:10px;display:flex;align-items:baseline;gap:10px"><span class="v" style="margin:0;font-size:28px">{{PCT_VENDAS}}</span><span class="n" style="margin:0">das vendas passam por você</span></div></div>
+      <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="ib"><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 13 2.5-7h5"/></svg></i></div><div><div class="lb" style="margin:0">04 · Demanda</div><h3>Como o cliente entra</h3></div></div>
+        <div class="n" style="margin-top:8px">A origem das últimas cinco entradas e quanto disso você controla.</div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:10px;display:flex;align-items:baseline;gap:10px"><span class="v" style="margin:0;font-size:28px">{{DEMANDA_SCORE}}</span><span class="n" style="margin:0">entradas fora da indicação</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="lb">Os quatro termos do relatório</div>
+      <div class="g2" style="gap:14px 24px">
+        <div><div class="k" style="color:#fff">Performance</div><div class="n" style="margin-top:3px">O que faz o seu cliente vender mais: fechamentos gerados e base reativada.</div></div>
+        <div><div class="k" style="color:#fff">Eficiência</div><div class="n" style="margin-top:3px">O que faz o seu cliente gastar menos: verba que para de queimar e equipe poupada.</div></div>
+        <div><div class="k" style="color:#fff">Múltiplo</div><div class="n" style="margin-top:3px">Valor devolvido por cliente dividido pelo preço que você cobra dele.</div></div>
+        <div><div class="k" style="color:#fff">Âncora de 3x</div><div class="n" style="margin-top:3px">Régua conservadora: cada real de preço precisa de três reais de valor comprovado.</div></div>
+      </div>
+    </div>
+
+    <div class="card hi"><p class="p"><b style="color:#fff">Como este relatório foi montado.</b> Todos os valores saem das suas próprias respostas, sempre no cenário conservador. Nenhuma estimativa foi inflada para deixar o resultado mais dramático: se o número dói, é porque ele é o seu.</p></div>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 02 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 3 RETRATO ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>03</b>O retrato</span></div>
+  <div class="main">
+    <div><div class="ov">Eixo 01</div><h2>Foi assim que você<br>se descreveu</h2></div>
+
+    <div class="g3">
+      <div class="card"><div class="k">Faturamento / mês</div><div class="v">{{FAT_MES}}</div><div class="n">{{N_CLIENTES}} contratos × {{TICKET}}</div></div>
+      <div class="card"><div class="k">Clientes ativos</div><div class="v">{{N_CLIENTES}}</div><div class="n">nicho: {{NICHO_CURTO}}</div></div>
+      <div class="card"><div class="k">Ticket médio</div><div class="v">{{TICKET}}</div><div class="n">por cliente, por mês</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><div class="lb" style="margin:0">Ciclo de vida do cliente médio</div><div class="k">LTV de <span style="color:#fff;font-weight:900;font-size:20px">{{LTV}}</span></div></div>
+      {{TIMELINE_HTML}}
+      <div class="n opt" style="margin-top:12px">{{TIMELINE_NOTE}}</div>
+    </div>
+
+    <div class="g2">
+      <div class="card"><div class="lb">Forças a preservar</div><ul class="bul">{{LI_FORCAS}}</ul></div>
+      <div class="card"><div class="lb m">Gaps que travam a conta</div><ul class="bul mut">{{LI_GAPS}}</ul></div>
+    </div>
+
+    <div class="card hi"><div class="lb">O que isso significa</div><p class="p">{{LEITURA_RETRATO}}</p></div>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 03 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 4 VALOR ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>04</b>Eixo de valor</span></div>
+  <div class="main">
+    <div><div class="ov">Eixo 02</div><h2>O que a sua operação<br>devolve <em>por cliente</em></h2></div>
+
+    <div class="g2">
+      <div class="card"><div class="lb">Performance · vender mais</div>
+        <table>{{PERF_ROWS}}<tr class="sum"><td>Subtotal</td><td class="r">{{PERF_SUB}}</td></tr></table>
+      </div>
+      <div class="card"><div class="lb">Eficiência · gastar menos</div>
+        <table>{{EFIC_ROWS}}<tr class="sum"><td>Subtotal</td><td class="r">{{EFIC_SUB}}</td></tr></table>
+      </div>
+    </div>
+
+    <div class="card hi">
+      <div style="display:flex;align-items:center;gap:24px">
+        <div style="flex:1"><div style="font-size:46px;font-weight:900;color:#FFA01A;letter-spacing:-.04em;line-height:1">{{VAL_CLIENTE}}</div><div class="n">devolvidos por mês, por cliente, contra {{TICKET}} de preço</div></div>
+        <div style="width:1px;align-self:stretch;background:rgba(255,160,26,.35)"></div>
+        <div style="flex:1"><div style="font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1">{{MULTIPLO_EXATO}}</div><div class="n">múltiplo sobre o preço, no cenário conservador</div></div>
+      </div>
+      <div style="border-top:1px solid rgba(255,160,26,.25);margin-top:16px;padding-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="k" style="color:#fff">De onde vem o valor</div><div class="k">{{COMPOSICAO_TXT}}</div></div>
+        {{COMPOSICAO_HTML}}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lb">Valor, preço e âncora · por cliente / mês</div>
+      {{VALBARS_HTML}}
+      <p class="n opt" style="margin-top:12px">{{VALBARS_NOTE}}</p>
+    </div>
+
+    <div class="extra" style="border-left:3px solid #FFA01A;padding:4px 0 4px 18px"><p class="p" style="color:#fff">R$ 1 economizado é R$ 1 inteiro no caixa do cliente. R$ 1 vendido às vezes vira R$ 0,10 depois de imposto, folha, mídia e CAC.</p></div>
+
+    <p class="n" style="margin-top:0">{{PREMISSAS}}</p>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 04 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 5 RISCO ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>05</b>Eixo de risco</span></div>
+  <div class="main">
+    <div><div class="ov">Eixo 03</div><h2>Onde a operação quebra<br>se <em>uma peça</em> cair</h2></div>
+
+    <div class="g3">
+      <div class="card"><div class="k">Maior cliente</div><div class="v o">{{CONCENTRACAO}}</div><div class="split"><i style="width:{{CONCENTRACAO}}"></i></div><div class="n" style="margin-top:12px">{{NOTA_CONC}}</div></div>
+      <div class="card"><div class="k">Vendas pelo dono</div><div class="v">{{PCT_VENDAS}}</div>{{DOTS_VENDAS}}<div class="n" style="margin-top:12px">{{NOTA_VENDAS}}</div></div>
+      <div class="card"><div class="k">Entregas pelo dono</div><div class="v">{{PCT_ENTREGAS}}</div>{{DOTS_ENTREGAS}}<div class="n" style="margin-top:12px">{{NOTA_ENTREGAS}}</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><div class="lb" style="margin:0">Faturamento em contratos</div><div class="k">{{CARTEIRA_TXT}}</div></div>
+      {{CARTEIRA_HTML}}
+    </div>
+
+    <div class="card"><div class="lb" style="margin-bottom:4px">Custo de cada saída</div>
+      <table>
+        <tr><td>Um cliente médio sai<div class="d">o que ele pagaria no ciclo de vida inteiro</div></td><td class="r">{{LTV}} de LTV</td></tr>
+        <tr><td>O maior cliente sai</td><td class="r">{{MAIOR_CLI_MES}}</td></tr>
+        <tr><td>Dois clientes saem no mesmo trimestre</td><td class="r">{{DOIS_SAEM}}</td></tr>
+        <tr class="sum"><td>Prazo para repor sem canal ativo</td><td class="r">indefinido</td></tr>
+      </table>
+    </div>
+
+    <div class="card hi"><div class="lb">Leitura</div><p class="p">{{LEITURA_RISCO}}</p></div>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 05 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 6 DEMANDA ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>06</b>Eixo de demanda</span></div>
+  <div class="main">
+    <div><div class="ov">Eixo 04</div><h2>De onde vieram os<br>seus <em>últimos 5</em> clientes</h2></div>
+
+    <div class="card">
+      {{TILES_HTML}}
+      <p class="p" style="margin-top:16px;font-size:18px;font-weight:700;color:#fff">{{DEMANDA_FRASE}}</p>
+    </div>
+
+    <div class="g2">
+      <div class="card"><div class="k">Previsibilidade de entrada</div><div class="v o">{{DEMANDA_SCORE}}</div><div class="n">{{NOTA_SCORE}}</div></div>
+      <div class="card"><div class="k">Prospecção ativa por semana</div><div class="v">{{HORAS_PROSPEC}}</div><div class="n">{{NOTA_PROSPEC}}</div></div>
+    </div>
+
+    <div class="g2" style="grid-template-columns:1fr 1.35fr">
+      <div class="card"><div class="lb">Você controla</div><ul class="bul">{{LI_CONTROLA}}</ul></div>
+      <div class="card"><div class="lb m">Você não controla</div><ul class="bul mut">{{LI_NAO_CONTROLA}}</ul></div>
+    </div>
+
+    <div class="card hi"><div class="lb">Leitura</div><p class="p">{{LEITURA_DEMANDA}}</p></div>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 06 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 7 VEREDITO ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>07</b>Veredito</span></div>
+  <div class="main">
+    <div><div class="ov">O resultado</div><h2>Três gargalos, em<br>ordem de <em>custo</em></h2></div>
+
+    <div class="card step"><div class="num">01</div><div><h3>{{GARGALO1_TIT}} <span class="o">· {{GAP_MES}} / mês</span></h3><p>{{GARGALO1_TXT}}</p></div></div>
+    <div class="card step"><div class="num">02</div><div><h3>{{GARGALO2_TIT}}</h3><p>{{GARGALO2_TXT}}</p></div></div>
+    <div class="card step"><div class="num">03</div><div><h3>{{GARGALO3_TIT}}</h3><p>{{GARGALO3_TXT}}</p></div></div>
+
+    <div class="card hi">
+      <div class="lb">Custo de continuar exatamente como está</div>
+      <div style="display:flex;align-items:center;gap:24px">
+        <div style="font-size:60px;font-weight:900;color:#FFA01A;letter-spacing:-.045em;line-height:.9;white-space:nowrap">{{CUSTO_ANO}}</div>
+        <div class="n" style="margin:0">{{CUSTO_DESC}}</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="lb m">Ordem de ataque{{ORDEM_NOTE}}</div>
+      {{ORDEM_HTML}}
+    </div>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 07 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 8 PROJEÇÃO ============ -->
+<div class="pg"><svg class="bg"><rect width="100%" height="100%" fill="url(#grid)"/></svg><div class="wrap">
+  <div class="hd"><span class="wm">Checkup<i>.</i></span><span class="sec"><b>08</b>Projeção</span></div>
+  <div class="main">
+    <div><div class="ov">O outro cenário</div><h2>A mesma carteira, com<br>a conta <em>corrigida</em></h2></div>
+    <p class="lead">Projeção sobre os mesmos {{N_CLIENTES}} clientes e o mesmo time de hoje. Nada aqui depende de contratar, comprar ferramenta ou dobrar entrega: depende de cobrar o que a entrega já vale e de ligar uma entrada previsível.</p>
+
+    <div class="card" style="padding:18px 22px 14px">
+      <div class="lb" style="margin-bottom:16px">Faturamento mensal da operação</div>
+      {{PROJ_CHART_HTML}}
+    </div>
+
+    <div class="g3">
+      <div class="card"><div class="k">Mês 3</div><h3 style="margin-top:6px">Reprecificar a base</h3><div class="n">os mesmos {{N_CLIENTES}} clientes a {{TICKET_ALVO}}, com a conta de valor apresentada antes do preço</div></div>
+      <div class="card"><div class="k">Mês 6</div><h3 style="margin-top:6px">Primeiras entradas ativas</h3><div class="n">{{N_M6}} clientes, com {{NOVOS_M6}} vindos de canal e não de indicação</div></div>
+      <div class="card hi"><div class="k">Mês 12</div><h3 class="o" style="margin-top:6px">{{PROJ_DELTA}} de receita</h3><div class="n">{{N_M12}} clientes a {{TICKET_ALVO}}, com {{NOVOS_M12}} entradas por canal ativo</div></div>
+    </div>
+
+    <div class="card"><div class="lb">O que a projeção não assume</div>
+      <div class="chips"><span class="chip">Contratar vendedor</span><span class="chip">Aumentar a equipe de entrega</span><span class="chip">Nova ferramenta</span><span class="chip">Verba de mídia própria</span><span class="chip">Trocar de nicho</span></div>
+      <p class="n" style="margin-top:12px">O salto entre a primeira barra e a última vem de duas decisões estruturais: preço ancorado em valor e entrada previsível. É o teto dessa conta, não uma promessa de resultado.</p>
+    </div>
+  </div>
+  <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 08 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+</div></div>
+
+<!-- ============ 9 PRÓXIMO PASSO ============ -->
+<div class="pg">
+  <svg class="bg"><rect width="100%" height="100%" fill="url(#g3)"/><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+  <div class="wrap">
+    <div class="main" style="gap:0">
+      <div class="wm" style="font-size:40px;line-height:1;font-weight:900;letter-spacing:-.03em;color:#fff">Checkup<span style="color:#FFA01A">.</span></div>
+      <div class="ov" style="margin-top:30px">Checkup concluído</div>
+      <h1 style="font-size:56px">Você acabou de ver<br>a conta. <em>Mudar ela<br>é outra coisa.</em></h1>
+      <p class="lead" style="margin-top:22px">Este relatório mede o quanto a sua operação entrega e o quanto ela cobra por isso. Ele não constrói a estrutura que corrige a conta. Estrutura não se lê: se monta, com a sua operação real na mesa.</p>
+
+      <div class="lb m" style="margin-top:24px">O que a estruturação resolve</div>
+      <div style="display:flex;flex-direction:column;gap:10px" class="cstep">
+        <div class="card step"><div class="num">01</div><div><h3>Estruturação completa</h3><p>Escada de valor em três níveis, oferta, precificação e roteiro de vendas montados com a sua operação, não com exemplo de slide.</p></div></div>
+        <div class="card step"><div class="num">02</div><div><h3>Prova de valor na mão do cliente</h3><p>O valor que você devolve medido todo mês e mostrado ao cliente, para o preço novo ser defendido pela conta e não pela conversa.</p></div></div>
+        <div class="card step"><div class="num">03</div><div><h3>Demanda que não depende de indicação</h3><p>O motor de aquisição ligado, para parar de esperar o próximo cliente cair e passar a decidir quando ele entra.</p></div></div>
+      </div>
+
+      <div class="cta" style="margin-top:18px;padding:20px"><div class="kk">Seu próximo passo</div><div class="uu">Estruturar escada, oferta e preço</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px"><p class="n" style="margin:0">Enquanto a conta não muda, o custo dela continua correndo todo mês. Ele já está no seu relatório.</p></div>
+    </div>
+    <div class="ft"><div class="rw"><span>{{MARCA}} · Checkup {{VERSAO}}</span><span><b>●</b> 09 / 09</span></div><div class="rw"><span>By @robsonvleite</span><span>Vibe Project · Licença MIT</span></div></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function cheia(pg) {
+    var f = pg.querySelector('.ft'), m = pg.querySelector('.main');
+    var pr = pg.getBoundingClientRect(), fb = f.getBoundingClientRect(), mb = m.getBoundingClientRect();
+    return (pr.bottom - fb.bottom) < 27 || mb.bottom > fb.top + 0.5;
+  }
+  function ajustar() {
+    document.querySelectorAll('.pg').forEach(function (pg) {
+      ['t0', 't1', 't2', 't3'].forEach(function (c) { if (cheia(pg)) pg.classList.add(c); });
+      if (cheia(pg)) pg.dataset.overflow = '1';
+    });
+    document.body.setAttribute('data-fit', 'ok');
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar); else window.addEventListener('load', ajustar);
+})();
+</script>
+</body></html>
