@@ -1,12 +1,14 @@
 # Criativo e copy · a variável mais determinística que a conta controla
 
-> Verificado em 18/08/2026 · v1.1 (ampliado em 29/11/2026 com prática de operação) · volatilidade: alta (revisar mensalmente contra a carteira e anualmente contra a Motion)
+> Verificado em 01/12/2026 · v1.2 (ampliado em 29/11/2026 com prática de operação) · volatilidade: alta (revisar mensalmente contra a carteira e anualmente contra a Motion)
 
 Sob Andromeda, criativo é o targeting real. O gargalo deixou de ser "achar o público" e virou produzir variação em volume com qualidade de ângulo.
 
 ## Os números que definem a operação (Motion Creative Benchmarks 2026)
 
 Amostra: 578.750 criativos, 6.015 contas, US$ 1,29 bi investidos em Meta, set/2025 a jan/2026. Vencedor = criativo que gastou pelo menos 10x a mediana da conta e no mínimo US$ 500 (percentil 92,3).
+
+Revisão de 01/12/2026: a edição 2026 segue a mais recente (nenhuma edição nova encontrada). Amostra, definição de vencedor, os ~5% e a faixa de 3,8% a 8,2% por porte foram reconferidos na biblioteca da Motion, que agora redireciona de motionapp.com para runneth.com. O volume médio por porte também confere: conta Micro (abaixo de US$ 10 mil/mês) testa em média 2,8 criativos por semana; Média (US$ 50 mil a 200 mil/mês) testa 6,6 por semana e tira 0,7 vencedor por mês, enquanto o quartil de cima do mesmo porte testa 15,9 e tira 2,0. As tabelas de formato e de gancho abaixo e a relação "4 por semana, 0,2 vencedor; 18 por semana, 0,9" não foram reconfirmadas nas páginas públicas nesta revisão (ficam como na leitura de 18/08/2026, tiradas do relatório completo).
 
 - **Cerca de 5% dos anúncios viram vencedores.** 3,8% nas contas abaixo de US$ 10 mil/mês, 8,2% acima de US$ 1 mi/mês.
 - **Volume determina vencedor de forma quase linear.** 4 anúncios/semana produzem ~0,2 vencedor/semana. 18/semana produzem 0,9. A mediana do mercado em conta pequena (2,8/semana) gera **zero** vencedor por mês.
@@ -42,6 +44,8 @@ Storytelling é o queridinho do mercado e o pior colocado da lista. Teste, mas n
 ## Variação real, não variação de cor
 
 O Andromeda diferencia criativos entre dezenas de milhões de candidatos. Trocar cor de botão não gera candidato novo. O que gera candidato novo: trocar **ângulo, promessa, formato e primeiro segundo**. Ao planejar a semana, distribua os 8 criativos entre pelo menos 3 ângulos diferentes, não 8 versões do mesmo.
+
+As ferramentas de IA da própria Meta aceleram a produção (quase 10 milhões de anunciantes usaram pelo menos uma no Q3/26, e o Advantage+ creative já gera vídeo a partir de imagem estática), mas o que elas variam é execução, não ângulo. Use para multiplicar o vencedor em formatos e tamanhos; o ângulo novo continua saindo do brief. Fontes: Prepared Remarks Q3 2026, Meta Investor Relations, 21/10/2026; Meta Newsroom (Advertising Week Nova York), out/2026.
 
 ## Estrutura obrigatória de toda peça criada
 
@@ -130,3 +134,7 @@ Pedido típico: "6 roteiros de vídeo para o dono gravar no celular na loja, com
 ## Registro de vencedores
 
 Todo vencedor entra no registro da conta (modelo em `atualizar.md`): data, conta, formato, gancho, hipótese, custo e volume que o fizeram vencer. É dele que sai a taxa de acerto própria, que vale mais que qualquer tabela pública.
+
+## Changelog
+
+- **v1.2 (01/12/2026).** Motion Creative Benchmarks 2026 reconferido (amostra, definição de vencedor, ~5%, 3,8% a 8,2% por porte, volume médio por porte); biblioteca da Motion agora em runneth.com; tabelas de formato e gancho mantidas sem reconfirmação pública. Nova nota sobre ferramentas de criativo com IA da Meta (adoção no Q3/26 e vídeo a partir de estática).

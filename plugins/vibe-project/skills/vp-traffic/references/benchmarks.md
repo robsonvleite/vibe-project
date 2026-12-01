@@ -1,54 +1,56 @@
 # Benchmarks · só número com fonte, amostra e período
 
-> Verificado em 18/08/2026 · v1.0 · volatilidade: alta (revisar trimestralmente no release da Meta)
+> Verificado em 01/12/2026 · v1.1 · volatilidade: alta (revisar trimestralmente no release da Meta)
 
 A busca por "benchmark Meta Ads" devolve quase só conteúdo gerado por IA reciclando número de origem desconhecida. Regra desta skill: número sem amostra e sem período **não entra em resposta nem em proposta**. O que não tem fonte confiável está declarado como lacuna, não estimado.
 
-## Brasil: o custo efetivo subiu ~25% em 2026
+## Brasil: o custo efetivo subiu de ~25% a ~28% em 2026
 
 Dois movimentos somados:
 
-1. **Leilão global: +12% no preço médio por anúncio** (release de resultados da Meta, Q1 e Q2 2026, ano contra ano).
+1. **Leilão global: +12% a +14% no preço médio por anúncio** (release de resultados da Meta: +12% no Q1 e no Q2, +14% no Q3 2026, ano contra ano).
 2. **Tributo repassado ao anunciante brasileiro desde 01/01/2026:** PIS/COFINS de 9,25% + ISS de ~2,9% ≈ **12,15%** direto na fatura. R$ 1.000 no Gerenciador viram ~R$ 1.138 de desembolso.
 
 Consequência: contrato de 2025 com meta de custo por resultado travada em número absoluto opera com um quarto menos de poder de compra de mídia. Toda meta e todo contrato se reprecificam contra essa base. A conversa com o cliente leva o dado (release da Meta + fatura dele), não a reclamação.
 
 ## A âncora sem viés: o release da própria Meta
 
-| Indicador | Q1 2026 | Q2 2026 | Leitura |
-|---|---|---|---|
-| Preço médio por anúncio | +12% | +12% | Inflação estrutural. Assuma 12% ao ano como piso de planejamento |
-| Impressões entregues | +19% | +14% | Inventário crescendo mais devagar que o preço |
-| Receita de publicidade | US$ 55,0 bi | US$ 59,4 bi | +27% no Q2 ano contra ano |
+| Indicador | Q1 2026 | Q2 2026 | Q3 2026 | Leitura |
+|---|---|---|---|---|
+| Preço médio por anúncio | +12% | +12% | +14% | Inflação estrutural. Assuma 12% a 14% ao ano como piso de planejamento |
+| Impressões entregues | +19% | +14% | +10% | No Q3 o preço passou a subir mais rápido que as impressões |
+| Receita de publicidade | US$ 55,0 bi | US$ 59,4 bi | US$ 63,1 bi | +26% no Q3 ano contra ano (US$ 50,1 bi no Q3 2025) |
 
-Fonte: Meta Investor Relations. O CPM sobe porque a IA da Meta entrega mais conversão por impressão. Quem não alimenta o sistema com sinal limpo paga o CPM alto sem receber o retorno que o justifica.
+Fonte: Meta Investor Relations (release do Q3 2026 publicado em 21/10/2026). A Meta atribui a alta de preço do Q3 a ganho de performance dos anúncios e a melhora macro contra o Q3 de 2025, compensada em parte pelo crescimento de impressões em superfícies e regiões que monetizam menos (Prepared Remarks Q3 2026). Previsão da Meta para a receita total do Q4 2026: US$ 73 a 76 bi. O CPM sobe porque a IA da Meta entrega mais conversão por impressão. Quem não alimenta o sistema com sinal limpo paga o CPM alto sem receber o retorno que o justifica.
 
 ## Lead gen e serviço local (WordStream/LocaliQ)
 
-Medianas de campanhas ativas nos EUA, abril/2024 a junho/2025. 726 campanhas de lead, 554 de tráfego. Melhor fonte pública para negócio de serviço. Uso correto: ordem de grandeza e **proporção entre verticais**, nunca meta absoluta para o Brasil.
+Edição 2026 (publicada em set/2026): medianas de 1.892 campanhas nos EUA, de 01/04/2025 a 30/06/2026, objetivos de lead e de tráfego (a divisão entre os dois não é publicada). Melhor fonte pública para negócio de serviço. Uso correto: ordem de grandeza e **proporção entre verticais**, nunca meta absoluta para o Brasil.
 
-Médias gerais: CPL US$ 27,66 (+20,9% no ano) · conversão 7,72% (-11,0%) · CPC US$ 1,92 (+2,1%) · CTR 2,59% (estável).
+Médias gerais de lead: CPL US$ 27,39 (-0,98% no ano) · conversão 8,54% (+10,62%) · CPC US$ 1,80 (-6,25%) · CTR 2,70% (2,58% no ano anterior). Tráfego: CTR 1,93% · CPC US$ 0,60 (US$ 0,70 no ano anterior).
 
-**A leitura que muda prioridade:** CPC subiu 2%, CPL subiu 21%. A diferença inteira veio da conversão de página. O dinheiro se perde depois do clique; hora de gestor rende mais em página e qualificação do que em lance.
+**A leitura que muda prioridade:** na edição 2025, o CPC subiu 2% e o CPL subiu 21%, e a diferença inteira veio da conversão. Na 2026, o CPC caiu 6% e a conversão subiu 11%, e mesmo assim o CPL ficou parado. O custo do lead se decide depois do clique: hora de gestor rende mais em página, formulário e qualificação do que em lance. O próprio relatório avisa que CPC e conversão caem juntos quando o público muda; o CPL só melhora se a queda do CPC superar a da conversão.
 
-| Vertical (lead gen) | CTR | CPC | Conversão | CPL |
+| Vertical (lead gen, edição 2026) | CTR | CPC | Conversão | CPL |
 |---|---|---|---|---|
-| Restaurantes e alimentação | 2,97% | US$ 0,74 | 18,25% | US$ 3,16 |
-| Imobiliário | 3,75% | US$ 1,57 | 9,53% | US$ 16,61 |
-| Carreira e emprego | 2,81% | US$ 0,86 | 5,77% | US$ 17,64 |
-| Advogados e jurídico | 2,11% | US$ 4,10 | 10,53% | US$ 18,17 |
-| Esportes e recreação | 3,41% | US$ 1,07 | 5,48% | US$ 19,30 |
-| Educação e cursos | 1,86% | US$ 1,65 | 10,08% | US$ 28,22 |
-| Serviços pessoais | 1,99% | US$ 2,08 | 6,51% | US$ 30,57 |
-| Industrial e comercial | 2,08% | US$ 1,80 | 9,34% | US$ 37,34 |
-| Móveis | 1,48% | US$ 2,18 | 3,77% | US$ 40,04 |
-| Casa e reforma | 1,94% | US$ 2,23 | 5,22% | US$ 41,26 |
-| Médicos e cirurgiões | 3,02% | US$ 2,23 | 4,51% | US$ 47,47 |
-| Beleza e cuidado pessoal | 2,55% | US$ 3,06 | 5,29% | US$ 51,42 |
-| Saúde e fitness | 1,72% | US$ 2,64 | 5,63% | US$ 52,98 |
-| Odontologia | 1,05% | US$ 9,78 | 6,38% | US$ 76,71 |
+| Carreira e emprego | 3,52% | US$ 0,73 | 5,38% | US$ 12,30 |
+| Imobiliário | 4,17% | US$ 1,27 | 9,95% | US$ 13,74 |
+| Artes e entretenimento | 3,34% | US$ 0,88 | 15,31% | US$ 14,59 |
+| Esportes e recreação | 3,16% | US$ 1,08 | 6,75% | US$ 15,49 |
+| Educação e cursos | 1,74% | US$ 1,72 | 15,87% | US$ 26,31 |
+| Saúde e fitness | 3,09% | US$ 1,84 | 7,98% | US$ 27,11 |
+| Médicos e cirurgiões | 4,18% | US$ 1,68 | 6,41% | US$ 32,14 |
+| Automotivo (venda) | 2,29% | US$ 2,01 | 4,15% | US$ 35,52 |
+| Industrial e comercial | 2,57% | US$ 1,55 | 4,50% | US$ 35,87 |
+| Serviços pessoais | 2,24% | US$ 1,62 | 6,61% | US$ 38,09 |
+| Móveis | 3,78% | US$ 2,18 | 5,66% | US$ 39,25 |
+| Casa e reforma | 2,14% | US$ 2,18 | 5,32% | US$ 42,95 |
+| Beleza e cuidado pessoal | 1,35% | US$ 2,97 | 5,63% | US$ 50,91 |
+| Odontologia | 1,62% | US$ 5,70 | 6,07% | US$ 61,56 |
 
-CPL médio do Google no mesmo estudo: US$ 70,11, cerca de 2,5x o do Meta.
+O CPL caiu em 12 das 14 verticais; subiu em Serviços pessoais (+24,6%) e Casa e reforma (+4,1%). Restaurantes e alimentação (CPL US$ 3,16) e Advogados e jurídico (US$ 18,17) saíram da edição 2026 e só existem na edição 2025 (abr/2024 a jun/2025, 726 campanhas de lead).
+
+Contra o Google: no mesmo relatório 2026, o CPC do Google Ads é mais que o dobro do CPC médio do Meta. O CPL médio do Google de US$ 70,11 (cerca de 2,5x o do Meta) é da edição 2025. Fonte: WordStream by LocaliQ, "Facebook Ads Benchmarks 2026" (PDF, set/2026).
 
 ## Incrementalidade (CTC Q1 2026): o argumento comercial mais forte que existe
 
@@ -61,6 +63,8 @@ Common Thread Collective confrontou ROAS reportado contra ROAS causal (geo-holdo
 | Google Non-Brand | 9,30x | 0,75x | 6,97x | Superestimado |
 | TikTok | 4,50x | 0,80x | 3,60x | Superestimado |
 | YouTube | 1,86x | 1,10x | 2,04x | Subestimado |
+
+Até 01/12/2026 não foi encontrada edição Q2 ou Q3 2026 do Channel Mix Benchmark; o Q1 2026 segue como a mais recente.
 
 Viés declarado: CTC é agência e vende plataforma própria; a metodologia de geo-holdout, porém, é a mais rigorosa disponível publicamente.
 
@@ -93,3 +97,7 @@ Quando o usuário pedir um desses números, a resposta correta é: declarar a la
 
 - Receita mundial de publicidade da Meta em 2026: US$ 243,5 bi (+24,1%); Google: US$ 239,5 bi (+11,9%). 2026 é o primeiro ano em que a Meta ultrapassa o Google (26,8% vs 26,4% de share). Fonte: eMarketer, abr/2026.
 - Mídia digital no Brasil em 2025: R$ 42,7 bi (+12,7%); redes sociais são 55% do digital; vídeo 49% (+7 p.p.); retail media R$ 4,8 bi (+37%). Fonte: IAB Brasil e Kantar Ibope.
+
+## Changelog
+
+- **v1.1 (01/12/2026).** Release da Meta: coluna Q3 2026 (preço por anúncio +14%, impressões +10%, receita de publicidade US$ 63,1 bi, +26%); piso de planejamento passa a 12% a 14% ao ano; custo efetivo no Brasil revisto para ~25% a ~28%. WordStream/LocaliQ trocado pela edição 2026 (1.892 campanhas, abr/2025 a jun/2026): médias gerais, tabela de 14 verticais e leitura atualizadas; Restaurantes e Jurídico ficam com o número da edição 2025. CTC: Q1 2026 confirmado como edição mais recente. Sem nova checagem nesta revisão: Triple Whale, Gupta Media, eMarketer e IAB Brasil (mantidos como estavam).
