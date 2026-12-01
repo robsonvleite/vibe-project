@@ -174,6 +174,10 @@ e os dois temas, com contraste conferido. Ou, se você já tem uma referência, 
 
 ## 02 / vp-brand-engine
 
+<p align="center">
+  <img src="docs/assets/vp-brand-engine.jpg" alt="Uma caixa ZIP se abre e solta amostras de cor e fontes numa esteira que passa por uma prensa e sai como um livro de marca com marcador." width="1600" loading="lazy" />
+</p>
+
 **Transforma o design system da sua marca numa skill que a IA usa em toda peça.**
 
 **Ordem: rode antes a vp-design-system, depois a vp-brand-engine.** Ela recebe o ZIP do design system, pergunta
@@ -192,6 +196,10 @@ Comandos: `/vp-brand-engine` ou "start brand engine". Em português: "ativar bra
 ---
 
 ## 03 / vp-ail
+
+<p align="center">
+  <img src="docs/assets/vp-ail.jpg" alt="Uma mesa com uma grade de cartões de missão; um deles se ergue aceso, ligado a uma etiqueta de preço, um ímã, um funil e um coração." width="1600" loading="lazy" />
+</p>
 
 **Os frameworks de negócio dos melhores livros, prontos para aplicar, sem o texto dos livros.**
 
@@ -264,6 +272,10 @@ e nunca inventa número de mercado.
 ---
 
 ## 05 / vp-checkup
+
+<p align="center">
+  <img src="docs/assets/vp-checkup.jpg" alt="Uma prancheta com perguntas marcadas leva a uma balança que pesa moedas contra um cubo de valor, ao lado de nove páginas de relatório em leque." width="1600" loading="lazy" />
+</p>
 
 **Quanto valor a sua agência devolve para cada real que cobra.**
 
