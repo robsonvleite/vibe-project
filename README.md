@@ -44,7 +44,7 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 | **vp-quality-gates** | `/vp-quality-gates` | Mede a saúde do código e instala portões de lint: limite de 350 linhas por arquivo, nada de `console` solto, tela sem acesso direto ao banco |
 | **vp-security-audit** | `/vp-security-audit` | Auditoria de segurança com prova, severidade e correção mínima; checagens para Supabase e uma seção para app de saúde nos EUA (HIPAA) |
 | **vp-app-approval** | `/vp-app-approval` | Leva o seu app até a aprovação na Meta e no Google: App Review, verificação OAuth, textos em inglês e roteiro dos vídeos |
-| **vp-usage** | `/vp-usage` | Mostra quanto custam os tokens do Claude Code por dia, por sessão e por mês, em dólar pelo preço de API |
+| **vp-usage** · **vp-call** | `/vp-usage` · `/vp-call` | Gestão: quanto custam os tokens do Claude Code (dia, sessão, mês, em dólar) e as reuniões de quem orquestra o time de agentes com os Heads (daily, weekly, monthly, quarterly) |
 
 **Comandos em inglês, português também.** O padrão de todo comando é em inglês (`/vp-traffic analyze`). Quando uma skill tem comandos, ela traz o conjunto completo também em português (`/vp-traffic analisar`), sem misturar. E toda skill entende o pedido escrito em português e responde no seu idioma.
 
@@ -58,19 +58,19 @@ A ordem de uso, do começo da agência até o app no ar:
 
 | # | Etapa | Skill |
 |---|---|---|
-| 1 | Estratégia da agência | vp-ops-engine · exclusiva para assinantes |
+| 1 | Estratégia da agência | vpe-ops-engine · exclusiva para assinantes |
 | 2 | Logo da marca | orientação: tenha o logo em PNG com fundo transparente antes de seguir |
 | 3 | Visual | [vp-design-system](#01--vp-design-system) |
 | 4 | Marca como skill | [vp-brand-engine](#02--vp-brand-engine) |
-| 5 | Comercial | vp-sales-engine · exclusiva para assinantes |
-| 6 | Estratégia do cliente | vp-business-engine · exclusiva para assinantes |
+| 5 | Comercial | vpe-sales-engine · exclusiva para assinantes |
+| 6 | Estratégia do cliente | vpe-business-engine · exclusiva para assinantes |
 | 7 | Oferta, copy e retenção | [vp-ail](#03--vp-ail) |
 | 8 | Tráfego pago | [vp-traffic](#04--vp-traffic) |
 | 9 | Diagnóstico | [vp-checkup](#05--vp-checkup) |
 
 Para quem constrói app: [vp-bootstrap](#06--vp-bootstrap), [vp-execute](#07--vp-execute),
 [vp-design-fix](#08--vp-design-fix), [vp-quality-gates](#09--vp-quality-gates),
-[vp-security-audit](#10--vp-security-audit), [vp-app-approval](#11--vp-app-approval) e [vp-usage](#12--vp-usage).
+[vp-security-audit](#10--vp-security-audit), [vp-app-approval](#11--vp-app-approval) e, para gestão, [vp-usage e vp-call](#12--vp-usage-e-vp-call).
 
 As exclusivas não estão neste repositório: são distribuídas aos assinantes do Arsenal da
 [Agência de Valor](https://agenciadevalor.com).
@@ -548,7 +548,7 @@ Ela nunca pede senha pessoal nem token no chat.
 
 ---
 
-## 12 / vp-usage
+## 12 / vp-usage e vp-call
 
 <p align="center">
   <img src="docs/assets/vp-usage.jpg" alt="Um terminal solta cubos de token que caem num medidor de vidro, ao lado de um gráfico de barras por dia e uma pilha de moedas." width="1600" loading="lazy" />
@@ -568,6 +568,26 @@ fosse pago por token, não a sua fatura.
 
 Precisa de Python 3 e Node. A primeira vez baixa o ccusage e leva uns 20 segundos. Para outro recorte:
 `/vp-usage --days 14`, `--sessions 10` ou `--months 6` (em português: `--dias`, `--sessoes`, `--meses`).
+
+### vp-call · reuniões com os Heads
+
+**Daily, weekly, monthly e quarterly do seu time de agentes, uma pergunta por vez.**
+
+Para quem tem um agente central (o CTO) falando com um Head por projeto. A vp-call coleta o status de cada
+Head num formato fixo, separa o que é decisão sua, faz uma pergunta por vez e só anota em
+`docs/decisoes-AAAA-MM-DD.md`. Depois repassa cada decisão ao Head, cobra a entrega testada no caminho real
+e fecha com um relatório curto. Na segunda entra a weekly (placar por projeto, entrada x resultado e
+compromissos da semana); no dia 1, o resumo do mês; no começo do trimestre, as prioridades.
+
+Ela não traz nada do seu time escrito: lê na hora quem são os Heads, as suas regras e as fontes de dados no
+`CLAUDE.md`, no `plan.md` e na memória do projeto.
+
+```text
+/vp-call
+```
+
+Ou force uma: `/vp-call daily`, `weekly`, `monthly`, `quarterly` (em português: `diaria`, `semanal`,
+`mensal`, `trimestral`). Um lembrete opcional no início da sessão vem como proposta dentro da skill.
 
 ---
 
