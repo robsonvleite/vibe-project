@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Skills do Vibe Project para o Claude: digite /vp- e escolha. Modo execução, revisão de design e as próximas que entrarem.",
-    "version": "1.4.0"
+    "version": "1.4.1"
   },
   "plugins": [
     {
       "name": "vibe-project",
       "source": "./plugins/vibe-project",
       "description": "Skills do Vibe Project, by @robsonvleite. Marca e negócio: vp-design-system, vp-brand-engine, vp-ail, vp-traffic, vp-checkup. Para quem constrói app: vp-bootstrap, vp-execute, vp-design-fix, vp-quality-gates, vp-security-audit, vp-app-approval. Gestão: vp-usage e vp-call. Comandos em inglês e em português.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "category": "productivity",
       "keywords": [
         "app review",

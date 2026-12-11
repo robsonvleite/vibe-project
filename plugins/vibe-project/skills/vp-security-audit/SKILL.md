@@ -1,6 +1,6 @@
 ---
 name: vp-security-audit
-version: 1.1.0
+version: 1.2.0
 description: "Auditoria de segurança de um projeto de software, feita como um engenheiro de segurança faria. Mapeia o sistema, monta o modelo de ameaça, percorre cada porta de entrada (login, permissões, isolamento entre clientes, formulários, webhooks, segredos, dependências, deploy) e entrega achados com prova, severidade e a correção mínima. Comandos: audit (auditar, padrão, só lê), plan (planejar), fix (corrigir) e verify (verificar). Traz checagens para Next.js com Supabase (RLS, chave de admin, server actions) e para app de saúde nos EUA (HIPAA). USE ESTA SKILL quando a pessoa digitar /vp-security-audit, pedir \"security audit\", \"is my app secure?\", \"HIPAA check\", \"production readiness\", \"auditoria de segurança\", \"meu app está seguro?\", \"checar HIPAA\" ou \"preparar para produção\". Funciona sozinha; não é aconselhamento jurídico."
 ---
 
@@ -120,8 +120,11 @@ procure caminhos alternativos e quem chama aquele código.
 - Para cada item do primeiro grupo: versão instalada, boletim, versão corrigida e se o código vulnerável é
   alcançável.
 - Recomende a menor atualização que resolve. "Mais novo" não é sinônimo de "seguro".
-- Veja se existe atualização automática (Dependabot, Renovate). Sem ela, proponha, com merge automático
-  desligado.
+- Veja se os **alertas do Dependabot** estão ligados (GitHub > Settings > Code security > Dependabot alerts).
+  São grátis e só avisam: não abrem pull request nem rodam nada. Desligados, proponha ligar só eles.
+- Não proponha robô que abre pull request sozinho (Dependabot version updates, Renovate) nem checagem nova no
+  CI: rodam por uso e podem gerar custo recorrente, e isso só entra com o ok do dono. A atualização que um
+  alerta pede é feita à mão, testada na máquina (suíte e build) antes de subir.
 
 ## 4. Achados
 
