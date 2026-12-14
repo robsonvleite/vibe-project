@@ -32,15 +32,16 @@ skill is a complete way of working, with the steps in the right order and the gu
 | **vp-quality-gates** | `report` · `install` · `split` · `burn` | Measures code health and installs lint gates: 350-line file limit, no stray `console`, no direct database access from screens |
 | **vp-security-audit** | `audit` · `plan` · `fix` · `verify` | Security audit with proof, severity and minimal fix; Supabase checks and a section for US health apps (HIPAA) |
 | **vp-app-approval** | `meta` · `google` · `both` · `resume` | Takes your app through Meta App Review and Google OAuth verification: English copy, settings and video scripts |
-| **vp-usage** · **vp-call** | `--days` · `--sessions` · `--months` · `daily` · `weekly` · `monthly` · `quarterly` | Management: what your Claude Code tokens cost (day, session, month, in dollars) and the meetings of whoever orchestrates your agent team with the Heads |
+| **vp-usage** | `--days` · `--sessions` · `--months` | What your Claude Code tokens cost: per day, per session and per month, in dollars |
+| **vp-call** | `daily` · `weekly` · `monthly` · `quarterly` | Meetings between whoever orchestrates a team of agents and the Heads: daily, weekly, monthly and quarterly |
 
 **English commands, Portuguese too.** Every command is in English by default (`/vp-traffic analyze`). When a
 skill has commands, it also ships the full set in Portuguese (`/vp-traffic analisar`), never mixed. Every skill
 understands requests in either language and answers in yours. The detailed guides live in the
 [Portuguese README](README.md).
 
-**Where to start (order of use):** vpe-ops-engine (exclusive), logo (guidance: have a transparent PNG logo),
-vp-design-system, vp-brand-engine, vpe-sales-engine (exclusive), vpe-business-engine (exclusive), vp-ail,
+**Where to start (order of use):** vp-ops-engine (exclusive), logo (guidance: have a transparent PNG logo),
+vp-design-system, vp-brand-engine, vp-sales-engine (exclusive), vp-business-engine (exclusive), vp-ail,
 vp-traffic, vp-checkup. For app builders: vp-bootstrap, vp-execute, vp-design-fix, vp-quality-gates,
 vp-security-audit, vp-app-approval; for management, vp-usage and vp-call. Exclusive skills are not in this repo: they go to subscribers of
 the [Agência de Valor](https://agenciadevalor.com) Arsenal.
