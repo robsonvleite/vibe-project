@@ -32,6 +32,7 @@ skill is a complete way of working, with the steps in the right order and the gu
 | **vp-quality-gates** | `report` · `install` · `split` · `burn` | Measures code health and installs lint gates: 350-line file limit, no stray `console`, no direct database access from screens |
 | **vp-security-audit** | `audit` · `plan` · `fix` · `verify` | Security audit with proof, severity and minimal fix; Supabase checks and a section for US health apps (HIPAA) |
 | **vp-app-approval** | `meta` · `google` · `both` · `resume` | Takes your app through Meta App Review and Google OAuth verification: English copy, settings and video scripts |
+| **vp-social-profile** | `/vp-social-profile` | Rules to build and maintain an Instagram and Facebook profile: bio, 3:4 grid with a mock before posting, captions, highlights and upkeep |
 | **vp-usage** | `--days` · `--sessions` · `--months` | What your Claude Code tokens cost: per day, per session and per month, in dollars |
 | **vp-call** | `daily` · `weekly` · `monthly` · `quarterly` | Meetings between whoever orchestrates a team of agents and the Heads: daily, weekly, monthly and quarterly |
 

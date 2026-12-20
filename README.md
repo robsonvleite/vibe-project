@@ -44,6 +44,7 @@ cada skill é um modo de trabalho completo, com as etapas na ordem certa e as tr
 | **vp-quality-gates** | `/vp-quality-gates` | Mede a saúde do código e instala portões de lint: limite de 350 linhas por arquivo, nada de `console` solto, tela sem acesso direto ao banco |
 | **vp-security-audit** | `/vp-security-audit` | Auditoria de segurança com prova, severidade e correção mínima; checagens para Supabase e uma seção para app de saúde nos EUA (HIPAA) |
 | **vp-app-approval** | `/vp-app-approval` | Leva o seu app até a aprovação na Meta e no Google: App Review, verificação OAuth, textos em inglês e roteiro dos vídeos |
+| **vp-social-profile** | `/vp-social-profile` | Regras para montar e manter o perfil no Instagram e no Facebook: bio, grade em 3:4 com mock antes de publicar, legenda, destaques e manutenção |
 | **vp-usage** | `/vp-usage` | Quanto custam os tokens do Claude Code: por dia, por sessão e por mês, em dólar |
 | **vp-call** | `/vp-call` | As reuniões de quem orquestra um time de agentes com os Heads: daily, weekly, monthly e quarterly |
 
@@ -71,7 +72,7 @@ A ordem de uso, do começo da agência até o app no ar:
 
 Para quem constrói app: [vp-bootstrap](#06--vp-bootstrap), [vp-execute](#07--vp-execute),
 [vp-design-fix](#08--vp-design-fix), [vp-quality-gates](#09--vp-quality-gates),
-[vp-security-audit](#10--vp-security-audit), [vp-app-approval](#11--vp-app-approval) e, para gestão, [vp-usage](#12--vp-usage) e [vp-call](#14--vp-call).
+[vp-security-audit](#10--vp-security-audit), [vp-app-approval](#11--vp-app-approval) e, para gestão, [vp-usage](#12--vp-usage) e [vp-call](#14--vp-call). Para o perfil da marca nas redes: [vp-social-profile](#15--vp-social-profile).
 
 As exclusivas não estão neste repositório: são distribuídas aos assinantes do Arsenal da
 [Agência de Valor](https://agenciadevalor.com).
@@ -591,6 +592,21 @@ Ela não traz nada do seu time escrito: lê na hora quem são os Heads, as suas 
 
 Ou force uma: `/vp-call daily`, `weekly`, `monthly`, `quarterly` (em português: `diaria`, `semanal`,
 `mensal`, `trimestral`). Um lembrete opcional no início da sessão vem como proposta dentro da skill.
+
+---
+
+## 15 / vp-social-profile
+
+**O perfil da marca no Instagram e no Facebook, montado e mantido sempre do mesmo jeito.**
+
+Para quem cuida de perfil de uma ou várias marcas. A skill traz as regras de identidade (@, nome, foto,
+categoria), a bio em 4 linhas, a grade em 3:4 com tipos e fundos alternados, a legenda, a publicação, os
+fixados, os destaques e a Página do Facebook. Ela guarda tudo num arquivo de controle por perfil e nunca
+apaga, arquiva nem republica post sem a palavra do dono. Design e conteúdo continuam com a skill de marca.
+
+```text
+/vp-social-profile
+```
 
 ---
 
