@@ -105,6 +105,7 @@ Then restart Claude Code. On claude.ai, download the new ZIP from Releases and u
 /vp-traffic signal audit the pixel: last 14 days of events and which event we can optimize for
 /vp-usage --days 14
 /vp-call daily
+/vp-social-profile restructure our Instagram grid
 ```
 
 Commit, push, deploy, mass sends and deleting data always wait for your ok.

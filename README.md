@@ -575,6 +575,10 @@ Precisa de Python 3 e Node. A primeira vez baixa o ccusage e leva uns 20 segundo
 
 ## 14 / vp-call
 
+<p align="center">
+  <img src="docs/assets/vp-call.jpg" alt="Uma mesa redonda com um agente central ligado por linhas aos Heads sentados em volta, um balão com ponto de interrogação acima e um calendário ao lado." width="1600" loading="lazy" />
+</p>
+
 **Daily, weekly, monthly e quarterly do seu time de agentes, uma pergunta por vez.**
 
 Para quem tem um agente central (o CTO) falando com um Head por projeto. A vp-call coleta o status de cada
@@ -586,16 +590,22 @@ compromissos da semana); no dia 1, o resumo do mês; no começo do trimestre, as
 Ela não traz nada do seu time escrito: lê na hora quem são os Heads, as suas regras e as fontes de dados no
 `CLAUDE.md`, no `plan.md` e na memória do projeto.
 
+### Como usar
+
 ```text
 /vp-call
 ```
 
-Ou force uma: `/vp-call daily`, `weekly`, `monthly`, `quarterly` (em português: `diaria`, `semanal`,
+Ela escolhe a reunião pelo dia. Ou force uma: `/vp-call daily`, `weekly`, `monthly`, `quarterly` (em português: `diaria`, `semanal`,
 `mensal`, `trimestral`). Um lembrete opcional no início da sessão vem como proposta dentro da skill.
 
 ---
 
 ## 15 / vp-social-profile
+
+<p align="center">
+  <img src="docs/assets/vp-social-profile.jpg" alt="Um celular sobre um pedestal mostra um perfil com foto, bio, destaques e uma grade de 3 por 3, ao lado de uma prancheta onde a mesma grade é montada antes de publicar." width="1600" loading="lazy" />
+</p>
 
 **O perfil da marca no Instagram e no Facebook, montado e mantido sempre do mesmo jeito.**
 
@@ -604,9 +614,13 @@ categoria), a bio em 4 linhas, a grade em 3:4 com tipos e fundos alternados, a l
 fixados, os destaques e a Página do Facebook. Ela guarda tudo num arquivo de controle por perfil e nunca
 apaga, arquiva nem republica post sem a palavra do dono. Design e conteúdo continuam com a skill de marca.
 
-```text
-/vp-social-profile
-```
+### Como usar, passo a passo
+
+1. **Digite `/vp-social-profile`** com o pedido: montar um perfil novo, reestruturar a grade, trocar a bio ou
+   revisar o mês.
+2. **Ela lê o perfil atual** e monta (ou atualiza) o arquivo de controle `perfil-<marca>.md`.
+3. **Aprove o mock.** Toda mudança de grade vem como mock do antes e do depois antes de publicar.
+4. **Publique na ordem do mock**, um post por vez, e ela atualiza o arquivo de controle depois.
 
 ---
 
