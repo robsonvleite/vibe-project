@@ -1,6 +1,6 @@
 ---
 name: vp-social-profile
-version: 1.0.0
+version: 1.1.0
 description: "Regras de construção e manutenção de perfil de Instagram e Facebook, iguais para toda marca: identidade (@, nome, foto, categoria), bio em 4 linhas, grade em 3:4 com tipos e fundos alternados e mock antes de publicar, legenda, publicação, fixados, destaques, Página do Facebook, arquivo de controle do perfil e manutenção. Não decide design nem conteúdo: esses vêm da skill de marca e da linha editorial. Nunca apaga, arquiva nem republica sem a palavra do dono. USE ESTA SKILL quando a pessoa digitar /vp-social-profile ou pedir \"montar perfil\", \"reestruturar Instagram\", \"arrumar o perfil\", \"grid\", \"grade do Instagram\", \"bio\", \"regras do perfil\", \"destaques\", \"fixados\", \"build my Instagram profile\", \"restructure Instagram\", \"Instagram grid\" ou \"profile rules\"."
 ---
 
@@ -48,7 +48,8 @@ Quatro linhas, nesta ordem, cada uma com uma ideia:
 - **Fundos:** alternar as cores da marca (ex.: branco, cor clara, cor escura). Nunca dois vizinhos com o mesmo fundo, nem lado a lado nem em cima ou embaixo. Cor escura forte no máximo 1 a cada 2 linhas.
 - **Foto e texto intercalados:** nunca uma linha só de texto nem uma só de foto.
 - **Linha do topo (ou os 3 fixados):** uma foto forte, um post com moldura ou destaque e um tipográfico com a promessa da marca.
-- **Mock antes de publicar:** montar a grade inteira (os novos e os 9 já no ar) e olhar de longe. O quadrado que "salta" troca de lugar. O fundo de cada post novo se escolhe pelos vizinhos que ele vai ter.
+- **Alinhamento dos posts de texto (tipográfico e moldura):** todos os posts de texto da grade usam as mesmas margens e o título começa na mesma altura. O bloco (rótulo, título, subtítulo, autor) ocupa a altura útil: nenhum vão entre o bloco e o rodapé maior que o espaço entre título e subtítulo. Faltou texto? O título cresce até encher o quadro; nunca se estica o espaço. O rodapé fica sempre no mesmo lugar. Antes do mock, medir por script a altura do vão de cada post e reprovar o que passar do limite.
+- **Mock antes de publicar:** montar a grade inteira (os novos e os 9 já no ar) e olhar de longe. O quadrado que "salta" troca de lugar. Um fundo que destoa da paleta (ex.: bege que lê como dourado) também salta: troca de cor. O fundo de cada post novo se escolhe pelos vizinhos que ele vai ter.
 - Guardar o mapa de tipos e fundos no arquivo de controle (seção 8).
 
 ## 5. Legenda (descrição do post)
